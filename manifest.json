@@ -1,0 +1,26 @@
+{
+  "name": "Deutschkasten",
+  "short_name": "Deutschkasten",
+  "description": "Tedesco verso il B1: parole, grammatica, Lesen, Hören, Schreiben e Sprechen, anche offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "/deutschkasten/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#EBEDEF",
+  "theme_color": "#EBEDEF",
+  "lang": "it",
+  "dir": "ltr",
+  "categories": ["education", "books"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Ripasso di oggi", "short_name": "Ripasso", "url": "./index.html#ripasso" },
+    { "name": "Esercizi", "short_name": "Esercizi", "url": "./index.html#quiz" }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+ "version": 1,
+ "sets": [
+  {
+   "id": "set1",
+   "title": "Prüfung 1",
+   "min": 60
+  }
+ ],
+ "tasks": [
+  {
+   "id": "set1-s1",
+   "set": "set1",
+   "skill": "schreiben",
+   "type": 1,
+   "title": "Ausflug in die Berge",
+   "kind": "E-Mail an eine Freundin / einen Freund",
+   "diff": 2,
+   "min": 20,
+   "words": 80,
+   "text": [
+    {
+     "p": "Sie haben am Wochenende einen Ausflug in die Berge gemacht. Eine Freundin / Ein Freund konnte nicht mitkommen, weil sie / er arbeiten musste. Schreiben Sie ihr / ihm eine E-Mail."
+    },
+    {
+     "ul": [
+      "Beschreiben Sie: Wie war der Ausflug und was haben Sie gemacht?",
+      "Begründen Sie: Warum hat Ihnen ein bestimmter Moment besonders gut gefallen?",
+      "Machen Sie einen Vorschlag für ein gemeinsames Treffen."
+     ]
+    },
+    {
+     "p": "Schreiben Sie eine E-Mail (circa 80 Wörter).\nSchreiben Sie etwas zu allen drei Punkten.\nAchten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss)."
+    }
+   ],
+   "topics": [
+    "Fare proposte",
+    "Sentimenti"
+   ],
+   "gram": [
+    "perfekt",
+    "nebensatz",
+    "konj2"
+   ]
+  },
+  {
+   "id": "set1-s2",
+   "set": "set1",
+   "skill": "schreiben",
+   "type": 2,
+   "title": "Einkaufen im Internet",
+   "kind": "Meinung im Diskussionsforum",
+   "diff": 3,
+   "min": 25,
+   "words": 80,
+   "text": [
+    {
+     "p": "Sie haben im Internet einen Artikel zum Thema „Einkaufen im Internet“ gelesen. Im Diskussionsforum der Webseite finden Sie folgende Meinung:"
+    },
+    {
+     "q": "Ich bestelle fast alles online. Das spart enorm viel Zeit und die Auswahl ist viel größer als in den Geschäften in der Innenstadt. Außerdem kann man Preise ganz leicht vergleichen. Ich verstehe nicht, warum manche Leute noch stundenlang durch volle Läden laufen.",
+     "by": "Jonas, 26",
+     "src": "Gäste-Blog"
+    },
+    {
+     "p": "Schreiben Sie nun Ihre Meinung zum Thema (circa 80 Wörter)."
+    }
+   ],
+   "topics": [
+    "Shopping e acquisti",
+    "Gestione del denaro"
+   ],
+   "gram": [
+    "konnektoren",
+    "nebensatz"
+   ]
+  },
+  {
+   "id": "set1-s3",
+   "set": "set1",
+   "skill": "schreiben",
+   "type": 3,
+   "title": "Termin bei der Zahnärztin absagen",
+   "kind": "Formelle E-Mail",
+   "diff": 1,
+   "min": 15,
+   "words": 40,
+   "text": [
+    {
+     "p": "Sie haben am Donnerstag um 14:00 Uhr einen Termin bei Ihrer Zahnärztin, Frau Dr. Berger. Sie können aber nicht kommen, weil Sie kurzfristig zu einem wichtigen Kundentermin fahren müssen."
+    },
+    {
+     "p": "Schreiben Sie an Frau Dr. Berger. Entschuldigen Sie sich höflich und berichten Sie, warum Sie nicht kommen können."
+    },
+    {
+     "p": "Schreiben Sie eine E-Mail (circa 40 Wörter).\nVergessen Sie nicht die Anrede und den Gruß am Schluss."
+    }
+   ],
+   "topics": [
+    "Lessico medico",
+    "Il lavoro ideale"
+   ],
+   "gram": [
+    "konj2",
+    "nebensatz"
+   ]
+  },
+  {
+   "id": "set1-p1",
+   "set": "set1",
+   "skill": "sprechen",
+   "type": 1,
+   "title": "Einen Kursteilnehmer im Krankenhaus besuchen",
+   "kind": "Gemeinsam etwas planen",
+   "diff": 2,
+   "min": 3,
+   "text": [
+    {
+     "p": "Situation: Ein Teilnehmer aus Ihrem Deutschkurs liegt im Krankenhaus. Sie möchten ihn gemeinsam besuchen und ihm danach helfen. Sprechen Sie über folgende Punkte und machen Sie Vorschläge:"
+    },
+    {
+     "ul": [
+      "Wann besuchen? (Tag und Uhrzeit)",
+      "Wie hinkommen? (Verkehrsmittel / Treffpunkt)",
+      "Was mitbringen? (Geschenk, Blumen, Zeitschriften)",
+      "Praktische Hilfe nach dem Krankenhaus (Einkaufen, Kursnotizen)"
+     ]
+    }
+   ],
+   "topics": [
+    "Fare proposte",
+    "Reagire a proposte",
+    "Lessico medico"
+   ],
+   "gram": [
+    "konj2",
+    "wechsel"
+   ]
+  },
+  {
+   "id": "set1-p2",
+   "set": "set1",
+   "skill": "sprechen",
+   "type": 2,
+   "title": "Fernsehen und Smartphones bei Kindern",
+   "kind": "Ein Thema präsentieren",
+   "diff": 3,
+   "min": 3,
+   "text": [
+    {
+     "p": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren. Dazu finden Sie hier fünf Folien. Folgen Sie den Anweisungen links und schreiben Sie Ihre Notizen und Ideen rechts daneben."
+    },
+    {
+     "h": "Thema: „Fernsehen und Smartphones bei Kindern“"
+    }
+   ],
+   "slides": [
+    [
+     "Thema vorstellen",
+     "Stellen Sie Ihr Thema vor und erklären Sie den Inhalt und die Struktur Ihrer Präsentation."
+    ],
+    [
+     "Persönliche Erfahrungen",
+     "Berichten Sie von Ihrer Situation oder einem Erlebnis mit dem Thema."
+    ],
+    [
+     "Situation im Heimatland",
+     "Berichten Sie von der Situation in Ihrem Heimatland und geben Sie Beispiele."
+    ],
+    [
+     "Vor- und Nachteile / eigene Meinung",
+     "Nennen Sie die Vor- und Nachteile (z. B. spielerisch lernen vs. weniger Bewegung und Konzentration) und sagen Sie Ihre Meinung dazu."
+    ],
+    [
+     "Abschluss und Dank",
+     "Beenden Sie Ihre Präsentation und bedanken Sie sich bei den Zuhörern."
+    ]
+   ],
+   "topics": [
+    "Social media",
+    "Media e informazione"
+   ],
+   "gram": [
+    "konnektoren",
+    "nebensatz"
+   ]
+  },
+  {
+   "id": "set1-p3",
+   "set": "set1",
+   "skill": "sprechen",
+   "type": 3,
+   "title": "Rückmeldung und Fragen zur Präsentation",
+   "kind": "Über ein Thema sprechen",
+   "diff": 2,
+   "min": 2,
+   "text": [
+    {
+     "ul": [
+      "Geben Sie Ihrem Partner / Ihrer Partnerin eine kurze Rückmeldung zur Präsentation.",
+      "Stellen Sie eine Frage zum Thema der Präsentation.",
+      "Reagieren Sie auf die Rückmeldung und die Fragen zu Ihrer eigenen Präsentation."
+     ]
+    }
+   ],
+   "topics": [
+    "Reagire a proposte",
+    "Domande indirette e dubbi"
+   ],
+   "gram": [
+    "nebensatz",
+    "verbprep"
+   ]
+  }
+ ]
+}

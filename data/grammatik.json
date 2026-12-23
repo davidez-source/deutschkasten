@@ -1,0 +1,1627 @@
+{
+ "version": 1,
+ "topics": [
+  {
+   "id": "nebensatz",
+   "title": "Nebensätze: weil, dass, wenn, obwohl",
+   "it": "Frasi secondarie",
+   "level": "B1",
+   "sum": {
+    "it": "Nella secondaria il verbo coniugato va in fondo.",
+    "de": "Im Nebensatz steht das konjugierte Verb am Ende."
+   },
+   "rules": [
+    {
+     "it": "weil (perché), dass (che), wenn (se, quando), obwohl (sebbene), ob (se, nelle domande indirette): il verbo coniugato va all’ultimo posto.",
+     "de": "weil, dass, wenn, obwohl, ob: Das konjugierte Verb steht am Satzende.",
+     "ex": [
+      [
+       "Ich bleibe zu Hause, weil ich krank bin.",
+       "Resto a casa perché sono malato."
+      ],
+      [
+       "Ich glaube, dass er morgen kommt.",
+       "Credo che venga domani."
+      ]
+     ]
+    },
+    {
+     "it": "Se la secondaria sta all’inizio, la principale comincia subito con il verbo.",
+     "de": "Steht der Nebensatz vorn, beginnt der Hauptsatz mit dem Verb.",
+     "ex": [
+      [
+       "Wenn es regnet, bleiben wir hier.",
+       "Se piove, restiamo qui."
+      ]
+     ]
+    },
+    {
+     "it": "Con denn (perché) l’ordine resta quello della principale. I verbi separabili nella secondaria si riuniscono.",
+     "de": "Nach denn bleibt die Hauptsatz-Wortstellung. Trennbare Verben stehen im Nebensatz zusammen.",
+     "ex": [
+      [
+       "Ich gehe, denn ich bin müde.",
+       "Vado, perché sono stanco."
+      ],
+      [
+       "Er sagt, dass er früh aufsteht.",
+       "Dice che si alza presto."
+      ]
+     ]
+    }
+   ],
+   "ex": [
+    {
+     "t": "mc",
+     "q": "Ich lerne Deutsch, ___ ich in Berlin arbeiten möchte.",
+     "o": [
+      "weil",
+      "denn",
+      "deshalb"
+     ],
+     "a": 0,
+     "it": "Il verbo «möchte» è in fondo: serve weil.",
+     "de": "„möchte“ steht am Ende, also weil."
+    },
+    {
+     "t": "mc",
+     "q": "___ das Wetter schlecht war, sind wir gewandert.",
+     "o": [
+      "Weil",
+      "Obwohl",
+      "Dass"
+     ],
+     "a": 1,
+     "it": "C’è un contrasto: obwohl.",
+     "de": "Gegensatz: obwohl."
+    },
+    {
+     "t": "mc",
+     "q": "Welcher Satz ist richtig?",
+     "o": [
+      "Ich weiß, dass er hat Zeit.",
+      "Ich weiß, dass er Zeit hat.",
+      "Ich weiß, dass hat er Zeit."
+     ],
+     "a": 1,
+     "it": "Dopo dass il verbo va in fondo.",
+     "de": "Nach dass steht das Verb am Ende."
+    },
+    {
+     "t": "mc",
+     "q": "Ich weiß nicht, ___ der Zug pünktlich ist.",
+     "o": [
+      "ob",
+      "dass",
+      "wenn"
+     ],
+     "a": 0,
+     "it": "Domanda indiretta sì/no: ob.",
+     "de": "Indirekte Ja/Nein-Frage: ob."
+    },
+    {
+     "t": "gap",
+     "q": "Wenn ich Zeit habe, ___ (kommen) ich mit.",
+     "a": [
+      "komme"
+     ],
+     "it": "Dopo la secondaria, la principale inizia con il verbo.",
+     "de": "Nach dem Nebensatz folgt sofort das Verb."
+    },
+    {
+     "t": "gap",
+     "q": "Sie sagt, dass sie jeden Tag um sechs Uhr ___ (aufstehen).",
+     "a": [
+      "aufsteht"
+     ],
+     "it": "Nella secondaria il verbo separabile si scrive unito.",
+     "de": "Im Nebensatz steht das trennbare Verb zusammen."
+    },
+    {
+     "t": "gap",
+     "q": "Ich gehe nicht mit, ___ ich habe keine Zeit. (= perché, con verbo al secondo posto)",
+     "a": [
+      "denn"
+     ],
+     "it": "«habe» è al secondo posto: serve denn.",
+     "de": "„habe“ steht auf Position 2, also denn."
+    },
+    {
+     "t": "mc",
+     "q": "___ ich ein Kind war, habe ich in Rom gewohnt.",
+     "o": [
+      "Wenn",
+      "Als",
+      "Ob"
+     ],
+     "a": 1,
+     "it": "Un periodo unico nel passato: als.",
+     "de": "Einmaliger Zeitraum in der Vergangenheit: als."
+    }
+   ]
+  },
+  {
+   "id": "perfekt",
+   "title": "Perfekt mit haben und sein",
+   "it": "Perfekt",
+   "level": "B1",
+   "sum": {
+    "it": "Il passato della lingua parlata: haben o sein + participio in fondo.",
+    "de": "Die Vergangenheit im Gespräch: haben oder sein + Partizip II am Ende."
+   },
+   "rules": [
+    {
+     "it": "Con sein: verbi di movimento da un luogo all’altro o di cambiamento di stato, più sein, bleiben, passieren.",
+     "de": "Mit sein: Bewegung von A nach B, Zustandswechsel, dazu sein, bleiben, passieren.",
+     "ex": [
+      [
+       "Wir sind in die Berge gefahren.",
+       "Siamo andati in montagna."
+      ],
+      [
+       "Was ist passiert?",
+       "Che cosa è successo?"
+      ]
+     ]
+    },
+    {
+     "it": "Con haben: quasi tutti gli altri verbi, compresi i riflessivi.",
+     "de": "Mit haben: fast alle anderen Verben, auch reflexive.",
+     "ex": [
+      [
+       "Ich habe mich gefreut.",
+       "Mi sono rallegrato."
+      ]
+     ]
+    },
+    {
+     "it": "Participio: ge-…-t (gemacht), ge-…-en (gegangen). Senza ge- i verbi in -ieren e quelli con be-, ver-, er-, ent-, ge-, zer-.",
+     "de": "Partizip: ge-…-t, ge-…-en. Ohne ge-: Verben auf -ieren und mit be-, ver-, er-, ent-, ge-, zer-.",
+     "ex": [
+      [
+       "Ich habe telefoniert.",
+       "Ho telefonato."
+      ],
+      [
+       "Er hat den Termin vergessen.",
+       "Ha dimenticato l’appuntamento."
+      ]
+     ]
+    }
+   ],
+   "ex": [
+    {
+     "t": "mc",
+     "q": "Wir ___ gestern spät nach Hause gekommen.",
+     "o": [
+      "haben",
+      "sind",
+      "werden"
+     ],
+     "a": 1,
+     "it": "kommen indica movimento: sein.",
+     "de": "kommen = Bewegung: sein."
+    },
+    {
+     "t": "mc",
+     "q": "Ich ___ am Wochenende viel fotografiert.",
+     "o": [
+      "habe",
+      "bin",
+      "war"
+     ],
+     "a": 0,
+     "it": "fotografieren vuole haben.",
+     "de": "fotografieren bildet das Perfekt mit haben."
+    },
+    {
+     "t": "mc",
+     "q": "Was hat er dir ___?",
+     "o": [
+      "erzählt",
+      "geerzählt",
+      "erzählen"
+     ],
+     "a": 0,
+     "it": "I verbi con er- non prendono ge-.",
+     "de": "Verben mit er- haben kein ge-."
+    },
+    {
+     "t": "gap",
+     "q": "Wir haben auf dem Gipfel ein Picknick ___ (machen).",
+     "a": [
+      "gemacht"
+     ],
+     "it": "Verbo regolare: ge-…-t.",
+     "de": "Regelmäßiges Verb: ge-…-t."
+    },
+    {
+     "t": "gap",
+     "q": "Sie ist den ganzen Tag im Bett ___ (bleiben).",
+     "a": [
+      "geblieben"
+     ],
+     "it": "bleiben → geblieben, con sein.",
+     "de": "bleiben → geblieben, mit sein."
+    },
+    {
+     "t": "gap",
+     "q": "Ich habe das Fenster ___ (aufmachen).",
+     "a": [
+      "aufgemacht"
+     ],
+     "it": "Nei separabili il ge- va in mezzo.",
+     "de": "Bei trennbaren Verben steht ge in der Mitte."
+    },
+    {
+     "t": "mc",
+     "q": "Welcher Satz ist richtig?",
+     "o": [
+      "Ich bin gestern um 7 Uhr aufgestanden.",
+      "Ich habe gestern um 7 Uhr aufgestanden.",
+      "Ich bin gestern um 7 Uhr aufstehen."
+     ],
+     "a": 0,
+     "it": "aufstehen è un cambiamento di stato: sein.",
+     "de": "aufstehen ist ein Zustandswechsel: sein."
+    },
+    {
+     "t": "gap",
+     "q": "Hast du schon mit dem Arzt ___ (telefonieren)?",
+     "a": [
+      "telefoniert"
+     ],
+     "it": "I verbi in -ieren non prendono ge-.",
+     "de": "Verben auf -ieren haben kein ge-."
+    }
+   ]
+  },
+  {
+   "id": "praeteritum",
+   "title": "Präteritum: sein, haben, Modalverben",
+   "it": "Präteritum",
+   "level": "B1",
+   "sum": {
+    "it": "Nel parlato si usa soprattutto con sein, haben e i modali; nei racconti scritti con tutti i verbi.",
+    "de": "Im Gespräch vor allem bei sein, haben und Modalverben; in schriftlichen Berichten bei allen Verben."
+   },
+   "rules": [
+    {
+     "it": "sein → war, haben → hatte. I modali perdono l’Umlaut: können → konnte, müssen → musste, dürfen → durfte.",
+     "de": "sein → war, haben → hatte. Modalverben ohne Umlaut: konnte, musste, durfte.",
+     "ex": [
+      [
+       "Ich konnte leider nicht kommen.",
+       "Purtroppo non sono potuto venire."
+      ]
+     ]
+    },
+    {
+     "it": "Verbi regolari: radice + -te (ich machte). Irregolari: cambio di vocale, senza desinenza con ich ed er (ich ging, er kam).",
+     "de": "Regelmäßig: Stamm + -te. Unregelmäßig: Vokalwechsel, ich/er ohne Endung.",
+     "ex": [
+      [
+       "Er ging nach Hause und machte Kaffee.",
+       "Andò a casa e fece il caffè."
+      ]
+     ]
+    },
+    {
+     "it": "möchte al passato diventa wollte.",
+     "de": "Die Vergangenheit von möchte ist wollte.",
+     "ex": [
+      [
+       "Ich wollte dich anrufen.",
+       "Volevo chiamarti."
+      ]
+     ]
+    }
+   ],
+   "ex": [
+    {
+     "t": "gap",
+     "q": "Gestern ___ (sein) ich beim Zahnarzt.",
+     "a": [
+      "war"
+     ],
+     "it": "sein → ich war.",
+     "de": "sein → ich war."
+    },
+    {
+     "t": "gap",
+     "q": "Wir ___ (haben) leider keine Zeit.",
+     "a": [
+      "hatten"
+     ],
+     "it": "haben → wir hatten.",
+     "de": "haben → wir hatten."
+    },
+    {
+     "t": "mc",
+     "q": "Ich ___ nicht kommen, weil ich arbeiten musste.",
+     "o": [
+      "könnte",
+      "konnte",
+      "kann"
+     ],
+     "a": 1,
+     "it": "Passato: konnte. könnte è Konjunktiv II.",
+     "de": "Vergangenheit: konnte. könnte ist Konjunktiv II."
+    },
+    {
+     "t": "gap",
+     "q": "Als Kind ___ (dürfen) er nicht allein in die Stadt gehen.",
+     "a": [
+      "durfte"
+     ],
+     "it": "Al Präteritum senza Umlaut.",
+     "de": "Im Präteritum ohne Umlaut."
+    },
+    {
+     "t": "mc",
+     "q": "Vergangenheit von „ich möchte“:",
+     "o": [
+      "ich mochte",
+      "ich wollte",
+      "ich möchtete"
+     ],
+     "a": 1,
+     "it": "Per un desiderio al passato si usa wollte.",
+     "de": "Für einen Wunsch in der Vergangenheit: wollte."
+    },
+    {
+     "t": "gap",
+     "q": "Er ___ (gehen) ins Zimmer und machte das Licht an.",
+     "a": [
+      "ging"
+     ],
+     "it": "gehen → ging.",
+     "de": "gehen → ging."
+    },
+    {
+     "t": "mc",
+     "q": "Welche Form passt? „Es ___ einmal ein König.“",
+     "o": [
+      "gab",
+      "gibt",
+      "gäbe"
+     ],
+     "a": 0,
+     "it": "es gibt → es gab.",
+     "de": "es gibt → es gab."
+    },
+    {
+     "t": "gap",
+     "q": "Ihr ___ (müssen) gestern lange warten, oder?",
+     "a": [
+      "musstet"
+     ],
+     "it": "ihr musstet.",
+     "de": "ihr musstet."
+    }
+   ]
+  },
+  {
+   "id": "konj2",
+   "title": "Konjunktiv II: höflich sein, Vorschläge, Wünsche",
+   "it": "Konjunktiv II",
+   "level": "B1",
+   "sum": {
+    "it": "Serve per essere cortesi, fare proposte e parlare di situazioni irreali.",
+    "de": "Für höfliche Bitten, Vorschläge und irreale Situationen."
+   },
+   "rules": [
+    {
+     "it": "Cortesia e proposte: könnte, hätte, wäre, würde + infinito.",
+     "de": "Höflichkeit und Vorschläge: könnte, hätte, wäre, würde + Infinitiv.",
+     "ex": [
+      [
+       "Könnten Sie mir bitte helfen?",
+       "Potrebbe aiutarmi, per favore?"
+      ],
+      [
+       "Wir könnten am Samstag zusammen kochen.",
+       "Sabato potremmo cucinare insieme."
+      ]
+     ]
+    },
+    {
+     "it": "Situazioni irreali con wenn: il verbo al Konjunktiv II in entrambe le frasi.",
+     "de": "Irreale Bedingung mit wenn: Konjunktiv II in beiden Sätzen.",
+     "ex": [
+      [
+       "Wenn ich Zeit hätte, würde ich mitkommen.",
+       "Se avessi tempo, verrei anch’io."
+      ]
+     ]
+    },
+    {
+     "it": "Consigli: An deiner Stelle würde ich … · Du solltest …",
+     "de": "Ratschläge: An deiner Stelle würde ich … · Du solltest …",
+     "ex": [
+      [
+       "An deiner Stelle würde ich zum Arzt gehen.",
+       "Al posto tuo andrei dal medico."
+      ]
+     ]
+    }
+   ],
+   "ex": [
+    {
+     "t": "mc",
+     "q": "___ Sie mir bitte einen neuen Termin geben?",
+     "o": [
+      "Könnten",
+      "Konnten",
+      "Können Sie"
+     ],
+     "a": 0,
+     "it": "Richiesta cortese: könnten.",
+     "de": "Höfliche Bitte: könnten."
+    },
+    {
+     "t": "gap",
+     "q": "Wenn ich mehr Geld ___ (haben), würde ich reisen.",
+     "a": [
+      "hätte"
+     ],
+     "it": "Condizione irreale: hätte.",
+     "de": "Irreale Bedingung: hätte."
+    },
+    {
+     "t": "gap",
+     "q": "Es ___ (sein) schön, wenn du kommen könntest.",
+     "a": [
+      "wäre"
+     ],
+     "it": "sein → wäre.",
+     "de": "sein → wäre."
+    },
+    {
+     "t": "mc",
+     "q": "Wir ___ am Sonntag ins Kino gehen. Was meinst du?",
+     "o": [
+      "konnten",
+      "könnten",
+      "gekonnt"
+     ],
+     "a": 1,
+     "it": "Una proposta: könnten.",
+     "de": "Ein Vorschlag: könnten."
+    },
+    {
+     "t": "mc",
+     "q": "An deiner Stelle ___ ich mich entschuldigen.",
+     "o": [
+      "würde",
+      "werde",
+      "wurde"
+     ],
+     "a": 0,
+     "it": "Consiglio: würde + infinito.",
+     "de": "Ratschlag: würde + Infinitiv."
+    },
+    {
+     "t": "gap",
+     "q": "Du ___ (sollen) mehr schlafen. (consiglio)",
+     "a": [
+      "solltest"
+     ],
+     "it": "Consiglio: du solltest.",
+     "de": "Ratschlag: du solltest."
+    },
+    {
+     "t": "mc",
+     "q": "Welcher Satz ist am höflichsten?",
+     "o": [
+      "Geben Sie mir das Buch!",
+      "Ich will das Buch.",
+      "Würden Sie mir bitte das Buch geben?"
+     ],
+     "a": 2,
+     "it": "würden + bitte è la forma più cortese.",
+     "de": "würden + bitte ist am höflichsten."
+    },
+    {
+     "t": "gap",
+     "q": "Wenn er hier wäre, ___ (können) er uns helfen.",
+     "a": [
+      "könnte"
+     ],
+     "it": "Anche nella principale serve il Konjunktiv II.",
+     "de": "Auch im Hauptsatz steht der Konjunktiv II."
+    }
+   ]
+  },
+  {
+   "id": "dat-akk",
+   "title": "Dativ und Akkusativ",
+   "it": "Dativo e accusativo",
+   "level": "B1",
+   "sum": {
+    "it": "Chi riceve va al dativo, la cosa all’accusativo. Alcuni verbi vogliono sempre il dativo.",
+    "de": "Die Person steht oft im Dativ, die Sache im Akkusativ. Manche Verben haben immer den Dativ."
+   },
+   "rules": [
+    {
+     "it": "Accusativo: den, die, das, die. Dativo: dem, der, dem, den (+ -n al plurale).",
+     "de": "Akkusativ: den, die, das, die. Dativ: dem, der, dem, den (+ -n im Plural).",
+     "ex": [
+      [
+       "Ich schenke dem Kind einen Ball.",
+       "Regalo una palla al bambino."
+      ],
+      [
+       "Wir helfen den Kindern.",
+       "Aiutiamo i bambini."
+      ]
+     ]
+    },
+    {
+     "it": "Sempre dativo: helfen, danken, gefallen, gehören, antworten, schmecken, passen.",
+     "de": "Immer Dativ: helfen, danken, gefallen, gehören, antworten, schmecken, passen.",
+     "ex": [
+      [
+       "Der Ausflug hat mir gefallen.",
+       "La gita mi è piaciuta."
+      ]
+     ]
+    },
+    {
+     "it": "Preposizioni con dativo: aus, bei, mit, nach, seit, von, zu. Con accusativo: durch, für, gegen, ohne, um.",
+     "de": "Mit Dativ: aus, bei, mit, nach, seit, von, zu. Mit Akkusativ: durch, für, gegen, ohne, um.",
+     "ex": [
+      [
+       "Ich fahre mit dem Bus.",
+       "Vado in autobus."
+      ],
+      [
+       "Das ist für dich.",
+       "È per te."
+      ]
+     ]
+    }
+   ],
+   "ex": [
+    {
+     "t": "mc",
+     "q": "Ich danke ___ für die Einladung.",
+     "o": [
+      "dich",
+      "dir",
+      "du"
+     ],
+     "a": 1,
+     "it": "danken + dativo.",
+     "de": "danken + Dativ."
+    },
+    {
+     "t": "mc",
+     "q": "Das Buch gefällt ___ Lehrer.",
+     "o": [
+      "den",
+      "dem",
+      "der"
+     ],
+     "a": 1,
+     "it": "gefallen + dativo: dem Lehrer.",
+     "de": "gefallen + Dativ: dem Lehrer."
+    },
+    {
+     "t": "mc",
+     "q": "Ich kaufe ___ Freund ein Geschenk.",
+     "o": [
+      "meinen",
+      "meinem",
+      "mein"
+     ],
+     "a": 1,
+     "it": "La persona va al dativo.",
+     "de": "Die Person steht im Dativ."
+    },
+    {
+     "t": "gap",
+     "q": "Wir fahren mit ___ (der) Zug nach Wien.",
+     "a": [
+      "dem"
+     ],
+     "it": "mit + dativo.",
+     "de": "mit + Dativ."
+    },
+    {
+     "t": "gap",
+     "q": "Das Geschenk ist für ___ (mein) Bruder.",
+     "a": [
+      "meinen"
+     ],
+     "it": "für + accusativo, maschile: meinen.",
+     "de": "für + Akkusativ, maskulin: meinen."
+    },
+    {
+     "t": "mc",
+     "q": "Seit ___ Monat lerne ich Deutsch.",
+     "o": [
+      "einem",
+      "einen",
+      "ein"
+     ],
+     "a": 0,
+     "it": "seit + dativo.",
+     "de": "seit + Dativ."
+    },
+    {
+     "t": "gap",
+     "q": "Kannst du ___ (ich) helfen?",
+     "a": [
+      "mir"
+     ],
+     "it": "helfen + dativo: mir.",
+     "de": "helfen + Dativ: mir."
+    },
+    {
+     "t": "gap",
+     "q": "Ich besuche ___ (er) im Krankenhaus.",
+     "a": [
+      "ihn"
+     ],
+     "it": "besuchen + accusativo: ihn.",
+     "de": "besuchen + Akkusativ: ihn."
+    }
+   ]
+  },
+  {
+   "id": "wechsel",
+   "title": "Wechselpräpositionen: Wo? oder Wohin?",
+   "it": "Preposizioni a doppio caso",
+   "level": "B1",
+   "sum": {
+    "it": "in, an, auf, über, unter, vor, hinter, neben, zwischen: dativo o accusativo secondo la domanda.",
+    "de": "in, an, auf, über, unter, vor, hinter, neben, zwischen: Dativ oder Akkusativ, je nach Frage."
+   },
+   "rules": [
+    {
+     "it": "Wo? (dove, stato) → dativo. Wohin? (verso dove, direzione) → accusativo.",
+     "de": "Wo? → Dativ. Wohin? → Akkusativ.",
+     "ex": [
+      [
+       "Das Buch liegt auf dem Tisch.",
+       "Il libro è sul tavolo."
+      ],
+      [
+       "Ich lege das Buch auf den Tisch.",
+       "Metto il libro sul tavolo."
+      ]
+     ]
+    },
+    {
+     "it": "Coppie di verbi: liegen/legen, stehen/stellen, sitzen/setzen, hängen/hängen.",
+     "de": "Verbpaare: liegen/legen, stehen/stellen, sitzen/setzen, hängen/hängen.",
+     "ex": [
+      [
+       "Die Lampe steht neben dem Bett.",
+       "La lampada è accanto al letto."
+      ]
+     ]
+    },
+    {
+     "it": "Contrazioni: in dem = im, in das = ins, an dem = am, an das = ans.",
+     "de": "Kurzformen: im, ins, am, ans.",
+     "ex": [
+      [
+       "Wir gehen ins Kino.",
+       "Andiamo al cinema."
+      ],
+      [
+       "Wir sind im Kino.",
+       "Siamo al cinema."
+      ]
+     ]
+    }
+   ],
+   "ex": [
+    {
+     "t": "mc",
+     "q": "Wir waren am Wochenende in ___ Bergen.",
+     "o": [
+      "die",
+      "den",
+      "der"
+     ],
+     "a": 1,
+     "it": "Wo? → dativo plurale: den.",
+     "de": "Wo? → Dativ Plural: den."
+    },
+    {
+     "t": "mc",
+     "q": "Am Samstag fahren wir in ___ Berge.",
+     "o": [
+      "die",
+      "den",
+      "dem"
+     ],
+     "a": 0,
+     "it": "Wohin? → accusativo plurale: die.",
+     "de": "Wohin? → Akkusativ Plural: die."
+    },
+    {
+     "t": "gap",
+     "q": "Das Bild hängt an ___ (die) Wand.",
+     "a": [
+      "der"
+     ],
+     "it": "Wo? → dativo femminile: der.",
+     "de": "Wo? → Dativ feminin: der."
+    },
+    {
+     "t": "gap",
+     "q": "Stell die Blumen bitte auf ___ (der) Tisch!",
+     "a": [
+      "den"
+     ],
+     "it": "Wohin? → accusativo maschile: den.",
+     "de": "Wohin? → Akkusativ maskulin: den."
+    },
+    {
+     "t": "mc",
+     "q": "Er liegt seit Montag ___ Krankenhaus.",
+     "o": [
+      "ins",
+      "im",
+      "in"
+     ],
+     "a": 1,
+     "it": "Wo? → im (in dem).",
+     "de": "Wo? → im (in dem)."
+    },
+    {
+     "t": "mc",
+     "q": "Ich ___ die Flasche in den Kühlschrank.",
+     "o": [
+      "stehe",
+      "stelle",
+      "liege"
+     ],
+     "a": 1,
+     "it": "Azione con direzione: stellen.",
+     "de": "Handlung mit Richtung: stellen."
+    },
+    {
+     "t": "gap",
+     "q": "Wir treffen uns vor ___ (das) Bahnhofsgebäude.",
+     "a": [
+      "dem"
+     ],
+     "it": "Wo? → dativo neutro: dem.",
+     "de": "Wo? → Dativ neutral: dem."
+    },
+    {
+     "t": "mc",
+     "q": "Komm, wir setzen uns ___ Sofa!",
+     "o": [
+      "auf das",
+      "auf dem",
+      "am"
+     ],
+     "a": 0,
+     "it": "Wohin? → accusativo: auf das Sofa.",
+     "de": "Wohin? → Akkusativ: auf das Sofa."
+    }
+   ]
+  },
+  {
+   "id": "adj",
+   "title": "Adjektivdeklination",
+   "it": "Declinazione dell’aggettivo",
+   "level": "B1",
+   "sum": {
+    "it": "La desinenza dipende da articolo, genere e caso.",
+    "de": "Die Endung hängt von Artikel, Genus und Kasus ab."
+   },
+   "rules": [
+    {
+     "it": "Dopo der/die/das: -e al nominativo singolare (e accusativo femminile e neutro), -en in tutti gli altri casi.",
+     "de": "Nach der/die/das: -e im Nominativ Singular (auch Akkusativ feminin und neutral), sonst -en.",
+     "ex": [
+      [
+       "der schöne Ausflug, den schönen Ausflug",
+       "la bella gita (nom., acc.)"
+      ]
+     ]
+    },
+    {
+     "it": "Dopo ein/kein/mein: ein schöner Tag (m), eine schöne Reise (f), ein schönes Haus (n); al dativo sempre -en.",
+     "de": "Nach ein/kein/mein: ein schöner Tag, eine schöne Reise, ein schönes Haus; im Dativ immer -en.",
+     "ex": [
+      [
+       "mit einem guten Freund",
+       "con un buon amico"
+      ]
+     ]
+    },
+    {
+     "it": "Senza articolo l’aggettivo prende la desinenza dell’articolo.",
+     "de": "Ohne Artikel bekommt das Adjektiv die Endung des Artikels.",
+     "ex": [
+      [
+       "frisches Brot, mit frischem Brot",
+       "pane fresco, con pane fresco"
+      ]
+     ]
+    }
+   ],
+   "ex": [
+    {
+     "t": "mc",
+     "q": "Das war ein ___ Tag.",
+     "o": [
+      "schöner",
+      "schöne",
+      "schönes"
+     ],
+     "a": 0,
+     "it": "ein + maschile nominativo: -er.",
+     "de": "ein + maskulin Nominativ: -er."
+    },
+    {
+     "t": "mc",
+     "q": "Ich habe einen ___ Film gesehen.",
+     "o": [
+      "interessanter",
+      "interessanten",
+      "interessantes"
+     ],
+     "a": 1,
+     "it": "Accusativo maschile: -en.",
+     "de": "Akkusativ maskulin: -en."
+    },
+    {
+     "t": "gap",
+     "q": "Wir wohnen in einem klein___ Haus.",
+     "a": [
+      "en",
+      "kleinen"
+     ],
+     "it": "Dativo: sempre -en.",
+     "de": "Dativ: immer -en."
+    },
+    {
+     "t": "gap",
+     "q": "Sie trägt ein rot___ Kleid.",
+     "a": [
+      "es",
+      "rotes"
+     ],
+     "it": "ein + neutro: -es.",
+     "de": "ein + neutral: -es."
+    },
+    {
+     "t": "mc",
+     "q": "Die ___ Leute im Kurs sind sehr freundlich.",
+     "o": [
+      "neue",
+      "neuen",
+      "neuer"
+     ],
+     "a": 1,
+     "it": "Plurale con die: -en.",
+     "de": "Plural mit die: -en."
+    },
+    {
+     "t": "mc",
+     "q": "Ich trinke gern ___ Tee.",
+     "o": [
+      "heißer",
+      "heißen",
+      "heiße"
+     ],
+     "a": 1,
+     "it": "Senza articolo, accusativo maschile: -en.",
+     "de": "Ohne Artikel, Akkusativ maskulin: -en."
+    },
+    {
+     "t": "gap",
+     "q": "Mit freundlich___ Grüßen",
+     "a": [
+      "en",
+      "freundlichen"
+     ],
+     "it": "Dativo plurale: -en. La formula di chiusura più comune.",
+     "de": "Dativ Plural: -en. Die übliche Grußformel."
+    },
+    {
+     "t": "mc",
+     "q": "Das ist die ___ Wohnung von allen.",
+     "o": [
+      "billigste",
+      "billigsten",
+      "billigster"
+     ],
+     "a": 0,
+     "it": "die + femminile nominativo: -e.",
+     "de": "die + feminin Nominativ: -e."
+    }
+   ]
+  },
+  {
+   "id": "relativ",
+   "title": "Relativsätze",
+   "it": "Frasi relative",
+   "level": "B1",
+   "sum": {
+    "it": "Il pronome relativo ha il genere del nome e il caso della sua funzione; il verbo va in fondo.",
+    "de": "Das Relativpronomen hat das Genus des Nomens und den Kasus seiner Funktion; das Verb steht am Ende."
+   },
+   "rules": [
+    {
+     "it": "Nominativo: der, die, das, die. Accusativo: den, die, das, die. Dativo: dem, der, dem, denen.",
+     "de": "Nominativ: der, die, das, die. Akkusativ: den, die, das, die. Dativ: dem, der, dem, denen.",
+     "ex": [
+      [
+       "Der Mann, der dort steht, ist mein Lehrer.",
+       "L’uomo che è lì è il mio insegnante."
+      ],
+      [
+       "Der Film, den ich gesehen habe, war toll.",
+       "Il film che ho visto era fantastico."
+      ]
+     ]
+    },
+    {
+     "it": "Con preposizione: la preposizione precede il pronome.",
+     "de": "Mit Präposition: Sie steht vor dem Pronomen.",
+     "ex": [
+      [
+       "Die Freundin, mit der ich reise, heißt Anna.",
+       "L’amica con cui viaggio si chiama Anna."
+      ]
+     ]
+    },
+    {
+     "it": "Dopo alles, etwas, nichts si usa was; per i luoghi anche wo.",
+     "de": "Nach alles, etwas, nichts: was; bei Orten auch wo.",
+     "ex": [
+      [
+       "Alles, was er sagt, stimmt.",
+       "Tutto ciò che dice è vero."
+      ]
+     ]
+    }
+   ],
+   "ex": [
+    {
+     "t": "mc",
+     "q": "Das ist der Freund, ___ mir geholfen hat.",
+     "o": [
+      "der",
+      "den",
+      "dem"
+     ],
+     "a": 0,
+     "it": "È soggetto: nominativo der.",
+     "de": "Subjekt: Nominativ der."
+    },
+    {
+     "t": "mc",
+     "q": "Der Ausflug, ___ wir gemacht haben, war toll.",
+     "o": [
+      "der",
+      "den",
+      "dem"
+     ],
+     "a": 1,
+     "it": "Complemento oggetto maschile: den.",
+     "de": "Akkusativ maskulin: den."
+    },
+    {
+     "t": "mc",
+     "q": "Die Leute, mit ___ ich arbeite, sind nett.",
+     "o": [
+      "die",
+      "den",
+      "denen"
+     ],
+     "a": 2,
+     "it": "mit + dativo plurale: denen.",
+     "de": "mit + Dativ Plural: denen."
+    },
+    {
+     "t": "gap",
+     "q": "Die Ärztin, bei ___ ich einen Termin habe, ist krank.",
+     "a": [
+      "der"
+     ],
+     "it": "bei + dativo femminile: der.",
+     "de": "bei + Dativ feminin: der."
+    },
+    {
+     "t": "gap",
+     "q": "Das ist etwas, ___ mich sehr interessiert.",
+     "a": [
+      "was"
+     ],
+     "it": "Dopo etwas: was.",
+     "de": "Nach etwas: was."
+    },
+    {
+     "t": "mc",
+     "q": "Welcher Satz ist richtig?",
+     "o": [
+      "Das Handy, das ich gekauft habe, ist teuer.",
+      "Das Handy, das ich habe gekauft, ist teuer.",
+      "Das Handy, was ich gekauft habe, ist teuer."
+     ],
+     "a": 0,
+     "it": "Pronome das e verbo coniugato in fondo.",
+     "de": "Pronomen das und konjugiertes Verb am Ende."
+    },
+    {
+     "t": "gap",
+     "q": "Die Stadt, in ___ ich wohne, ist klein.",
+     "a": [
+      "der"
+     ],
+     "it": "in + dativo femminile: der.",
+     "de": "in + Dativ feminin: der."
+    },
+    {
+     "t": "mc",
+     "q": "Der Kollege, ___ ich das Buch gegeben habe, liest gern.",
+     "o": [
+      "den",
+      "dem",
+      "der"
+     ],
+     "a": 1,
+     "it": "geben: la persona va al dativo.",
+     "de": "geben: Person im Dativ."
+    }
+   ]
+  },
+  {
+   "id": "konnektoren",
+   "title": "Konnektoren: deshalb, trotzdem, außerdem",
+   "it": "Connettori",
+   "level": "B1",
+   "sum": {
+    "it": "Collegano due principali: dopo il connettore viene subito il verbo.",
+    "de": "Sie verbinden Hauptsätze: Nach dem Konnektor folgt sofort das Verb."
+   },
+   "rules": [
+    {
+     "it": "deshalb / deswegen / darum (perciò), trotzdem (ciononostante), außerdem (inoltre), dann (poi): verbo al secondo posto.",
+     "de": "deshalb, trotzdem, außerdem, dann: Das Verb steht auf Position 2.",
+     "ex": [
+      [
+       "Es regnet, deshalb bleibe ich zu Hause.",
+       "Piove, perciò resto a casa."
+      ],
+      [
+       "Es regnet. Trotzdem gehe ich spazieren.",
+       "Piove. Ciononostante vado a passeggio."
+      ]
+     ]
+    },
+    {
+     "it": "und, aber, oder, denn, sondern non contano come posizione.",
+     "de": "und, aber, oder, denn, sondern stehen auf Position 0.",
+     "ex": [
+      [
+       "Ich mag Tee, aber ich trinke lieber Kaffee.",
+       "Mi piace il tè, ma preferisco il caffè."
+      ]
+     ]
+    },
+    {
+     "it": "Per esprimere un’opinione: Meiner Meinung nach … · Einerseits …, andererseits … · Zum Beispiel …",
+     "de": "Für die Meinung: Meiner Meinung nach … · Einerseits …, andererseits … · Zum Beispiel …",
+     "ex": [
+      [
+       "Meiner Meinung nach ist das praktisch.",
+       "Secondo me è pratico."
+      ]
+     ]
+    }
+   ],
+   "ex": [
+    {
+     "t": "mc",
+     "q": "Ich bin krank, ___ kann ich nicht kommen.",
+     "o": [
+      "weil",
+      "deshalb",
+      "obwohl"
+     ],
+     "a": 1,
+     "it": "Conseguenza, verbo subito dopo: deshalb.",
+     "de": "Folge, Verb direkt danach: deshalb."
+    },
+    {
+     "t": "mc",
+     "q": "Das Handy war teuer. ___ habe ich es gekauft.",
+     "o": [
+      "Trotzdem",
+      "Deshalb",
+      "Weil"
+     ],
+     "a": 0,
+     "it": "Contrasto con quanto ci si aspetta: trotzdem.",
+     "de": "Gegen die Erwartung: trotzdem."
+    },
+    {
+     "t": "mc",
+     "q": "Welcher Satz ist richtig?",
+     "o": [
+      "Außerdem ich finde das zu teuer.",
+      "Außerdem finde ich das zu teuer.",
+      "Außerdem das finde ich zu teuer."
+     ],
+     "a": 1,
+     "it": "Dopo außerdem viene il verbo.",
+     "de": "Nach außerdem kommt das Verb."
+    },
+    {
+     "t": "gap",
+     "q": "Meiner Meinung nach ___ (sein) Online-Shopping bequem.",
+     "a": [
+      "ist"
+     ],
+     "it": "Il verbo sta al secondo posto.",
+     "de": "Das Verb steht auf Position 2."
+    },
+    {
+     "t": "mc",
+     "q": "Ich kaufe nicht online, ___ im Geschäft.",
+     "o": [
+      "aber",
+      "sondern",
+      "oder"
+     ],
+     "a": 1,
+     "it": "Dopo una negazione che si corregge: sondern.",
+     "de": "Nach einer Verneinung zur Korrektur: sondern."
+    },
+    {
+     "t": "gap",
+     "q": "Einerseits spart man Zeit, ___ fehlt der Kontakt zu Menschen.",
+     "a": [
+      "andererseits"
+     ],
+     "it": "Coppia fissa: einerseits … andererseits.",
+     "de": "Festes Paar: einerseits … andererseits."
+    },
+    {
+     "t": "mc",
+     "q": "Zuerst kaufen wir ein, ___ kochen wir.",
+     "o": [
+      "dann",
+      "denn",
+      "damit"
+     ],
+     "a": 0,
+     "it": "Sequenza temporale: dann.",
+     "de": "Zeitliche Folge: dann."
+    },
+    {
+     "t": "mc",
+     "q": "Er hat viel gelernt, ___ hat er die Prüfung bestanden.",
+     "o": [
+      "trotzdem",
+      "deswegen",
+      "weil"
+     ],
+     "a": 1,
+     "it": "Conseguenza logica: deswegen.",
+     "de": "Logische Folge: deswegen."
+    }
+   ]
+  },
+  {
+   "id": "infinitiv",
+   "title": "Infinitiv mit zu, um … zu, damit",
+   "it": "Infinito con zu",
+   "level": "B1",
+   "sum": {
+    "it": "Molte espressioni vogliono zu + infinito; per lo scopo si usa um … zu.",
+    "de": "Viele Ausdrücke brauchen zu + Infinitiv; für den Zweck steht um … zu."
+   },
+   "rules": [
+    {
+     "it": "Dopo Lust haben, Zeit haben, versuchen, vergessen, es ist wichtig …: zu + infinito in fondo.",
+     "de": "Nach Lust haben, Zeit haben, versuchen, vergessen, es ist wichtig …: zu + Infinitiv am Ende.",
+     "ex": [
+      [
+       "Ich habe Lust, ins Kino zu gehen.",
+       "Ho voglia di andare al cinema."
+      ]
+     ]
+    },
+    {
+     "it": "Senza zu: verbi modali, werden, gehen, bleiben, lassen, sehen, hören.",
+     "de": "Ohne zu: Modalverben, werden, gehen, bleiben, lassen, sehen, hören.",
+     "ex": [
+      [
+       "Ich muss heute arbeiten.",
+       "Oggi devo lavorare."
+      ]
+     ]
+    },
+    {
+     "it": "Scopo: um … zu se il soggetto è lo stesso, damit se è diverso. Nei separabili zu va in mezzo: anzurufen.",
+     "de": "Zweck: um … zu bei gleichem Subjekt, damit bei verschiedenen. Trennbar: anzurufen.",
+     "ex": [
+      [
+       "Ich spare, um zu reisen.",
+       "Risparmio per viaggiare."
+      ],
+      [
+       "Ich spreche laut, damit du mich hörst.",
+       "Parlo forte perché tu mi senta."
+      ]
+     ]
+    }
+   ],
+   "ex": [
+    {
+     "t": "mc",
+     "q": "Ich habe leider keine Zeit, dich ___.",
+     "o": [
+      "besuchen",
+      "zu besuchen",
+      "besuche"
+     ],
+     "a": 1,
+     "it": "Zeit haben + zu.",
+     "de": "Zeit haben + zu."
+    },
+    {
+     "t": "mc",
+     "q": "Ich kann heute nicht ___.",
+     "o": [
+      "zu kommen",
+      "kommen",
+      "gekommen"
+     ],
+     "a": 1,
+     "it": "Con i modali niente zu.",
+     "de": "Nach Modalverben ohne zu."
+    },
+    {
+     "t": "gap",
+     "q": "Vergiss nicht, mich ___ (anrufen)!",
+     "a": [
+      "anzurufen"
+     ],
+     "it": "Separabile: zu in mezzo.",
+     "de": "Trennbar: zu in der Mitte."
+    },
+    {
+     "t": "mc",
+     "q": "Ich gehe in den Supermarkt, ___ Brot zu kaufen.",
+     "o": [
+      "um",
+      "damit",
+      "für"
+     ],
+     "a": 0,
+     "it": "Stesso soggetto: um … zu.",
+     "de": "Gleiches Subjekt: um … zu."
+    },
+    {
+     "t": "mc",
+     "q": "Ich gebe dir meine Notizen, ___ du lernen kannst.",
+     "o": [
+      "um",
+      "damit",
+      "dass"
+     ],
+     "a": 1,
+     "it": "Soggetti diversi: damit.",
+     "de": "Verschiedene Subjekte: damit."
+    },
+    {
+     "t": "gap",
+     "q": "Es ist wichtig, jeden Tag ___ (lernen).",
+     "a": [
+      "zu lernen"
+     ],
+     "it": "es ist wichtig + zu.",
+     "de": "es ist wichtig + zu."
+    },
+    {
+     "t": "mc",
+     "q": "Hast du Lust, am Samstag mit mir ___?",
+     "o": [
+      "wandern",
+      "zu wandern",
+      "wanderst"
+     ],
+     "a": 1,
+     "it": "Lust haben + zu.",
+     "de": "Lust haben + zu."
+    },
+    {
+     "t": "mc",
+     "q": "Ich lasse mein Auto ___.",
+     "o": [
+      "zu reparieren",
+      "reparieren",
+      "repariert"
+     ],
+     "a": 1,
+     "it": "lassen + infinito senza zu.",
+     "de": "lassen + Infinitiv ohne zu."
+    }
+   ]
+  },
+  {
+   "id": "passiv",
+   "title": "Passiv Präsens und Präteritum",
+   "it": "Passivo",
+   "level": "B1",
+   "sum": {
+    "it": "Conta l’azione, non chi la compie: werden + participio.",
+    "de": "Wichtig ist die Handlung, nicht die Person: werden + Partizip II."
+   },
+   "rules": [
+    {
+     "it": "Presente: wird / werden + participio. Passato: wurde / wurden + participio.",
+     "de": "Präsens: wird / werden + Partizip. Präteritum: wurde / wurden + Partizip.",
+     "ex": [
+      [
+       "Die Flaschen werden gereinigt.",
+       "Le bottiglie vengono pulite."
+      ],
+      [
+       "Das Haus wurde 1990 gebaut.",
+       "La casa è stata costruita nel 1990."
+      ]
+     ]
+    },
+    {
+     "it": "Chi compie l’azione: von + dativo.",
+     "de": "Wer handelt: von + Dativ.",
+     "ex": [
+      [
+       "Der Brief wurde von meiner Chefin geschrieben.",
+       "La lettera è stata scritta dalla mia capa."
+      ]
+     ]
+    },
+    {
+     "it": "Con i modali: modale + participio + werden.",
+     "de": "Mit Modalverb: Modalverb + Partizip + werden.",
+     "ex": [
+      [
+       "Der Termin muss verschoben werden.",
+       "L’appuntamento deve essere spostato."
+      ]
+     ]
+    }
+   ],
+   "ex": [
+    {
+     "t": "mc",
+     "q": "In Deutschland ___ viel Brot gegessen.",
+     "o": [
+      "wird",
+      "werden",
+      "ist"
+     ],
+     "a": 0,
+     "it": "viel Brot è singolare: wird.",
+     "de": "viel Brot ist Singular: wird."
+    },
+    {
+     "t": "mc",
+     "q": "Die Pakete ___ gestern geliefert.",
+     "o": [
+      "werden",
+      "wurden",
+      "worden"
+     ],
+     "a": 1,
+     "it": "gestern: passato, plurale wurden.",
+     "de": "gestern: Präteritum, Plural wurden."
+    },
+    {
+     "t": "gap",
+     "q": "Das Auto wird gerade ___ (reparieren).",
+     "a": [
+      "repariert"
+     ],
+     "it": "Participio in fondo, senza ge-.",
+     "de": "Partizip am Ende, ohne ge-."
+    },
+    {
+     "t": "mc",
+     "q": "Das Buch wurde ___ einer jungen Autorin geschrieben.",
+     "o": [
+      "von",
+      "mit",
+      "bei"
+     ],
+     "a": 0,
+     "it": "Agente: von + dativo.",
+     "de": "Handelnde Person: von + Dativ."
+    },
+    {
+     "t": "gap",
+     "q": "Der Termin muss leider verschoben ___.",
+     "a": [
+      "werden"
+     ],
+     "it": "Modale + participio + werden.",
+     "de": "Modalverb + Partizip + werden."
+    },
+    {
+     "t": "mc",
+     "q": "Aktiv: „Man spricht hier Deutsch.“ Passiv:",
+     "o": [
+      "Hier wird Deutsch gesprochen.",
+      "Hier wurde Deutsch sprechen.",
+      "Hier ist Deutsch gesprochen werden."
+     ],
+     "a": 0,
+     "it": "werden al presente + participio.",
+     "de": "werden im Präsens + Partizip."
+    },
+    {
+     "t": "gap",
+     "q": "Wann ___ (werden) diese Schule gebaut? – Im Jahr 1985.",
+     "a": [
+      "wurde"
+     ],
+     "it": "Passato singolare: wurde.",
+     "de": "Präteritum Singular: wurde."
+    },
+    {
+     "t": "mc",
+     "q": "Alte Batterien ___ nicht in den Hausmüll geworfen werden.",
+     "o": [
+      "dürfen",
+      "darf",
+      "durften"
+     ],
+     "a": 0,
+     "it": "Plurale: dürfen.",
+     "de": "Plural: dürfen."
+    }
+   ]
+  },
+  {
+   "id": "verbprep",
+   "title": "Verben mit Präpositionen: worauf, darauf",
+   "it": "Verbi con preposizione",
+   "level": "B1",
+   "sum": {
+    "it": "La preposizione va imparata insieme al verbo e al caso.",
+    "de": "Die Präposition lernt man mit dem Verb und dem Kasus zusammen."
+   },
+   "rules": [
+    {
+     "it": "Con accusativo: sich freuen auf / über, warten auf, denken an, sich interessieren für, sich kümmern um.",
+     "de": "Mit Akkusativ: sich freuen auf / über, warten auf, denken an, sich interessieren für, sich kümmern um.",
+     "ex": [
+      [
+       "Ich freue mich auf deinen Besuch.",
+       "Non vedo l’ora della tua visita."
+      ]
+     ]
+    },
+    {
+     "it": "Con dativo: teilnehmen an, sprechen mit, träumen von, Angst haben vor, sich treffen mit.",
+     "de": "Mit Dativ: teilnehmen an, sprechen mit, träumen von, Angst haben vor, sich treffen mit.",
+     "ex": [
+      [
+       "Ich nehme an einem Kurs teil.",
+       "Partecipo a un corso."
+      ]
+     ]
+    },
+    {
+     "it": "Cose: wo(r)- nelle domande, da(r)- nelle risposte. Persone: preposizione + pronome.",
+     "de": "Sachen: wo(r)- und da(r)-. Personen: Präposition + Pronomen.",
+     "ex": [
+      [
+       "Worauf wartest du? – Auf den Bus. Ich warte darauf.",
+       "Che cosa aspetti? – L’autobus. Lo aspetto."
+      ],
+      [
+       "Auf wen wartest du? – Auf Anna. Ich warte auf sie.",
+       "Chi aspetti? – Anna. La aspetto."
+      ]
+     ]
+    }
+   ],
+   "ex": [
+    {
+     "t": "mc",
+     "q": "Ich freue mich ___ das Wochenende (es kommt noch).",
+     "o": [
+      "über",
+      "auf",
+      "für"
+     ],
+     "a": 1,
+     "it": "Qualcosa di futuro: sich freuen auf.",
+     "de": "Etwas in der Zukunft: sich freuen auf."
+    },
+    {
+     "t": "mc",
+     "q": "Interessierst du dich ___ Technik?",
+     "o": [
+      "für",
+      "an",
+      "um"
+     ],
+     "a": 0,
+     "it": "sich interessieren für.",
+     "de": "sich interessieren für."
+    },
+    {
+     "t": "mc",
+     "q": "Wir warten ___ den Bus.",
+     "o": [
+      "für",
+      "auf",
+      "an"
+     ],
+     "a": 1,
+     "it": "warten auf + accusativo.",
+     "de": "warten auf + Akkusativ."
+    },
+    {
+     "t": "gap",
+     "q": "Er nimmt ___ dem Ausflug teil.",
+     "a": [
+      "an"
+     ],
+     "it": "teilnehmen an + dativo.",
+     "de": "teilnehmen an + Dativ."
+    },
+    {
+     "t": "mc",
+     "q": "___ denkst du? – An die Prüfung.",
+     "o": [
+      "Woran",
+      "Worauf",
+      "An wen"
+     ],
+     "a": 0,
+     "it": "denken an, una cosa: woran.",
+     "de": "denken an, Sache: woran."
+    },
+    {
+     "t": "mc",
+     "q": "___ hast du gesprochen? – Mit meiner Chefin.",
+     "o": [
+      "Womit",
+      "Mit wem",
+      "Worüber"
+     ],
+     "a": 1,
+     "it": "Persona: preposizione + wem.",
+     "de": "Person: Präposition + wem."
+    },
+    {
+     "t": "gap",
+     "q": "Vielen Dank für das Geschenk! Ich habe mich sehr ___ gefreut.",
+     "a": [
+      "darüber"
+     ],
+     "it": "sich freuen über → darüber.",
+     "de": "sich freuen über → darüber."
+    },
+    {
+     "t": "gap",
+     "q": "Wer kümmert sich ___ die Kinder?",
+     "a": [
+      "um"
+     ],
+     "it": "sich kümmern um + accusativo.",
+     "de": "sich kümmern um + Akkusativ."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+# Deutschkasten – guida per chi lo gestisce
+
+App a sé stante per preparare il B1. È nata dal codice del Wortschatzkasten, ma non ha più niente in comune con quello: nome, icona, dati sul telefono, cache e file di backup sono suoi. Aggiornare una delle due app non cambia l'altra.
+
+Per portare qui i propri progressi: esporta un backup dal Wortschatzkasten e importalo in ⋯ → Backup. Il contrario non è possibile: il Wortschatzkasten rifiuta i backup di quest'app.
+
+## Provarlo sul computer
+
+L'app va aperta da un indirizzo `http://`, non con un doppio clic sul file.
+
+```bash
+python3 -m http.server 8080
+```
+
+Lancialo dalla cartella del progetto, aspetta la scritta «Serving HTTP» (può metterci mezzo minuto) e apri `http://localhost:8080`. I dati di prova restano in quel browser e non toccano quelli del telefono.
+
+## Dove sta cosa
+
+| File | Contenuto |
+|---|---|
+| `index.html` | base dell'app: lessico, ripasso, quiz, progressi, impostazioni, backup, temi |
+| `js/home.js` | schermata Start |
+| `js/lesen.js`, `js/hoeren.js` | Lesen e Hören |
+| `js/pruefung.js` | Schreiben e Sprechen |
+| `js/grammatik.js` | schede ed esercizi di grammatica |
+| `js/i18n.js` | tutti i testi dell'interfaccia, in italiano e tedesco |
+| `modules.css` | aspetto dei moduli (i colori vengono dai temi) |
+| `vocab-data.json` | lessico di base: una copia propria, che qui si modifica liberamente |
+| `data/aufgaben.json` | tracce di Schreiben e Sprechen |
+| `data/grammatik.json` | schede di grammatica |
+| `data/hoeren.json` | podcast, episodi scelti, parole e quiz |
+| `data/lesen.json` | fonti degli articoli |
+| `data/*-feed.json` | novità dai feed: li scrive l'automatismo, non modificarli a mano |
+
+Quando aggiungi un **file** nuovo, mettilo anche nell'elenco `SHELL_FILES` di `service-worker.js` e aumenta il numero in `CACHE_NAME`. Per modificare file che ci sono già non serve.
+
+## Aggiungere una traccia
+
+Per chiunque usi l'app: un blocco in più in `tasks` dentro `data/aufgaben.json`.
+
+```json
+{
+  "id": "set2-s1", "set": "set2", "skill": "schreiben", "type": 1,
+  "title": "Titolo", "kind": "E-Mail an eine Freundin", "diff": 2, "min": 20, "words": 80,
+  "text": [{ "p": "Paragrafo" }, { "ul": ["Punto 1", "Punto 2"] }, { "p": "Consegna" }],
+  "topics": ["Sentimenti"], "gram": ["perfekt", "nebensatz"]
+}
+```
+
+- `skill`: `schreiben` o `sprechen`. `type`: Aufgabe 1, 2 o 3. `diff`: da 1 a 3.
+- `topics`: nomi degli argomenti come in `vocab-data.json`. `gram`: codici delle schede in `data/grammatik.json`. Creano i rimandi al ripasso.
+- Se un gruppo ha tutte e tre le Aufgaben e compare in `sets`, l'app crea da sola la prova completa.
+- Per Sprechen 2 si può aggiungere `slides`, l'elenco dei titoli delle cinque diapositive.
+
+Solo per sé: Schreiben o Sprechen → «+ Aggiungi una traccia». Resta sul telefono e nel backup.
+
+**Diritti d'autore:** se il repository è pubblico, le tracce ufficiali di Goethe-Institut e ÖSD non possono starci: usa tracce scritte da te e aggiungi quelle ufficiali solo come tracce personali.
+
+## Podcast, episodi e articoli
+
+- **Automatismo:** `.github/workflows/feeds.yml` legge i feed quattro volte al giorno e salva titoli, anteprime e link. Dopo la pubblicazione controlla nella scheda *Actions* di GitHub che «Aggiorna podcast e articoli» sia attivo e avvialo una volta con *Run workflow*. Se il salvataggio viene rifiutato: *Settings → Actions → General → Workflow permissions → Read and write*.
+- **Un podcast per tutti:** aggiungi un blocco in `podcasts` di `data/hoeren.json` con `id`, `title`, `url`, `feed`, `cover`, `cats`, `level` e le descrizioni `it` e `de`.
+- **Un podcast solo per sé:** Hören → «Podcast e feed» → «+ Podcast». Alcuni siti non permettono la lettura dal browser: in quel caso l'app lo dice e gli episodi si aggiungono a mano.
+- **Una fonte di articoli:** un blocco in `sources` di `data/lesen.json`.
+- Nel repository entrano solo titoli, descrizioni e link. Mai audio, trascrizioni o articoli interi.
+
+## Quiz di ascolto
+
+I quiz si basano su una trascrizione, mai sul titolo. Nella pagina di un episodio, «Prepara il quiz» crea la richiesta per un'IA partendo dalla trascrizione che incolli. Al ritorno l'app scarta le domande la cui citazione non compare nel testo.
+
+## Tradurre o correggere un testo
+
+In `js/i18n.js` ogni riga è `"chiave": ["italiano", "tedesco"]`. Il segno `|` separa singolare e plurale; le parti fra graffe, come `{n}`, vanno lasciate.
+
+Restano nella lingua originale:
+
+- i contenuti didattici (vocaboli, esempi, tracce, titoli di articoli e podcast);
+- il nome dell'app e le scorciatoie dell'icona, che stanno in `manifest.json` e valgono per tutti;
+- le finestre del telefono o del browser (permessi, scelta dei file);
+- parole, note e argomenti scritti da chi usa l'app.
+
+## Backup
+
+Il file di backup ora contiene anche Lesen, Hören, Schreiben, Sprechen e grammatica. I backup del Wortschatzkasten si possono importare.
+
+## Notifiche
+
+Per ora non partono: hanno bisogno di un server che le spedisca, e quello del Wortschatzkasten appartiene all'altra app. Quando ne avrai uno tuo, scrivi il suo indirizzo in `PUSH_SERVER_URL` e la chiave pubblica in `VAPID_PUBLIC_KEY`, in `index.html`.
+
+## Da rivedere con chi insegna
+
+- Le 12 schede di grammatica e i 96 esercizi in `data/grammatik.json`.
+- I livelli B1/B2/C1 di podcast e articoli: sono stime.
+- Le 30 domande dei quiz di ascolto e le 167 parole abbinate agli episodi.
+- I pesi della prova completa di Schreiben (40/40/20).

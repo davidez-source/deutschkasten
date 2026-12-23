@@ -1,0 +1,33 @@
+name: Aggiorna podcast e articoli
+
+# Legge i feed RSS e salva titoli, anteprime e link in data/*-feed.json.
+# Parte da sola quattro volte al giorno; si può lanciare a mano dalla scheda Actions.
+on:
+  schedule:
+    - cron: "23 4,10,16,21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: feeds
+  cancel-in-progress: false
+
+jobs:
+  feeds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Leggi i feed
+        run: python3 tools/update_feeds.py
+      - name: Salva se ci sono novità
+        run: |
+          git add data/hoeren-feed.json data/lesen-feed.json
+          if git diff --cached --quiet; then echo "Nessuna novità"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Aggiorna podcast e articoli"
+          git pull --rebase
+          git push

@@ -1,0 +1,2512 @@
+{
+ "version": 1,
+ "categories": [
+  {
+   "id": "weltraum",
+   "name": "Weltraum & Astronomie",
+   "it": "Spazio, pianeti, missioni e cosmologia",
+   "de": "Planeten, Missionen, Universum"
+  },
+  {
+   "id": "technologie",
+   "name": "Technologie & KI",
+   "it": "Intelligenza artificiale, informatica, società digitale",
+   "de": "Künstliche Intelligenz, Informatik, digitale Gesellschaft"
+  },
+  {
+   "id": "nachrichten",
+   "name": "Nachrichten & Weltgeschehen",
+   "it": "Attualità, politica, economia",
+   "de": "Aktuelles, Politik, Wirtschaft"
+  },
+  {
+   "id": "wissenschaft",
+   "name": "Wissenschaft & Entdeckungen",
+   "it": "Ricerca, medicina, natura, divulgazione",
+   "de": "Forschung, Medizin, Natur"
+  }
+ ],
+ "podcasts": [
+  {
+   "id": "liftoff",
+   "title": "Ready for Liftoff!",
+   "publisher": "ARD / SWR Kultur",
+   "url": "https://www.swr.de/swrkultur/wissen/podcast-ready-for-liftoff-100.html",
+   "alt": "https://plus.rtl.de/ready-for-liftoff-der-raumfahrt-podcast-p_66921",
+   "feed": "https://www.swr.de/~podcast/swrkultur/wissen/podcast-ready-for-liftoff-100.xml",
+   "cover": "https://images.swr.de/image/bd81d362-9d00-4d27-9c5c-ff6c2441a2e5/AAABlpBdbDQ/AAABknAu9es/1x1-L/podcastbild-ready-for-liftoff-100.webp?width=320",
+   "cats": [
+    "weltraum"
+   ],
+   "level": "B2",
+   "it": "Il podcast di astronautica della ARD: razzi, missioni e storie dallo spazio, raccontate in modo vivace da un gruppo di giornalisti scientifici.",
+   "de": "Der Raumfahrt-Podcast der ARD: Raketen, Missionen und Geschichten aus dem All, locker erzählt."
+  },
+  {
+   "id": "sternzeit",
+   "title": "Sternzeit",
+   "publisher": "Deutschlandfunk",
+   "url": "https://www.deutschlandfunk.de/sternzeit-100.html",
+   "feed": "https://www.deutschlandfunk.de/sternzeit-102.xml",
+   "cover": "https://bilder.deutschlandfunk.de/FI/LE/_e/9f/FILE_e9fde3a06937cd67372dc0b544dd62f3/sternzeit-logo-100-768x768.jpg",
+   "cats": [
+    "weltraum",
+    "wissenschaft"
+   ],
+   "level": "B2",
+   "it": "Ogni giorno due minuti e mezzo sull’universo: ideale come ascolto breve quotidiano.",
+   "de": "Jeden Tag zweieinhalb Minuten über das Universum: ideal für das tägliche kurze Hören."
+  },
+  {
+   "id": "aufdistanz",
+   "title": "Auf Distanz",
+   "publisher": "Lars Naber",
+   "url": "https://aufdistanz.de/episoden/",
+   "feed": "https://aufdistanz.de/feed/m4a/",
+   "cover": "https://aufdistanz.de/wp-content/uploads/2015/10/auf_distanz_logo_1400-300x300.png",
+   "cats": [
+    "weltraum"
+   ],
+   "level": "C1",
+   "it": "Lunghe interviste a chi lavora davvero nella ricerca spaziale. Impegnativo, per approfondire.",
+   "de": "Lange Gespräche mit Menschen, die in der Raumfahrt arbeiten. Anspruchsvoll, zum Vertiefen."
+  },
+  {
+   "id": "cosmorama",
+   "title": "Cosmorama",
+   "publisher": "Stiftung Planetarium Berlin",
+   "url": "https://shows.acast.com/cosmorama",
+   "feed": "https://feeds.acast.com/public/shows/66eaa47c7333591fcfd46f8d",
+   "cover": "https://assets.pippa.io/shows/66eaa47c7333591fcfd46f8d/1727265539116-ceffcbf8-d30b-40a4-bd94-075818782e6d.jpeg",
+   "cats": [
+    "weltraum",
+    "wissenschaft"
+   ],
+   "level": "B2",
+   "it": "La trasmissione radiofonica del planetario di Berlino: un tema astronomico a puntata, con musica.",
+   "de": "Die Radiosendung des Berliner Planetariums: pro Folge ein Thema aus der Astronomie, mit Musik."
+  },
+  {
+   "id": "kiverstehen",
+   "title": "KI verstehen",
+   "publisher": "Deutschlandfunk",
+   "url": "https://www.deutschlandfunk.de/ki-verstehen-102.html",
+   "feed": "https://www.deutschlandfunk.de/ki-verstehen-102.xml",
+   "cover": "https://bilder.deutschlandfunk.de/7d/bd/b9/fc/7dbdb9fc-90b0-4dbf-9a1c-fe367d3eee79/ki-verstehen-cover-100-768x768.jpg",
+   "cats": [
+    "technologie"
+   ],
+   "level": "B2",
+   "it": "Ogni settimana una domanda concreta sull’intelligenza artificiale, spiegata con calma.",
+   "de": "Jede Woche eine konkrete Frage zur Künstlichen Intelligenz, verständlich erklärt."
+  },
+  {
+   "id": "quarks",
+   "title": "Quarks Daily",
+   "publisher": "WDR",
+   "url": "https://www.quarks.de/quarks-daily-podcast/",
+   "feed": "https://www1.wdr.de/mediathek/audio/daily-quarks/daily-quarks-podcast-104.podcast",
+   "cover": "https://www1.wdr.de/mediathek/audio/sendereihen-bilder/quarks-daily-podcast-cover-102~_v-Podcast.jpg",
+   "cats": [
+    "wissenschaft",
+    "technologie"
+   ],
+   "level": "B2",
+   "it": "Domande di tutti i giorni con la risposta della scienza: salute, clima, tecnologia, psicologia.",
+   "de": "Alltagsfragen mit Antworten aus der Wissenschaft: Gesundheit, Klima, Technik, Psychologie."
+  },
+  {
+   "id": "easygerman",
+   "title": "Easy German Podcast",
+   "publisher": "Easy German",
+   "url": "https://www.easygerman.org/podcast",
+   "feed": "https://www.easygerman.fm/rss",
+   "cover": "https://static.libsyn.com/p/assets/4/b/c/6/4bc68a67265de8e127a2322813b393ee/Easy_German_Podcast_Cover__public.jpg",
+   "cats": [
+    "nachrichten",
+    "technologie",
+    "wissenschaft"
+   ],
+   "level": "B1",
+   "it": "Conversazioni spontanee ma chiare su vita quotidiana, cultura e società. Il migliore per iniziare.",
+   "de": "Spontane, aber gut verständliche Gespräche über Alltag, Kultur und Gesellschaft. Ideal zum Einstieg."
+  },
+  {
+   "id": "topthema",
+   "title": "Top-Thema",
+   "publisher": "Deutsche Welle",
+   "url": "https://learngerman.dw.com/de/top-thema/s-55861562",
+   "feed": "https://rss.dw.com/xml/DKpodcast_topthemamitvokabeln_de",
+   "cover": "https://static.dw.com/image/64619300_7.jpg",
+   "cats": [
+    "nachrichten",
+    "wissenschaft"
+   ],
+   "level": "B1",
+   "it": "Notizie di circa tre minuti pensate per il livello B1, con manoscritto ed esercizi sulla pagina originale.",
+   "de": "Aktuelle Themen in etwa drei Minuten auf Niveau B1, mit Manuskript und Übungen auf der Originalseite."
+  },
+  {
+   "id": "ts100",
+   "title": "tagesschau in 100 Sekunden",
+   "publisher": "tagesschau",
+   "url": "https://www.tagesschau.de/tagesschau_in_100_sekunden/podcast-ts100-audio-100.html",
+   "feed": "https://www.tagesschau.de/multimedia/sendung/tagesschau_in_100_sekunden/podcast-ts100-audio-100~podcast.xml",
+   "cover": "https://images.tagesschau.de/image/b6d58cc5-0802-467d-a65f-4d3a951b0618/AAABmQ5lnas/AAABnSStX0g/1x1-big/podcast-tagesschau-100-sekunden-100.jpg?width=320",
+   "cats": [
+    "nachrichten"
+   ],
+   "level": "B2",
+   "live": true,
+   "cors": true,
+   "it": "Le notizie più importanti in 100 secondi. Il feed contiene solo l’ultima edizione, che cambia più volte al giorno.",
+   "de": "Die wichtigsten Nachrichten in 100 Sekunden. Im Feed steht immer nur die neueste Ausgabe."
+  },
+  {
+   "id": "15min",
+   "title": "15 Minuten",
+   "publisher": "tagesschau",
+   "url": "https://www.tagesschau.de/multimedia/podcast/15-minuten",
+   "feed": "https://www.tagesschau.de/multimedia/podcast/15-minuten/index~podcast.xml",
+   "cover": "https://images.tagesschau.de/image/5eb354fe-6af8-421f-8fa7-9d3672600d2e/AAABmwHhz-w/AAABnSStX0g/1x1-big/podcast-15-minuten-cover-100.jpg?width=320",
+   "cats": [
+    "nachrichten"
+   ],
+   "level": "B2",
+   "it": "Il podcast del mattino della tagesschau: tre temi concreti del giorno in un quarto d’ora.",
+   "de": "Der tagesschau-Podcast am Morgen: drei Themen des Tages in einer Viertelstunde."
+  },
+  {
+   "id": "dertag",
+   "title": "Der Tag",
+   "publisher": "Deutschlandfunk",
+   "url": "https://www.deutschlandfunk.de/podcast-104.html",
+   "feed": "https://www.deutschlandfunk.de/podcast-104.xml",
+   "cover": "https://bilder.deutschlandfunk.de/bd/9e/25/15/bd9e2515-dfc3-4239-afef-1e321d0aa088/podcast-der-tag-neu-100-768x768.jpg",
+   "cats": [
+    "nachrichten"
+   ],
+   "level": "C1",
+   "it": "Le notizie del giorno spiegate a fondo con i corrispondenti. Linguaggio politico, ritmo sostenuto.",
+   "de": "Die Themen des Tages mit Hintergründen und Korrespondenten. Politische Sprache, hohes Tempo."
+  },
+  {
+   "id": "kurzbuendig",
+   "title": "kurz & bündig",
+   "publisher": "Goethe-Institut · Europanetzwerk Deutsch",
+   "url": "https://kurz-buendig.stationista.com/",
+   "feed": "https://goethe-institut.stationista.com/feeds/kurz-buendig",
+   "cover": "https://goethe-institut.stationista.com/fd/63ef5908f5fbcd3a7b578efd/images/22/6421efdcde04bee02d0e9022/pc/6421f0ea60569f2c08067b8f_feed.jpg",
+   "cats": [
+    "nachrichten"
+   ],
+   "level": "B2",
+   "it": "Politica, economia e società tedesca per chi studia la lingua (B2/C1), con parole ed espressioni spiegate. Serie conclusa nel 2023.",
+   "de": "Politik, Wirtschaft und Gesellschaft für Deutschlernende (B2/C1), mit Worterklärungen. Reihe 2023 abgeschlossen."
+  }
+ ],
+ "episodes": [
+  {
+   "id": "liftoff:a0711a277bddbd2f",
+   "pod": "liftoff",
+   "title": "„Houston, we have a problem“ – Wenn aus Beinahe-Katastrophen im All Erfolgsgeschichten werden",
+   "url": "https://www.swr.de/swrkultur/wissen/houston-we-have-a-problem-wenn-aus-beinahe-katastrophen-im-all-erfolgsgeschichten-werden-100.html",
+   "audio": "https://swr-dl.ard-mcdn.de/swr/swrkultur/wissen/ready-for-liftoff/2359049.mp3",
+   "dur": 2913,
+   "date": "2026-10-23T02:46Z",
+   "cats": [
+    "weltraum"
+   ],
+   "level": "B2",
+   "it": "Quando nello spazio qualcosa si rompe, serve inventiva: il salvataggio dell’equipaggio di Apollo 13, le avarie della stazione Mir e la riparazione del telescopio Hubble.",
+   "de": "Wenn im All etwas kaputtgeht, braucht man Ideen: die Rettung von Apollo 13, die Pannen der Station Mir und die Reparatur des Hubble-Teleskops.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Panne",
+     "plurale": "die Pannen",
+     "italian": "il guasto, l’avaria"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Raumstation",
+     "plurale": "die Raumstationen",
+     "italian": "la stazione spaziale"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Einfallsreichtum",
+     "plurale": "— Sg.",
+     "italian": "l’inventiva"
+    },
+    {
+     "type": "verbo",
+     "german": "streiken",
+     "praesens": "streikt",
+     "praeteritum": "streikte",
+     "perfekt": "hat gestreikt",
+     "italian": "scioperare; (di apparecchi) non funzionare"
+    },
+    {
+     "type": "espressione",
+     "german": "heil nach Hause kommen",
+     "italian": "tornare a casa sano e salvo"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "id": "liftoff:3c150eebc262f55b",
+   "pod": "liftoff",
+   "title": "Wem gehört der Weltraum? Warum klare Regeln so schwierig sind",
+   "url": "https://www.swr.de/swrkultur/wissen/wem-gehoert-der-weltraum-warum-klare-regeln-so-schwierig-sind-100.html",
+   "audio": "https://swr-dl.ard-mcdn.de/swr/swrkultur/wissen/ready-for-liftoff/2362984.mp3",
+   "dur": 2955,
+   "date": "2026-11-06T03:59Z",
+   "cats": [
+    "weltraum",
+    "nachrichten"
+   ],
+   "level": "B2",
+   "it": "Si può comprare un terreno nello spazio? E chi giudica un delitto sulla ISS? Una giurista spiega perché è difficile stabilire regole valide per tutti.",
+   "de": "Kann man ein Grundstück im All kaufen? Und wer ist zuständig, wenn auf der ISS etwas passiert? Eine Juristin erklärt das Weltraumrecht.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Grundstück",
+     "plurale": "die Grundstücke",
+     "italian": "il terreno"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Weltraumschrott",
+     "plurale": "— Sg.",
+     "italian": "i detriti spaziali"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Gericht",
+     "plurale": "die Gerichte",
+     "italian": "il tribunale"
+    },
+    {
+     "type": "aggettivo",
+     "german": "verbindlich",
+     "italian": "vincolante"
+    },
+    {
+     "type": "aggettivo",
+     "german": "zuständig",
+     "italian": "competente, responsabile"
+    }
+   ]
+  },
+  {
+   "id": "liftoff:3bf6279cb000675e",
+   "pod": "liftoff",
+   "title": "Geldverschwendung? Was hat Raumfahrt je für uns getan?",
+   "url": "https://www.swr.de/swrkultur/wissen/geldverschwendung-was-hat-raumfahrt-je-fuer-uns-getan-100.html",
+   "audio": "https://swr-dl.ard-mcdn.de/swr/swrkultur/wissen/ready-for-liftoff/2349806.mp3",
+   "dur": 1959,
+   "date": "2026-09-11T03:12Z",
+   "cats": [
+    "weltraum",
+    "technologie"
+   ],
+   "level": "B2",
+   "it": "Perché spendere tanto per lo spazio? Dalla sicurezza dei voli alla chirurgia laser degli occhi, le tecnologie spaziali che usiamo ogni giorno.",
+   "de": "Lohnt sich das viele Geld für die Raumfahrt? Von der Flugsicherheit bis zur Augenlaser-Operation: Technik aus dem All im Alltag.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Geldverschwendung",
+     "plurale": "— Sg.",
+     "italian": "lo spreco di denaro"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Alltag",
+     "plurale": "— Sg.",
+     "italian": "la quotidianità"
+    },
+    {
+     "type": "verbo",
+     "german": "abstammen",
+     "praesens": "stammt ab",
+     "praeteritum": "stammte ab",
+     "perfekt": "—",
+     "italian": "discendere, derivare"
+    },
+    {
+     "type": "verbo",
+     "german": "ausgeben",
+     "praesens": "gibt aus",
+     "praeteritum": "gab aus",
+     "perfekt": "hat ausgegeben",
+     "italian": "spendere (denaro)"
+    }
+   ]
+  },
+  {
+   "id": "liftoff:46402bd7581eb84f",
+   "pod": "liftoff",
+   "title": "Mit dem Game Boy zum Mond? Der Apollo Guidance Computer",
+   "url": "https://www.swr.de/swrkultur/wissen/mit-dem-game-boy-zum-mond-der-apollo-guidance-computer-100.html",
+   "audio": "https://swr-dl.ard-mcdn.de/swr/swrkultur/wissen/ready-for-liftoff/2332505.mp3",
+   "dur": 2557,
+   "date": "2026-07-03T02:53Z",
+   "cats": [
+    "weltraum",
+    "technologie"
+   ],
+   "level": "B2",
+   "it": "Negli anni Sessanta i computer occupavano intere stanze. Quello che guidò gli astronauti verso la Luna doveva essere minuscolo, con una memoria intrecciata a mano.",
+   "de": "In den 1960er-Jahren waren Computer riesig. Für den Flug zum Mond musste etwas Neues her: ein kleiner Rechner mit handgewebtem Speicher.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Speicher",
+     "plurale": "die Speicher",
+     "italian": "la memoria (di un computer)"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Wunderwerk",
+     "plurale": "die Wunderwerke",
+     "italian": "la meraviglia, il prodigio"
+    },
+    {
+     "type": "aggettivo",
+     "german": "handgewebt",
+     "italian": "tessuto a mano"
+    },
+    {
+     "type": "aggettivo",
+     "german": "riesig",
+     "italian": "enorme"
+    }
+   ]
+  },
+  {
+   "id": "liftoff:3ec4a764e7c5c82a",
+   "pod": "liftoff",
+   "title": "Endlich da! Hera am Asteroiden & BepiColombo am Merkur",
+   "url": "https://www.swr.de/swrkultur/wissen/endlich-da-hera-am-asteroiden-bepicolombo-am-merkur-100.html",
+   "audio": "https://swr-dl.ard-mcdn.de/swr/swrkultur/wissen/ready-for-liftoff/2369309.mp3",
+   "dur": 1973,
+   "date": "2026-12-04T03:56Z",
+   "cats": [
+    "weltraum",
+    "wissenschaft"
+   ],
+   "level": "B2",
+   "it": "Due sonde europee sono arrivate a destinazione: Hera studia l’asteroide colpito dalla NASA, BepiColombo orbita attorno a Mercurio.",
+   "de": "Zwei ESA-Missionen sind am Ziel: Hera untersucht den Asteroiden Dimorphos, BepiColombo umkreist den Merkur.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Einschlag",
+     "plurale": "die Einschläge",
+     "italian": "l’impatto"
+    },
+    {
+     "type": "verbo",
+     "german": "umkreisen",
+     "praesens": "umkreist",
+     "praeteritum": "umkreiste",
+     "perfekt": "hat umkreist",
+     "italian": "orbitare attorno a"
+    },
+    {
+     "type": "verbo",
+     "german": "schützen",
+     "praesens": "schützt",
+     "praeteritum": "schützte",
+     "perfekt": "hat geschützt",
+     "italian": "proteggere"
+    },
+    {
+     "type": "espressione",
+     "german": "ans Ziel kommen",
+     "italian": "arrivare a destinazione"
+    }
+   ]
+  },
+  {
+   "id": "sternzeit:76268583c91d7c8b",
+   "pod": "sternzeit",
+   "title": "Ein „riesiger“ Vollmond zu Weihnachten",
+   "url": "https://www.deutschlandfunk.de/sternzeit-23-dezember-2026-ein-riesiger-vollmond-zu-weihnachten-100.html",
+   "audio": "https://podcast-mp3.dradio.de/podcast/2026/12/23/sternzeit_23_dezember_2026_ein_riesiger_vollmond_zu_dlf_20261223_1457_1620aeb6.mp3?refId=sternzeit-102",
+   "dur": 153,
+   "date": "2026-12-23T13:57Z",
+   "cats": [
+    "weltraum"
+   ],
+   "level": "B2",
+   "it": "La luna piena di Natale 2026 è particolarmente vicina alla Terra: è davvero così grande come sembra?",
+   "de": "Der Vollmond zu Weihnachten 2026 ist der Erde besonders nah. Wirkt er wirklich so riesig?",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Vollmond",
+     "plurale": "die Vollmonde",
+     "italian": "la luna piena"
+    },
+    {
+     "type": "aggettivo",
+     "german": "riesig",
+     "italian": "enorme"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "id": "sternzeit:da89e7c858d5cb82",
+   "pod": "sternzeit",
+   "title": "Winteranfang, der kürzeste Tag des Jahres",
+   "url": "https://www.deutschlandfunk.de/sternzeit-21-dezember-2026-winteranfang-der-kuerzeste-tag-des-jahres-100.html",
+   "audio": "https://podcast-mp3.dradio.de/podcast/2026/12/21/sternzeit_21_dezember_2026_winteranfang_der_kuerzeste_tag_dlf_20261221_1457_bb1fa06a.mp3?refId=sternzeit-102",
+   "dur": 152,
+   "date": "2026-12-21T13:57Z",
+   "cats": [
+    "weltraum",
+    "wissenschaft"
+   ],
+   "level": "B2",
+   "it": "Il solstizio d’inverno: il giorno più corto dell’anno.",
+   "de": "Winteranfang: der kürzeste Tag des Jahres.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Winteranfang",
+     "plurale": "die Winteranfänge",
+     "italian": "l’inizio dell’inverno"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Dunkelheit",
+     "plurale": "— Sg.",
+     "italian": "l’oscurità"
+    }
+   ]
+  },
+  {
+   "id": "sternzeit:fd11f953c8b52503",
+   "pod": "sternzeit",
+   "title": "Das Schwarze Loch von Omega Centauri",
+   "url": "https://www.deutschlandfunk.de/sternzeit-28-november-2026-das-schwarze-loch-von-omega-centauri-100.html",
+   "audio": "https://podcast-mp3.dradio.de/podcast/2026/11/28/sternzeit_28_november_2026_das_schwarze_loch_von_omega_dlf_20261128_0205_ba5c36a7.mp3?refId=sternzeit-102",
+   "dur": 152,
+   "date": "2026-11-28T01:05Z",
+   "cats": [
+    "weltraum",
+    "wissenschaft"
+   ],
+   "level": "B2",
+   "it": "In un ammasso con quasi dieci milioni di stelle si nasconde un buco nero di media grandezza, scoperto durante una tesi di dottorato.",
+   "de": "In einem Sternhaufen mit fast zehn Millionen Sternen steckt ein mittelschweres Schwarzes Loch, entdeckt im Rahmen einer Doktorarbeit.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Schwarze Loch",
+     "plurale": "die Schwarzen Löcher",
+     "italian": "il buco nero"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Sternhaufen",
+     "plurale": "die Sternhaufen",
+     "italian": "l’ammasso stellare"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Doktorarbeit",
+     "plurale": "die Doktorarbeiten",
+     "italian": "la tesi di dottorato"
+    },
+    {
+     "type": "verbo",
+     "german": "entdecken",
+     "praesens": "entdeckt",
+     "praeteritum": "entdeckte",
+     "perfekt": "hat entdeckt",
+     "italian": "scoprire"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "id": "sternzeit:fb8ce23f65a178df",
+   "pod": "sternzeit",
+   "title": "Fast 50 Jahre unterwegs: Voyager 1 einen Lichttag entfernt",
+   "url": "https://www.deutschlandfunk.de/sternzeit-17-november-2026-voyager-eins-einen-lichttag-entfernt-100.html",
+   "audio": "https://podcast-mp3.dradio.de/podcast/2026/11/17/sternzeit_17_november_2026_voyager_eins_einen_lichttag_dlf_20261117_0257_594eefcb.mp3?refId=sternzeit-102",
+   "dur": 152,
+   "date": "2026-11-17T01:57Z",
+   "cats": [
+    "weltraum"
+   ],
+   "level": "B2",
+   "it": "La sonda Voyager 1 è così lontana che i suoi segnali radio impiegano 24 ore per raggiungere la Terra.",
+   "de": "Voyager 1 ist so weit entfernt, dass ihre Funksignale 24 Stunden bis zur Erde brauchen.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Raumsonde",
+     "plurale": "die Raumsonden",
+     "italian": "la sonda spaziale"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Funksignal",
+     "plurale": "die Funksignale",
+     "italian": "il segnale radio"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Entfernung",
+     "plurale": "die Entfernungen",
+     "italian": "la distanza"
+    },
+    {
+     "type": "verbo",
+     "german": "verlassen",
+     "praesens": "verlässt",
+     "praeteritum": "verließ",
+     "perfekt": "hat verlassen",
+     "italian": "lasciare, abbandonare"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "id": "sternzeit:a6730a4f6a35a127",
+   "pod": "sternzeit",
+   "title": "Millionen Satelliten stören den Blick auf den Sternenhimmel",
+   "url": "https://www.deutschlandfunk.de/sternzeit-10-november-2026-millionen-satelliten-zerstoeren-den-sternenhimmel-100.html",
+   "audio": "https://podcast-mp3.dradio.de/podcast/2026/11/10/sternzeit_10_november_2026_millionen_satelliten_zerstoeren_dlf_20261110_0257_c748e9f1.mp3?refId=sternzeit-102",
+   "dur": 152,
+   "date": "2026-11-10T01:57Z",
+   "cats": [
+    "weltraum",
+    "technologie"
+   ],
+   "level": "B2",
+   "it": "Al tramonto il cielo brulica di punti luminosi: sono satelliti. Che cosa significa per l’astronomia?",
+   "de": "Am Abendhimmel wimmelt es von Satelliten. Ist die Astronomie bald am Ende?",
+   "words": [
+    {
+     "type": "verbo",
+     "german": "kreisen",
+     "praesens": "kreist",
+     "praeteritum": "kreiste",
+     "perfekt": "ist gekreist",
+     "italian": "girare, orbitare"
+    },
+    {
+     "type": "verbo",
+     "german": "stören",
+     "praesens": "stört",
+     "praeteritum": "störte",
+     "perfekt": "hat gestört",
+     "italian": "disturbare"
+    },
+    {
+     "type": "espressione",
+     "german": "kreuz und quer",
+     "italian": "in tutte le direzioni"
+    }
+   ]
+  },
+  {
+   "id": "sternzeit:cb478af631c3f47c",
+   "pod": "sternzeit",
+   "title": "Keimfreie Missionen - Raumsonden und der planetare Umweltschutz",
+   "url": "https://www.deutschlandfunk.de/sternzeit-16-oktober-2026-raumsonden-und-der-planetare-umweltschutz-100.html",
+   "audio": "https://podcast-mp3.dradio.de/podcast/2026/10/16/sternzeit_16_oktober_2026_raumsonden_und_der_planetare_dlf_20261016_0257_c3e2497b.mp3?refId=sternzeit-102",
+   "dur": 153,
+   "date": "2026-10-16T00:57Z",
+   "cats": [
+    "weltraum",
+    "wissenschaft"
+   ],
+   "level": "B2",
+   "it": "Le sonde dirette verso Marte o le lune di Giove devono essere quasi sterili, per non portare con sé la vita terrestre.",
+   "de": "Raumsonden zum Mars oder zu Jupitermonden müssen möglichst steril sein, damit kein irdisches Leben mitfliegt.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Keim",
+     "plurale": "die Keime",
+     "italian": "il germe"
+    },
+    {
+     "type": "verbo",
+     "german": "verunreinigen",
+     "praesens": "verunreinigt",
+     "praeteritum": "verunreinigte",
+     "perfekt": "hat verunreinigt",
+     "italian": "contaminare"
+    },
+    {
+     "type": "avverbio",
+     "german": "möglichst",
+     "italian": "il più possibile"
+    },
+    {
+     "type": "aggettivo",
+     "german": "irdisch",
+     "italian": "terrestre"
+    }
+   ]
+  },
+  {
+   "id": "sternzeit:dd647d41f8a1d815",
+   "pod": "sternzeit",
+   "title": "Die Riesen-Tarantel am Himmel",
+   "url": "https://www.deutschlandfunk.de/grosse-magellansche-wolke-tarantelnebel-100.html",
+   "audio": "https://podcast-mp3.dradio.de/podcast/2026/09/24/sternzeit_24_september_2026_die_riesen_tarantel_am_himmel_dlf_20260924_0257_0b599185.mp3?refId=sternzeit-102",
+   "dur": 152,
+   "date": "2026-09-24T00:57Z",
+   "cats": [
+    "weltraum"
+   ],
+   "level": "B2",
+   "it": "La nebulosa Tarantola è larga più di 1200 anni luce: lì nascono moltissime stelle nuove.",
+   "de": "Der Tarantelnebel ist mehr als 1200 Lichtjahre groß. Dort entstehen massenhaft neue Sterne.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Spinne",
+     "plurale": "die Spinnen",
+     "italian": "il ragno"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Lichtjahr",
+     "plurale": "die Lichtjahre",
+     "italian": "l’anno luce"
+    },
+    {
+     "type": "verbo",
+     "german": "entstehen",
+     "praesens": "entsteht",
+     "praeteritum": "entstand",
+     "perfekt": "ist entstanden",
+     "italian": "nascere, formarsi"
+    }
+   ]
+  },
+  {
+   "id": "aufdistanz:17bf9fc0101e5b56",
+   "pod": "aufdistanz",
+   "title": "Azur - der erste deutsche Satellit",
+   "url": "https://aufdistanz.de/auf-distanz-0141-azur-der-erste-deutsche-satellit/",
+   "audio": "https://aufdistanz.de/podlove/file/2194/s/feed/c/m4a/auf-distanz-0141-azur-der-erste-deutsche-satellit.m4a",
+   "dur": 3104,
+   "date": "2026-10-28T08:24Z",
+   "cats": [
+    "weltraum"
+   ],
+   "level": "C1",
+   "it": "La storia del primo satellite tedesco, lanciato l’8 novembre 1969 con sette esperimenti a bordo.",
+   "de": "Die Geschichte des ersten deutschen Satelliten, gestartet am 8. November 1969 mit sieben Experimenten an Bord.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Polarlicht",
+     "plurale": "die Polarlichter",
+     "italian": "l’aurora polare"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Sonnenwind",
+     "plurale": "die Sonnenwinde",
+     "italian": "il vento solare"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Vorgeschichte",
+     "plurale": "die Vorgeschichten",
+     "italian": "gli antefatti"
+    }
+   ]
+  },
+  {
+   "id": "aufdistanz:43bfdb0eb3d99f08",
+   "pod": "aufdistanz",
+   "title": "Martian Moons eXploration (MMX) und Rover Idefix®",
+   "url": "https://aufdistanz.de/auf-distanz-0144-martian-moons-exploration-mmx-und-rover-idefix/",
+   "audio": "https://aufdistanz.de/podlove/file/2200/s/feed/c/m4a/auf-distanz-0144-martian-moons-exploration-mmx-und-rover-idefix.m4a",
+   "dur": 3459,
+   "date": "2026-12-01T17:50Z",
+   "cats": [
+    "weltraum"
+   ],
+   "level": "C1",
+   "it": "La sonda giapponese MMX è partita per le lune di Marte: porterà un rover su Phobos e ne riporterà campioni sulla Terra.",
+   "de": "Die japanische Sonde MMX fliegt zu den Marsmonden, setzt auf Phobos einen Rover ab und bringt Proben zur Erde.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Probe",
+     "plurale": "die Proben",
+     "italian": "il campione; la prova"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Herausforderung",
+     "plurale": "die Herausforderungen",
+     "italian": "la sfida"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Beteiligung",
+     "plurale": "die Beteiligungen",
+     "italian": "la partecipazione"
+    },
+    {
+     "type": "verbo",
+     "german": "absetzen",
+     "praesens": "setzt ab",
+     "praeteritum": "setzte ab",
+     "perfekt": "hat abgesetzt",
+     "italian": "depositare, sganciare"
+    }
+   ]
+  },
+  {
+   "id": "aufdistanz:34eff4038a9d8ef3",
+   "pod": "aufdistanz",
+   "title": "Michaela Benthaus – aus dem Rollstuhl ins All",
+   "url": "https://aufdistanz.de/auf-distanz-0137-michaela-benthaus-aus-dem-rollstuhl-ins-all/",
+   "audio": "https://aufdistanz.de/podlove/file/2187/s/feed/c/m4a/auf-distanz-0137-michaela-benthaus-aus-dem-rollstuhl-ins-all.m4a",
+   "dur": 5251,
+   "date": "2026-09-20T16:42Z",
+   "cats": [
+    "weltraum"
+   ],
+   "level": "C1",
+   "it": "Dopo un incidente Michaela Benthaus è in sedia a rotelle: è diventata ingegnera spaziale ed è volata nello spazio.",
+   "de": "Nach einem Unfall sitzt Michaela Benthaus im Rollstuhl. Sie wurde Raumfahrtingenieurin und flog ins All.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Rollstuhl",
+     "plurale": "die Rollstühle",
+     "italian": "la sedia a rotelle"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Unfall",
+     "plurale": "die Unfälle",
+     "italian": "l’incidente"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Studium",
+     "plurale": "die Studien",
+     "italian": "gli studi universitari"
+    },
+    {
+     "type": "verbo",
+     "german": "teilnehmen",
+     "praesens": "nimmt teil",
+     "praeteritum": "nahm teil",
+     "perfekt": "hat teilgenommen",
+     "italian": "partecipare"
+    }
+   ]
+  },
+  {
+   "id": "cosmorama:efcd3a7051f3355e",
+   "pod": "cosmorama",
+   "title": "Sternschnuppen",
+   "url": "https://shows.acast.com/cosmorama/episodes/sternschnuppen",
+   "audio": "https://sphinx.acast.com/p/open/s/66eaa47c7333591fcfd46f8d/e/6a96d0ceb0faeccb23c5a08a/media.mp3",
+   "dur": 3290,
+   "date": "2026-09-01T15:00Z",
+   "cats": [
+    "weltraum"
+   ],
+   "level": "B2",
+   "it": "Non sono stelle che cadono, ma granelli di polvere e roccia: che cosa succede davvero quando vediamo una stella cadente.",
+   "de": "Es fallen keine Sterne vom Himmel, sondern winzige Staub- und Gesteinsteilchen. Was dahintersteckt.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Sternschnuppe",
+     "plurale": "die Sternschnuppen",
+     "italian": "la stella cadente"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Staub",
+     "plurale": "— Sg.",
+     "italian": "la polvere"
+    },
+    {
+     "type": "verbo",
+     "german": "verglühen",
+     "praesens": "verglüht",
+     "praeteritum": "verglühte",
+     "perfekt": "ist verglüht",
+     "italian": "consumarsi per il calore"
+    },
+    {
+     "type": "espressione",
+     "german": "sich etwas wünschen",
+     "italian": "esprimere un desiderio"
+    }
+   ]
+  },
+  {
+   "id": "cosmorama:31c75195725ed175",
+   "pod": "cosmorama",
+   "title": "Frauen in der Astronomie",
+   "url": "https://shows.acast.com/cosmorama/episodes/frauen-in-der-astronomie",
+   "audio": "https://sphinx.acast.com/p/open/s/66eaa47c7333591fcfd46f8d/e/69cd43b57d4a54c657d84ee0/media.mp3",
+   "dur": 3793,
+   "date": "2026-04-01T16:11Z",
+   "cats": [
+    "weltraum",
+    "wissenschaft"
+   ],
+   "level": "B2",
+   "it": "Hanno catalogato stelle e trovato indizi della materia oscura, spesso senza riconoscimenti: le donne nella storia dell’astronomia.",
+   "de": "Sie katalogisierten Sterne und lieferten Beweise für Dunkle Materie, oft im Hintergrund: Frauen in der Astronomie.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Beweis",
+     "plurale": "die Beweise",
+     "italian": "la prova"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Dunkle Materie",
+     "plurale": "— Sg.",
+     "italian": "la materia oscura"
+    },
+    {
+     "type": "espressione",
+     "german": "im Hintergrund",
+     "italian": "sullo sfondo, dietro le quinte"
+    }
+   ]
+  },
+  {
+   "id": "kiverstehen:f42ae357cd526d57",
+   "pod": "kiverstehen",
+   "title": "Allein zuhaus - Worüber KI-Bots sprechen, wenn keiner zuhört",
+   "url": "https://www.deutschlandfunk.de/ki-agenten-allein-bots-sprechen-100.html",
+   "audio": "https://podcast-mp3.dradio.de/podcast/2026/10/15/ki_agenten_allein_zuhaus_worueber_ki_bots_sprechen_wenn_kein_dlf_20261015_0900_cfb4bf84.mp3?refId=ki-verstehen-102",
+   "dur": 2055,
+   "date": "2026-10-15T07:00Z",
+   "cats": [
+    "technologie"
+   ],
+   "level": "B2",
+   "it": "Quando gli agenti di IA comunicano tra loro nasce una dinamica tutta loro, che può diventare pericolosa.",
+   "de": "Wenn KI-Agenten sich vernetzen, entsteht eine eigene Dynamik, und die kann gefährlich werden.",
+   "words": [
+    {
+     "type": "verbo",
+     "german": "sich vernetzen",
+     "praesens": "vernetzt sich",
+     "praeteritum": "vernetzte sich",
+     "perfekt": "hat sich vernetzt",
+     "italian": "collegarsi in rete"
+    },
+    {
+     "type": "verbo",
+     "german": "zuhören",
+     "praesens": "hört zu",
+     "praeteritum": "hörte zu",
+     "perfekt": "hat zugehört",
+     "italian": "ascoltare"
+    },
+    {
+     "type": "aggettivo",
+     "german": "gefährlich",
+     "italian": "pericoloso/a"
+    },
+    {
+     "type": "espressione",
+     "german": "die Kontrolle behalten",
+     "italian": "mantenere il controllo"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "id": "kiverstehen:832949ab12fa12c3",
+   "pod": "kiverstehen",
+   "title": "Chatbots im Kopf - Wie KI unsere Sprache verändert",
+   "url": "https://www.deutschlandfunk.de/chatbots-ki-veraendert-sprache-linguistik-100.html",
+   "audio": "https://podcast-mp3.dradio.de/podcast/2026/04/02/chatbots_im_kopf_wie_ki_unsere_sprache_veraendert_dlf_20260402_0900_9cc04fa5.mp3?refId=ki-verstehen-102",
+   "dur": 2172,
+   "date": "2026-04-02T07:00Z",
+   "cats": [
+    "technologie"
+   ],
+   "level": "B2",
+   "it": "I chatbot non si limitano a scrivere testi: influenzano anche il nostro modo di parlare. La lingua sta diventando più uniforme?",
+   "de": "Chatbots schreiben nicht nur Texte, sie beeinflussen auch, wie wir sprechen. Wird unsere Sprache dadurch einheitlicher?",
+   "words": [
+    {
+     "type": "verbo",
+     "german": "beeinflussen",
+     "praesens": "beeinflusst",
+     "praeteritum": "beeinflusste",
+     "perfekt": "hat beeinflusst",
+     "italian": "influenzare"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Vielfalt",
+     "plurale": "— Sg.",
+     "italian": "la varietà"
+    },
+    {
+     "type": "aggettivo",
+     "german": "zunehmend",
+     "italian": "crescente, sempre di più"
+    }
+   ]
+  },
+  {
+   "id": "kiverstehen:0f34f3d26f3cf27c",
+   "pod": "kiverstehen",
+   "title": "Ausprobiert - So lassen sich KI-Agenten sinnvoll nutzen",
+   "url": "https://www.deutschlandfunk.de/praxistest-ki-agenten-sinnvoll-nutzen-100.html",
+   "audio": "https://podcast-mp3.dradio.de/podcast/2026/10/08/ausprobiert_wie_uns_ki_agenten_schon_heute_helfen_dlf_20261008_0900_9624f20e.mp3?refId=ki-verstehen-102",
+   "dur": 2838,
+   "date": "2026-10-08T07:00Z",
+   "cats": [
+    "technologie"
+   ],
+   "level": "B2",
+   "it": "Creare app, cercare informazioni, ordinare ricevute: come usare gli agenti di IA in modo utile e sicuro.",
+   "de": "Apps entwickeln, recherchieren, Belege sortieren: wie man KI-Agenten gezielt und sicher einsetzt.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Beleg",
+     "plurale": "die Belege",
+     "italian": "la ricevuta"
+    },
+    {
+     "type": "verbo",
+     "german": "einsetzen",
+     "praesens": "setzt ein",
+     "praeteritum": "setzte ein",
+     "perfekt": "hat eingesetzt",
+     "italian": "impiegare"
+    },
+    {
+     "type": "verbo",
+     "german": "erleichtern",
+     "praesens": "erleichtert",
+     "praeteritum": "erleichterte",
+     "perfekt": "hat erleichtert",
+     "italian": "facilitare"
+    },
+    {
+     "type": "aggettivo",
+     "german": "sinnvoll",
+     "italian": "sensato, utile"
+    }
+   ]
+  },
+  {
+   "id": "kiverstehen:4867e255cd6da6d5",
+   "pod": "kiverstehen",
+   "title": "KI und Rechenzentren - Wie viel Energie eine Chatbot-Anfrage wirklich kostet",
+   "url": "https://www.deutschlandfunk.de/ki-rechenzentren-ressourcen-chatbot-energieverbrauch-100.html",
+   "audio": "https://podcast-mp3.dradio.de/podcast/2026/01/29/ki_rechenzentren_wie_viel_energie_eine_chatbot_anfrage_dlf_20260129_0900_16dd5a62.mp3?refId=ki-verstehen-102",
+   "dur": 2518,
+   "date": "2026-01-29T08:00Z",
+   "cats": [
+    "technologie",
+    "nachrichten"
+   ],
+   "level": "C1",
+   "it": "Quanta energia consuma una domanda a un chatbot? Gli esperti chiedono più trasparenza ai colossi della tecnologia.",
+   "de": "Wie viel Energie kostet eine Chatbot-Anfrage? Fachleute fordern mehr Transparenz von den Tech-Konzernen.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Rechenzentrum",
+     "plurale": "die Rechenzentren",
+     "italian": "il centro dati"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Strom",
+     "plurale": "— Sg.",
+     "italian": "la corrente elettrica"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Anfrage",
+     "plurale": "die Anfragen",
+     "italian": "la richiesta"
+    },
+    {
+     "type": "verbo",
+     "german": "fordern",
+     "praesens": "fordert",
+     "praeteritum": "forderte",
+     "perfekt": "hat gefordert",
+     "italian": "esigere, chiedere"
+    }
+   ]
+  },
+  {
+   "id": "quarks:2f42115f42f56507",
+   "pod": "quarks",
+   "title": "KI - Verlieren wir langsam die Kontrolle?",
+   "url": "https://www1.wdr.de/mediathek/audio/daily-quarks/audio-ki-verlieren-wir-langsam-die-kontrolle-100.html",
+   "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/10/08/733f9e66-787a-471a-8eb9-fa7887e0d3b6/733f9e66-787a-471a-8eb9-fa7887e0d3b6_MP3-128.mp3",
+   "dur": 1119,
+   "date": "2026-10-08T13:00Z",
+   "cats": [
+    "technologie",
+    "wissenschaft"
+   ],
+   "level": "B2",
+   "it": "L’intelligenza artificiale sta sfuggendo al nostro controllo? Una valutazione scientifica in poco meno di venti minuti.",
+   "de": "Entgleitet uns die Künstliche Intelligenz? Eine wissenschaftliche Einordnung in knapp zwanzig Minuten.",
+   "words": [
+    {
+     "type": "espressione",
+     "german": "die Kontrolle verlieren",
+     "italian": "perdere il controllo"
+    },
+    {
+     "type": "aggettivo",
+     "german": "langsam",
+     "italian": "lento; piano piano"
+    },
+    {
+     "type": "verbo",
+     "german": "annehmen",
+     "praesens": "nimmt an",
+     "praeteritum": "nahm an",
+     "perfekt": "hat angenommen",
+     "italian": "supporre; accettare"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "id": "quarks:7c789e088ed7dbf8",
+   "pod": "quarks",
+   "title": "\"Ich frag die KI\" - Macht uns das dumm?",
+   "url": "https://www1.wdr.de/mediathek/audio/daily-quarks/audio-ich-frag-die-ki-macht-uns-das-dumm-100.html",
+   "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/08/26/7213c5b8-b5d3-4829-bd2e-073c6d3ef20d/7213c5b8-b5d3-4829-bd2e-073c6d3ef20d_MP3-128.mp3",
+   "dur": 1363,
+   "date": "2026-08-27T13:00Z",
+   "cats": [
+    "technologie",
+    "wissenschaft"
+   ],
+   "level": "B2",
+   "it": "Chiediamo tutto all’IA: ci rende più pigri di mente? E poi: quando il miglioramento di sé diventa troppo?",
+   "de": "Wir fragen die KI nach allem. Macht uns das dumm? Außerdem: Wann ist Selbstoptimierung zu viel?",
+   "words": [
+    {
+     "type": "aggettivo",
+     "german": "dumm",
+     "italian": "stupido/a"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Selbstoptimierung",
+     "plurale": "— Sg.",
+     "italian": "il miglioramento continuo di sé"
+    },
+    {
+     "type": "espressione",
+     "german": "zu viel sein",
+     "italian": "essere troppo"
+    }
+   ]
+  },
+  {
+   "id": "quarks:66f86cb41c0c21dc",
+   "pod": "quarks",
+   "title": "Powernaps - Macht ein kurzer Schlaf produktiver?",
+   "url": "https://www1.wdr.de/mediathek/audio/daily-quarks/audio-powernaps-macht-ein-kurzer-schlaf-produktiver-100.html",
+   "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/05/27/78d22c8a-cd04-41d1-b614-94e45319c0ac/78d22c8a-cd04-41d1-b614-94e45319c0ac_MP3-128.mp3",
+   "dur": 1220,
+   "date": "2026-05-28T13:00Z",
+   "cats": [
+    "wissenschaft"
+   ],
+   "level": "B2",
+   "it": "Un pisolino rende davvero più produttivi? E quanto sono affidabili le diagnosi mediche?",
+   "de": "Macht ein kurzer Schlaf produktiver? Außerdem: Wie sicher sind ärztliche Diagnosen?",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Schlaf",
+     "plurale": "— Sg.",
+     "italian": "il sonno"
+    },
+    {
+     "type": "aggettivo",
+     "german": "ärztlich",
+     "italian": "medico (aggettivo)"
+    },
+    {
+     "type": "aggettivo",
+     "german": "sicher",
+     "italian": "sicuro/a"
+    }
+   ]
+  },
+  {
+   "id": "quarks:5a16b2daa9a633b6",
+   "pod": "quarks",
+   "title": "Hitzewellen - Brauchen wir alle eine Klimaanlage?",
+   "url": "https://www1.wdr.de/mediathek/audio/daily-quarks/audio-hitzewellen-brauchen-wir-alle-eine-klimaanlage-100.html",
+   "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/07/01/5cd7ef37-daed-4a3b-bca4-f3d5e2baee82/5cd7ef37-daed-4a3b-bca4-f3d5e2baee82_MP3-128.mp3",
+   "dur": 1269,
+   "date": "2026-07-02T13:00Z",
+   "cats": [
+    "wissenschaft"
+   ],
+   "level": "B2",
+   "it": "Con le ondate di calore serve un condizionatore in ogni casa? E quanto fa male il fumo passivo?",
+   "de": "Brauchen wir bei Hitzewellen alle eine Klimaanlage? Außerdem: Wie schädlich ist Passivrauchen?",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Hitzewelle",
+     "plurale": "die Hitzewellen",
+     "italian": "l’ondata di calore"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Klimaanlage",
+     "plurale": "die Klimaanlagen",
+     "italian": "il condizionatore"
+    },
+    {
+     "type": "aggettivo",
+     "german": "schädlich",
+     "italian": "dannoso/a"
+    }
+   ]
+  },
+  {
+   "id": "easygerman:62b6e05dbb982641",
+   "pod": "easygerman",
+   "title": "720: Wie finde ich Anschluss in Deutschland?",
+   "url": "https://www.easygerman.fm/720",
+   "audio": "https://easy-german.cdn.svmaudio.com/secure/af6cfb97-64a0-421a-aeab-b7531633e485/egp720.mp3?dest-id=3776181",
+   "dur": 1743,
+   "date": "2026-12-19T18:00Z",
+   "cats": [
+    "nachrichten"
+   ],
+   "level": "B1",
+   "it": "Perché in Germania è difficile fare amicizia, e perché funziona meglio cucinando, suonando o studiando insieme.",
+   "de": "Warum es in Deutschland schwierig ist, Freunde zu finden, und warum es beim Kochen oder Musikmachen leichter geht.",
+   "words": [
+    {
+     "type": "espressione",
+     "german": "Anschluss finden",
+     "italian": "farsi degli amici, inserirsi"
+    },
+    {
+     "type": "aggettivo",
+     "german": "gemeinnützig",
+     "italian": "senza scopo di lucro"
+    },
+    {
+     "type": "aggettivo",
+     "german": "ehrenamtlich",
+     "italian": "come volontario"
+    },
+    {
+     "type": "espressione",
+     "german": "sich engagieren",
+     "italian": "impegnarsi"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "id": "easygerman:b739a8124dff7814",
+   "pod": "easygerman",
+   "title": "657: Karotten und KI",
+   "url": "https://www.easygerman.fm/657",
+   "audio": "https://easy-german.cdn.svmaudio.com/secure/af6cfb97-64a0-421a-aeab-b7531633e485/egp657.mp3?dest-id=3776181",
+   "dur": 1998,
+   "date": "2026-04-18T17:00Z",
+   "cats": [
+    "technologie",
+    "nachrichten"
+   ],
+   "level": "B1",
+   "it": "Dalle carote vendute in sacchi da due chili all’intelligenza artificiale: vantaggi, svantaggi e app usate davvero dai conduttori.",
+   "de": "Von Karotten in 2-Kilo-Tüten zur Künstlichen Intelligenz: Vor- und Nachteile und die Apps, die das Team benutzt.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Tüte",
+     "plurale": "die Tüten",
+     "italian": "il sacchetto"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Vorteil",
+     "plurale": "die Vorteile",
+     "italian": "il vantaggio"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Nachteil",
+     "plurale": "die Nachteile",
+     "italian": "lo svantaggio"
+    },
+    {
+     "type": "espressione",
+     "german": "einer Sache auf den Grund gehen",
+     "italian": "andare a fondo di una questione"
+    }
+   ]
+  },
+  {
+   "id": "easygerman:dc59848d399523d9",
+   "pod": "easygerman",
+   "title": "259: Das Smartphone wird bleiben",
+   "url": "https://www.easygerman.org/podcast/episodes/259",
+   "audio": "https://easy-german.cdn.svmaudio.com/secure/af6cfb97-64a0-421a-aeab-b7531633e485/egp259.mp3?dest-id=3776181",
+   "dur": 2090,
+   "date": "2022-01-25T10:00Z",
+   "cats": [
+    "technologie"
+   ],
+   "level": "B1",
+   "it": "Walkie-talkie, registratori, Game Boy: ricordi di tecnologia e una scommessa sul futuro dello smartphone.",
+   "de": "Walkie-Talkies, Kassettenrekorder, Game Boy: Erinnerungen an Technik und eine Wette über die Zukunft des Smartphones.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Wette",
+     "plurale": "die Wetten",
+     "italian": "la scommessa"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Zukunft",
+     "plurale": "— Sg.",
+     "italian": "il futuro"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Begeisterung",
+     "plurale": "— Sg.",
+     "italian": "l’entusiasmo"
+    }
+   ]
+  },
+  {
+   "id": "easygerman:0bbbf84da632971d",
+   "pod": "easygerman",
+   "title": "572: Kennst du Pfeffer?",
+   "url": "https://www.easygerman.fm/572",
+   "audio": "https://easy-german.cdn.svmaudio.com/secure/af6cfb97-64a0-421a-aeab-b7531633e485/egp572.mp3?dest-id=3776181",
+   "dur": 1871,
+   "date": "2025-05-10T17:00Z",
+   "cats": [
+    "wissenschaft"
+   ],
+   "level": "B1",
+   "it": "Sale, pepe, cannella, basilico: quali spezie servono davvero in cucina? Una classifica semiseria. Con trascrizione pubblica.",
+   "de": "Salz, Pfeffer, Zimt, Basilikum: Welche Gewürze braucht man wirklich? Eine nicht ganz ernste Bewertung. Mit öffentlichem Transkript.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Gewürz",
+     "plurale": "die Gewürze",
+     "italian": "la spezia"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Kraut",
+     "plurale": "die Kräuter",
+     "italian": "l’erba aromatica"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Zimt",
+     "plurale": "— Sg.",
+     "italian": "la cannella"
+    },
+    {
+     "type": "verbo",
+     "german": "gießen",
+     "praesens": "gießt",
+     "praeteritum": "goss",
+     "perfekt": "hat gegossen",
+     "italian": "annaffiare, versare"
+    },
+    {
+     "type": "verbo",
+     "german": "sich etwas abgewöhnen",
+     "praesens": "gewöhnt sich ab",
+     "praeteritum": "gewöhnte sich ab",
+     "perfekt": "hat sich abgewöhnt",
+     "italian": "togliersi un’abitudine"
+    }
+   ],
+   "quiz": [
+    {
+     "t": "mc",
+     "k": "global",
+     "q": "Worüber sprechen Cari und Manuel in dieser Episode vor allem?",
+     "o": [
+      "Über Kräuter und Gewürze",
+      "Über ihre letzte Reise",
+      "Über Restaurants in Berlin"
+     ],
+     "a": 0,
+     "it": "Danno un voto, Top o Flop, a erbe e spezie.",
+     "de": "Sie bewerten Kräuter und Gewürze mit Top oder Flop."
+    },
+    {
+     "t": "tf",
+     "k": "detail",
+     "q": "Manuel ist ein großer Fan von Salz.",
+     "a": true,
+     "it": "Vero: sala il cibo ancora prima di assaggiarlo.",
+     "de": "Richtig: Er salzt sein Essen sogar, bevor er es probiert."
+    },
+    {
+     "t": "mc",
+     "k": "detail",
+     "q": "Wie bewertet Manuel Pfeffer?",
+     "o": [
+      "Als Flop: Er findet ihn langweilig.",
+      "Als Top: Er benutzt ihn täglich.",
+      "Gar nicht: Er kennt ihn nicht."
+     ],
+     "a": 0,
+     "it": "Per lui è un flop: ha un macinapepe, ma lo usa di rado.",
+     "de": "Für ihn ist Pfeffer ein Flop, er benutzt seine Pfeffermühle selten."
+    },
+    {
+     "t": "mc",
+     "k": "detail",
+     "q": "Was sagt Cari über Basilikum?",
+     "o": [
+      "Man muss es sehr viel gießen.",
+      "Man darf es nie gießen.",
+      "Es wächst nur im Winter."
+     ],
+     "a": 0,
+     "it": "Cari spiega che senza molta acqua il basilico si secca.",
+     "de": "Cari erklärt: Ohne viel Wasser vertrocknet es."
+    },
+    {
+     "t": "mc",
+     "k": "word",
+     "q": "Man möchte sich Zucker im Kaffee „abgewöhnen“. Das heißt, man möchte …",
+     "o": [
+      "damit aufhören.",
+      "ihn zum ersten Mal probieren.",
+      "mehr davon nehmen."
+     ],
+     "a": 0,
+     "it": "„Sich etwas abgewöhnen“ = togliersi un’abitudine.",
+     "de": "„Sich etwas abgewöhnen“ = mit einer Gewohnheit aufhören."
+    }
+   ],
+   "text": "https://static.libsyn.com/p/assets/2/a/f/3/2af3dbe6761e280bd959afa2a1bf1c87/572.vtt"
+  },
+  {
+   "id": "easygerman:d0fef0edc9b76aa1",
+   "pod": "easygerman",
+   "title": "147: Darf man über Politik sprechen?",
+   "url": "https://www.easygerman.org/podcast/episodes/147",
+   "audio": "https://easy-german.cdn.svmaudio.com/secure/af6cfb97-64a0-421a-aeab-b7531633e485/egp147.mp3?dest-id=3776181",
+   "dur": 1983,
+   "date": "2021-02-16T10:00Z",
+   "cats": [
+    "nachrichten"
+   ],
+   "level": "B1",
+   "it": "In Germania si può parlare di politica? Partiti, voto e presidente federale in una chiacchierata personale.",
+   "de": "Darf man in Deutschland offen über Politik reden? Parteien, Wahlen und der Bundespräsident, ganz persönlich besprochen.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Partei",
+     "plurale": "die Parteien",
+     "italian": "il partito"
+    },
+    {
+     "type": "verbo",
+     "german": "wählen",
+     "praesens": "wählt",
+     "praeteritum": "wählte",
+     "perfekt": "hat gewählt",
+     "italian": "votare; scegliere"
+    },
+    {
+     "type": "aggettivo",
+     "german": "ausführlich",
+     "italian": "dettagliato"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Vergangenheit",
+     "plurale": "— Sg.",
+     "italian": "il passato"
+    }
+   ]
+  },
+  {
+   "id": "topthema:df3347b17637615d",
+   "pod": "topthema",
+   "title": "Projekt „Starmind“: Wem gehört der Himmel?",
+   "url": "https://learngerman.dw.com/de/projekt-starmind-wem-gehört-der-himmel/l-80103194",
+   "audio": "https://radiodownloaddw-a.akamaihd.net/Events/podcasts/de/2296_DKpodcast_topthemamitvokabeln_de/B25D4BB9_2-podcast-2296-80103194.mp3",
+   "dur": 181,
+   "date": "2026-12-01T12:43Z",
+   "cats": [
+    "weltraum",
+    "technologie"
+   ],
+   "level": "B1",
+   "it": "Fino a un milione di satelliti come centri dati per l’IA: che cosa significa per l’ambiente e di chi è il cielo?",
+   "de": "Bis zu eine Million Satelliten als KI-Rechenzentren: Was heißt das für die Umwelt, und wem gehört der Himmel?",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Rechenzentrum",
+     "plurale": "die Rechenzentren",
+     "italian": "il centro dati"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Kühlung",
+     "plurale": "die Kühlungen",
+     "italian": "il raffreddamento"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Verschmutzung",
+     "plurale": "— Sg.",
+     "italian": "l’inquinamento"
+    },
+    {
+     "type": "verbo",
+     "german": "verglühen",
+     "praesens": "verglüht",
+     "praeteritum": "verglühte",
+     "perfekt": "ist verglüht",
+     "italian": "consumarsi per il calore"
+    },
+    {
+     "type": "aggettivo",
+     "german": "knapp",
+     "italian": "scarso/a"
+    },
+    {
+     "type": "verbo",
+     "german": "verschärfen",
+     "praesens": "verschärft",
+     "praeteritum": "verschärfte",
+     "perfekt": "hat verschärft",
+     "italian": "aggravare"
+    }
+   ],
+   "featured": true,
+   "text": "https://learngerman.dw.com/de/projekt-starmind-wem-gehört-der-himmel/l-80103194/lm",
+   "quiz": [
+    {
+     "t": "mc",
+     "k": "global",
+     "q": "Was plant SpaceX mit dem Projekt „Starmind“?",
+     "o": [
+      "Ein Netzwerk aus Satelliten, die als KI-Rechenzentren dienen",
+      "Eine Raumstation für Touristen",
+      "Ein Teleskop zur Beobachtung der Ozonschicht"
+     ],
+     "a": 0,
+     "it": "Il testo dice che SpaceX può costruire una rete di satelliti che servono da centri dati per l’IA.",
+     "de": "Laut Text darf SpaceX ein Satelliten-Netzwerk aufbauen, das als KI-Rechenzentrum dient."
+    },
+    {
+     "t": "mc",
+     "k": "detail",
+     "q": "Wie viele Satelliten sollen höchstens ins All gebracht werden?",
+     "o": [
+      "bis zu 15.000",
+      "bis zu 100.000",
+      "bis zu eine Million"
+     ],
+     "a": 2,
+     "it": "Il numero citato è un milione; quindici sono gli anni previsti per il progetto.",
+     "de": "Genannt wird eine Million; 15 ist die Zahl der Jahre."
+    },
+    {
+     "t": "tf",
+     "k": "detail",
+     "q": "Auf der Erde braucht die Kühlung von Rechenzentren viel Wasser.",
+     "a": true,
+     "it": "Vero: servono enormi quantità d’acqua, a volte in regioni dove già scarseggia.",
+     "de": "Richtig: Es werden riesige Wassermengen verbraucht, teils in trockenen Regionen."
+    },
+    {
+     "t": "mc",
+     "k": "detail",
+     "q": "Wie lange werden solche Satelliten normalerweise genutzt?",
+     "o": [
+      "fünf Jahre",
+      "fünfzehn Jahre",
+      "fünfzig Jahre"
+     ],
+     "a": 0,
+     "it": "Di solito vengono usati solo cinque anni, poi rientrano nell’atmosfera.",
+     "de": "Normalerweise nur fünf Jahre, dann kommen sie in die Atmosphäre zurück."
+    },
+    {
+     "t": "mc",
+     "k": "word",
+     "q": "Was bedeutet „verglühen“ hier?",
+     "o": [
+      "durch große Hitze in der Atmosphäre zerstört werden",
+      "im Weltraum langsam kälter werden",
+      "von der Erde aus gesteuert werden"
+     ],
+     "a": 0,
+     "it": "I satelliti rientrano nell’atmosfera e bruciano per il calore.",
+     "de": "Die Satelliten fallen in die Atmosphäre und verbrennen dort."
+    }
+   ]
+  },
+  {
+   "id": "topthema:73015d1308d03fbb",
+   "pod": "topthema",
+   "title": "Kann Musik unser Gehirn schützen?",
+   "url": "https://learngerman.dw.com/de/kann-musik-unser-gehirn-schützen/l-80227638",
+   "audio": "https://radiodownloaddw-a.akamaihd.net/Events/podcasts/de/2296_DKpodcast_topthemamitvokabeln_de/3B61CFA2_2-podcast-2296-80227638.mp3",
+   "dur": 154,
+   "date": "2026-12-15T12:21Z",
+   "cats": [
+    "wissenschaft"
+   ],
+   "level": "B1",
+   "it": "Una serie di concerti-esperimento per capire se la musica aiuta il cervello a restare in salute.",
+   "de": "Eine Konzertreihe mit Experimenten: Kann Musik helfen, das Gehirn gesund zu halten?",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Gehirn",
+     "plurale": "die Gehirne",
+     "italian": "il cervello"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Gedächtnis",
+     "plurale": "die Gedächtnisse",
+     "italian": "la memoria"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Erinnerung",
+     "plurale": "die Erinnerungen",
+     "italian": "il ricordo"
+    },
+    {
+     "type": "verbo",
+     "german": "abstimmen",
+     "praesens": "stimmt ab",
+     "praeteritum": "stimmte ab",
+     "perfekt": "hat abgestimmt",
+     "italian": "votare"
+    },
+    {
+     "type": "verbo",
+     "german": "mitsingen",
+     "praesens": "singt mit",
+     "praeteritum": "sang mit",
+     "perfekt": "hat mitgesungen",
+     "italian": "cantare insieme"
+    }
+   ],
+   "featured": true,
+   "text": "https://learngerman.dw.com/de/kann-musik-unser-gehirn-schützen/l-80227638/lm",
+   "quiz": [
+    {
+     "t": "mc",
+     "k": "global",
+     "q": "Was untersucht das Forschungsprojekt?",
+     "o": [
+      "Wie Musik helfen kann, das Gehirn gesund zu halten",
+      "Welche Musik sich am besten verkauft",
+      "Warum Kinder lieber Popmusik hören"
+     ],
+     "a": 0,
+     "it": "I ricercatori studiano come la musica può aiutare contro malattie come la demenza.",
+     "de": "Die Forschenden untersuchen, wie Musik gegen Krankheiten wie Demenz helfen kann."
+    },
+    {
+     "t": "tf",
+     "k": "detail",
+     "q": "Bei den Konzerten wurde nur klassische Musik gespielt.",
+     "a": false,
+     "it": "Falso: c’erano anche hard rock e pop.",
+     "de": "Falsch: Es gab auch Hardrock und Popmusik."
+    },
+    {
+     "t": "mc",
+     "k": "detail",
+     "q": "Was konnte das Publikum bei den Konzerten tun?",
+     "o": [
+      "mitsingen oder per Handy abstimmen",
+      "ein Instrument lernen",
+      "die Musiker interviewen"
+     ],
+     "a": 0,
+     "it": "Il pubblico poteva cantare o votare con il cellulare.",
+     "de": "Das Publikum konnte mitsingen oder per Handy abstimmen."
+    },
+    {
+     "t": "mc",
+     "k": "detail",
+     "q": "Welche Lieder sind besonders tief im Gedächtnis gespeichert?",
+     "o": [
+      "Lieder aus der Jugend",
+      "Lieder, die man gestern gehört hat",
+      "Lieder in einer Fremdsprache"
+     ],
+     "a": 0,
+     "it": "La ricercatrice dice che le canzoni della giovinezza sono memorizzate molto in profondità.",
+     "de": "Laut der Forscherin sind die Songs aus der Jugend ganz tief abgespeichert."
+    },
+    {
+     "t": "mc",
+     "k": "word",
+     "q": "Was misst man, wenn man „Hirnströme“ misst?",
+     "o": [
+      "die elektrische Aktivität des Gehirns",
+      "die Lautstärke der Musik",
+      "die Größe des Kopfes"
+     ],
+     "a": 0,
+     "it": "Hirn = cervello, Strom = corrente: è l’attività elettrica del cervello.",
+     "de": "Hirn + Strom: gemeint ist die elektrische Aktivität im Gehirn."
+    }
+   ]
+  },
+  {
+   "id": "topthema:5245330c27c2ada2",
+   "pod": "topthema",
+   "title": "Warum Unternehmen beim Einsatz von KI umdenken",
+   "url": "https://learngerman.dw.com/de/warum-unternehmen-beim-einsatz-von-ki-umdenken/l-79865235",
+   "audio": "https://radiodownloaddw-a.akamaihd.net/Events/podcasts/de/2296_DKpodcast_topthemamitvokabeln_de/152F1F29_2-podcast-2296-79865235.mp3",
+   "dur": 178,
+   "date": "2026-11-06T12:00Z",
+   "cats": [
+    "technologie",
+    "nachrichten"
+   ],
+   "level": "B1",
+   "it": "Molte aziende speravano di risparmiare con l’IA. Ora si chiedono se i conti tornino davvero.",
+   "de": "Viele Firmen wollten mit KI Geld sparen. Jetzt fragen sie sich, ob die Rechnung wirklich aufgeht.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Voraussetzung",
+     "plurale": "die Voraussetzungen",
+     "italian": "il presupposto"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Mitarbeiter",
+     "plurale": "die Mitarbeiter",
+     "italian": "il collaboratore, il dipendente"
+    },
+    {
+     "type": "verbo",
+     "german": "prüfen",
+     "praesens": "prüft",
+     "praeteritum": "prüfte",
+     "perfekt": "hat geprüft",
+     "italian": "controllare"
+    },
+    {
+     "type": "verbo",
+     "german": "hinterfragen",
+     "praesens": "hinterfragt",
+     "praeteritum": "hinterfragte",
+     "perfekt": "hat hinterfragt",
+     "italian": "mettere in discussione"
+    },
+    {
+     "type": "espressione",
+     "german": "mit Absicht",
+     "italian": "apposta"
+    }
+   ],
+   "featured": true,
+   "text": "https://learngerman.dw.com/de/warum-unternehmen-beim-einsatz-von-ki-umdenken/l-79865235/lm",
+   "quiz": [
+    {
+     "t": "mc",
+     "k": "global",
+     "q": "Was ist die Hauptaussage des Beitrags?",
+     "o": [
+      "Viele Firmen merken, dass KI nicht automatisch Geld und Zeit spart.",
+      "KI ist in deutschen Firmen seit Kurzem verboten.",
+      "Alle Firmen in Deutschland arbeiten inzwischen mit KI."
+     ],
+     "a": 0,
+     "it": "Le aziende si chiedono se il rapporto tra costi e benefici sia davvero positivo.",
+     "de": "Die Unternehmen fragen sich, ob sich die Kosten wirklich lohnen."
+    },
+    {
+     "t": "mc",
+     "k": "detail",
+     "q": "Wie viele Unternehmen in Deutschland arbeiten bisher mit KI?",
+     "o": [
+      "etwa ein Drittel",
+      "etwa die Hälfte",
+      "fast alle"
+     ],
+     "a": 0,
+     "it": "Il testo parla di circa un terzo.",
+     "de": "Im Text heißt es: etwa ein Drittel."
+    },
+    {
+     "t": "tf",
+     "k": "detail",
+     "q": "Einige Mitarbeiter haben absichtlich falsche Informationen in eine KI eingegeben.",
+     "a": true,
+     "it": "Vero: temevano di essere sostituiti.",
+     "de": "Richtig: Sie hatten Angst, ersetzt zu werden."
+    },
+    {
+     "t": "mc",
+     "k": "detail",
+     "q": "Warum entsteht durch KI manchmal mehr Arbeit?",
+     "o": [
+      "Weil Mitarbeitende die Ergebnisse prüfen und korrigieren müssen.",
+      "Weil die Computer zu langsam sind.",
+      "Weil Kunden nicht mit KI sprechen wollen."
+     ],
+     "a": 0,
+     "it": "I risultati non sono sempre buoni e vanno controllati a mano.",
+     "de": "Die Ergebnisse sind nicht immer gut und müssen geprüft werden."
+    },
+    {
+     "t": "mc",
+     "k": "word",
+     "q": "Jemand hat Angst, sich „obsolet“ zu machen. Er hat Angst, …",
+     "o": [
+      "nicht mehr gebraucht zu werden.",
+      "zu viel Geld zu verdienen.",
+      "zu spät zu kommen."
+     ],
+     "a": 0,
+     "it": "„Obsolet“ significa superato, non più necessario.",
+     "de": "„Obsolet“ heißt: überflüssig, nicht mehr nötig."
+    }
+   ]
+  },
+  {
+   "id": "topthema:a2a838aaf12a0054",
+   "pod": "topthema",
+   "title": "Das Pfandsystem kann mehr",
+   "url": "https://learngerman.dw.com/de/das-pfandsystem-kann-mehr/l-80247855",
+   "audio": "https://radiodownloaddw-a.akamaihd.net/Events/podcasts/de/2296_DKpodcast_topthemamitvokabeln_de/77964DD7_2-podcast-2296-80247855.mp3",
+   "dur": 161,
+   "date": "2026-12-18T11:30Z",
+   "cats": [
+    "nachrichten",
+    "wissenschaft"
+   ],
+   "level": "B1",
+   "it": "Il vuoto a rendere funziona per le bottiglie. E per il cibo da asporto, i pacchi e le batterie?",
+   "de": "Bei Flaschen klappt das Pfandsystem. Und bei Essen zum Mitnehmen, Paketen und Batterien?",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Pfandflasche",
+     "plurale": "die Pfandflaschen",
+     "italian": "la bottiglia con cauzione"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Verpackung",
+     "plurale": "die Verpackungen",
+     "italian": "l’imballaggio"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Rohstoff",
+     "plurale": "die Rohstoffe",
+     "italian": "la materia prima"
+    },
+    {
+     "type": "verbo",
+     "german": "vermeiden",
+     "praesens": "vermeidet",
+     "praeteritum": "vermied",
+     "perfekt": "hat vermieden",
+     "italian": "evitare"
+    },
+    {
+     "type": "verbo",
+     "german": "befüllen",
+     "praesens": "befüllt",
+     "praeteritum": "befüllte",
+     "perfekt": "hat befüllt",
+     "italian": "riempire"
+    }
+   ],
+   "text": "https://learngerman.dw.com/de/das-pfandsystem-kann-mehr/l-80247855/lm",
+   "quiz": [
+    {
+     "t": "mc",
+     "k": "global",
+     "q": "Worum geht es in dem Beitrag?",
+     "o": [
+      "Wie Pfand und Mehrweg auch bei anderen Produkten Müll vermeiden können",
+      "Warum Pfandflaschen in Deutschland abgeschafft werden",
+      "Wie man Glas zu Hause recycelt"
+     ],
+     "a": 0,
+     "it": "Si parla di estendere cauzione e riuso ad altri prodotti.",
+     "de": "Es geht darum, Pfand und Mehrweg auf andere Produkte auszuweiten."
+    },
+    {
+     "t": "mc",
+     "k": "detail",
+     "q": "Wie viel Geld bekommt man für eine Einwegflasche aus Plastik?",
+     "o": [
+      "8 Cent",
+      "15 Cent",
+      "25 Cent"
+     ],
+     "a": 2,
+     "it": "25 centesimi; 8 o 15 sono per le bottiglie riutilizzabili.",
+     "de": "25 Cent; 8 oder 15 Cent gibt es für Mehrwegflaschen."
+    },
+    {
+     "t": "tf",
+     "k": "detail",
+     "q": "Mehrwegflaschen werden gereinigt und wieder befüllt.",
+     "a": true,
+     "it": "Vero: sono le bottiglie monouso a essere riciclate.",
+     "de": "Richtig: Recycelt werden die Einwegflaschen."
+    },
+    {
+     "t": "mc",
+     "k": "detail",
+     "q": "Warum sind alte Batterien im Hausmüll ein Problem?",
+     "o": [
+      "Sie können Brände verursachen.",
+      "Sie sind zu schwer.",
+      "Sie riechen unangenehm."
+     ],
+     "a": 0,
+     "it": "Durante lo smaltimento possono provocare incendi.",
+     "de": "Bei der Entsorgung können sie Brände verursachen."
+    },
+    {
+     "t": "mc",
+     "k": "word",
+     "q": "Was ist der „Versandhandel“?",
+     "o": [
+      "Firmen, die Waren per Paket nach Hause schicken",
+      "ein Markt für gebrauchte Flaschen",
+      "ein Geschäft für Briefmarken"
+     ],
+     "a": 0,
+     "it": "Versand = spedizione, Handel = commercio: la vendita per corrispondenza.",
+     "de": "Versand + Handel: Waren werden bestellt und verschickt."
+    }
+   ]
+  },
+  {
+   "id": "topthema:204b71d3616f04bb",
+   "pod": "topthema",
+   "title": "Mehr Rechenzentren für Europa",
+   "url": "https://learngerman.dw.com/de/mehr-rechenzentren-für-europa/l-79596248",
+   "audio": "https://radiodownloaddw-a.akamaihd.net/Events/podcasts/de/2296_DKpodcast_topthemamitvokabeln_de/84C0EA21_2-podcast-2296-79596248.mp3",
+   "dur": 166,
+   "date": "2026-10-09T10:01Z",
+   "cats": [
+    "technologie",
+    "nachrichten"
+   ],
+   "level": "B1",
+   "it": "L’Europa vuole nuovi centri dati, ma consumano molta corrente e acqua: per questo crescono le proteste.",
+   "de": "Europa will neue Rechenzentren. Sie brauchen viel Strom und Wasser, deshalb gibt es Proteste.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Widerstand",
+     "plurale": "die Widerstände",
+     "italian": "la resistenza, l’opposizione"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Stromverbrauch",
+     "plurale": "— Sg.",
+     "italian": "il consumo di corrente"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Gemeinde",
+     "plurale": "die Gemeinden",
+     "italian": "il comune"
+    },
+    {
+     "type": "verbo",
+     "german": "speichern",
+     "praesens": "speichert",
+     "praeteritum": "speicherte",
+     "perfekt": "hat gespeichert",
+     "italian": "salvare, archiviare"
+    },
+    {
+     "type": "verbo",
+     "german": "heizen",
+     "praesens": "heizt",
+     "praeteritum": "heizte",
+     "perfekt": "hat geheizt",
+     "italian": "riscaldare"
+    }
+   ],
+   "text": "https://learngerman.dw.com/de/mehr-rechenzentren-für-europa/l-79596248/lm",
+   "quiz": [
+    {
+     "t": "mc",
+     "k": "global",
+     "q": "Warum gibt es Proteste gegen neue Rechenzentren?",
+     "o": [
+      "Weil sie sehr viel Strom und Wasser brauchen",
+      "Weil sie zu weit von den Städten entfernt sind",
+      "Weil dort zu viele Menschen arbeiten"
+     ],
+     "a": 0,
+     "it": "I critici parlano del grande consumo di energia e acqua.",
+     "de": "Die Gegner kritisieren den hohen Verbrauch von Energie und Wasser."
+    },
+    {
+     "t": "mc",
+     "k": "detail",
+     "q": "Wo stehen bisher die meisten Rechenzentren?",
+     "o": [
+      "in den USA",
+      "in Frankreich",
+      "in Finnland"
+     ],
+     "a": 0,
+     "it": "La maggior parte è negli Stati Uniti, ma aumentano anche in Europa.",
+     "de": "Die meisten stehen in den USA, in Europa werden es aber mehr."
+    },
+    {
+     "t": "tf",
+     "k": "detail",
+     "q": "Das Google-Projekt in Kronstorf wurde nach den Protesten gestoppt.",
+     "a": false,
+     "it": "Falso: nonostante la resistenza, i progetti non sono stati fermati.",
+     "de": "Falsch: Trotz des Widerstands konnten die Projekte nicht gestoppt werden."
+    },
+    {
+     "t": "mc",
+     "k": "detail",
+     "q": "Was macht man in Skandinavien mit der Abwärme der Server?",
+     "o": [
+      "Man heizt damit Wohnungen.",
+      "Man reinigt damit Wasser.",
+      "Man trocknet damit Holz."
+     ],
+     "a": 0,
+     "it": "Il calore dei server riscalda centinaia di appartamenti.",
+     "de": "Mit der Abwärme werden Hunderte Wohnungen geheizt."
+    },
+    {
+     "t": "mc",
+     "k": "word",
+     "q": "Ein „geschlossener Wasserkreislauf“ bedeutet, dass …",
+     "o": [
+      "dasselbe Wasser immer wieder verwendet wird.",
+      "das Wasser nachts abgestellt wird.",
+      "kein Wasser gebraucht wird."
+     ],
+     "a": 0,
+     "it": "È un circuito chiuso: l’acqua viene riutilizzata.",
+     "de": "Das Wasser bleibt im System und wird wieder verwendet."
+    }
+   ]
+  },
+  {
+   "id": "15min:0637870e84173f04",
+   "pod": "15min",
+   "title": "Was bleibt nach den Gen Z-Protesten? / Staumonat November / Geldanlage mit KI",
+   "url": "https://www.tagesschau.de/multimedia/podcast/15-minuten/audio-was-bleibt-nach-den-gen-z-protesten-100.html",
+   "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/11/02/bfa71779-3d54-4fb5-a2da-722b81fe814e/bfa71779-3d54-4fb5-a2da-722b81fe814e_MP3-128.mp3",
+   "dur": 923,
+   "date": "2026-11-02T03:42Z",
+   "cats": [
+    "nachrichten",
+    "technologie"
+   ],
+   "level": "B2",
+   "it": "Tre temi: le proteste della Gen Z, il novembre degli ingorghi e se conviene affidare i propri risparmi all’IA.",
+   "de": "Drei Themen: die Gen-Z-Proteste, der Staumonat November und die Frage, ob KI bei der Geldanlage hilft.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Geldanlage",
+     "plurale": "die Geldanlagen",
+     "italian": "l’investimento"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Stau",
+     "plurale": "die Staus",
+     "italian": "l’ingorgo"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Ausschreitung",
+     "plurale": "die Ausschreitungen",
+     "italian": "lo scontro, i disordini"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "id": "15min:6e0318819760a19d",
+   "pod": "15min",
+   "title": "Milliardenstrafe gegen TikTok / Mehr Mieterschutz – was sich ändert / Kampf gegen Schrottimmobilien",
+   "url": "https://www.tagesschau.de/multimedia/podcast/15-minuten/audio-suchtgefahr-so-geht-die-eu-gegen-tiktok-vor-100.html",
+   "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/12/18/24096268-5be2-415e-9b9a-943c93499c58/24096268-5be2-415e-9b9a-943c93499c58_MP3-128.mp3",
+   "dur": 858,
+   "date": "2026-12-18T04:52Z",
+   "cats": [
+    "nachrichten",
+    "technologie"
+   ],
+   "level": "B2",
+   "it": "La multa dell’UE a TikTok, le novità per gli inquilini e la lotta agli edifici fatiscenti.",
+   "de": "Die EU-Strafe gegen TikTok, Änderungen beim Mieterschutz und der Kampf gegen Schrottimmobilien.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Strafe",
+     "plurale": "die Strafen",
+     "italian": "la multa, la pena"
+    },
+    {
+     "type": "verbo",
+     "german": "verhängen",
+     "praesens": "verhängt",
+     "praeteritum": "verhängte",
+     "perfekt": "hat verhängt",
+     "italian": "infliggere"
+    },
+    {
+     "type": "aggettivo",
+     "german": "minderjährig",
+     "italian": "minorenne"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Vorwurf",
+     "plurale": "die Vorwürfe",
+     "italian": "l’accusa, il rimprovero"
+    }
+   ]
+  },
+  {
+   "id": "15min:28a353015b83a9fd",
+   "pod": "15min",
+   "title": "Weltklimakonferenz ohne Einigung und Bilanz von Social-Media-Verboten",
+   "url": "https://www.tagesschau.de/multimedia/podcast/15-minuten/audio-keine-einigung-bei-weltklimakonferenz-100.html",
+   "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/11/23/66d834ad-2a58-451d-921d-c3d7e1b98627/66d834ad-2a58-451d-921d-c3d7e1b98627_MP3-128.mp3",
+   "dur": 896,
+   "date": "2026-11-23T05:00Z",
+   "cats": [
+    "nachrichten"
+   ],
+   "level": "B2",
+   "it": "La conferenza sul clima finisce senza accordo; un anno dopo, il bilancio del divieto dei social in Australia.",
+   "de": "Die Klimakonferenz endet ohne Einigung; ein Jahr danach: Bilanz des Social-Media-Verbots in Australien.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Einigung",
+     "plurale": "die Einigungen",
+     "italian": "l’accordo"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Verbot",
+     "plurale": "die Verbote",
+     "italian": "il divieto"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Scheitern",
+     "plurale": "— Sg.",
+     "italian": "il fallimento"
+    },
+    {
+     "type": "verbo",
+     "german": "einführen",
+     "praesens": "führt ein",
+     "praeteritum": "führte ein",
+     "perfekt": "hat eingeführt",
+     "italian": "introdurre"
+    }
+   ]
+  },
+  {
+   "id": "dertag:bc1be4337bb31f7b",
+   "pod": "dertag",
+   "title": "Streit um Chip-Exporte - USA brüskieren die EU",
+   "url": "https://www.deutschlandfunk.de/nvidia-exportkontrolle-chip-libanon-100.html",
+   "audio": "https://podcast-mp3.dradio.de/podcast/2026/12/23/der_tag_2312_dlf_20261223_1700_2e4ebe82.mp3?refId=podcast-104",
+   "dur": 1832,
+   "date": "2026-12-23T16:00Z",
+   "cats": [
+    "nachrichten",
+    "technologie"
+   ],
+   "level": "C1",
+   "it": "Gli Stati Uniti limitano l’esportazione di chip e a farne le spese è anche l’UE. Che margini ha l’Europa?",
+   "de": "Die USA erschweren den Export von Chips, und das trifft auch die EU. Was kann Europa tun?",
+   "words": [
+    {
+     "type": "verbo",
+     "german": "erschweren",
+     "praesens": "erschwert",
+     "praeteritum": "erschwerte",
+     "perfekt": "hat erschwert",
+     "italian": "rendere più difficile"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Handlungsoption",
+     "plurale": "die Handlungsoptionen",
+     "italian": "il margine d’azione"
+    },
+    {
+     "type": "verbo",
+     "german": "betreffen",
+     "praesens": "betrifft",
+     "praeteritum": "betraf",
+     "perfekt": "hat betroffen",
+     "italian": "riguardare"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "id": "dertag:b2914b7b5ccbd5f3",
+   "pod": "dertag",
+   "title": "Wohnungspolitik - Verbot von Vergesellschaftung durch die Hintertür?",
+   "url": "https://www.deutschlandfunk.de/wohnungspolitik-vergesellschaftung-rundfunkstaatsvertraege-kuendigung-100.html",
+   "audio": "https://podcast-mp3.dradio.de/podcast/2026/12/16/der_tag_16122026_dlf_20261216_1700_1c744fc1.mp3?refId=podcast-104",
+   "dur": 1561,
+   "date": "2026-12-16T16:00Z",
+   "cats": [
+    "nachrichten"
+   ],
+   "level": "C1",
+   "it": "La Costituzione tedesca permette di socializzare le abitazioni: il ministro vuole renderlo più difficile.",
+   "de": "Das Grundgesetz erlaubt die Vergesellschaftung von Wohnraum. Der Innenminister will die Hürden erhöhen.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Grundgesetz",
+     "plurale": "— Sg.",
+     "italian": "la Costituzione tedesca"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Hürde",
+     "plurale": "die Hürden",
+     "italian": "l’ostacolo"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Wohnraum",
+     "plurale": "die Wohnräume",
+     "italian": "lo spazio abitativo"
+    }
+   ]
+  },
+  {
+   "id": "kurzbuendig:a8de560e0d6c8d50",
+   "pod": "kurzbuendig",
+   "title": "Nachhaltigere Kantinen",
+   "url": "https://kurz-buendig.stationista.com/nachhaltigere-kantinen_6421efdfde04bee02d0e903c",
+   "audio": "https://goethe-institut.stationista.com/fd/63ef5908f5fbcd3a7b578efd/audio/7b/6421efe12f4f465c5d0e1c7b/a7fc29749a70cc7e2f3e906aa62b4c65.mp3",
+   "dur": 903,
+   "date": "2022-10-24T10:00Z",
+   "cats": [
+    "nachrichten",
+    "wissenschaft"
+   ],
+   "level": "B2",
+   "it": "Currywurst e spaghetti dominano ancora le mense: due esperti vogliono renderle più sane e sostenibili.",
+   "de": "Currywurst und Spaghetti sind in Kantinen am beliebtesten. Zwei Experten wollen das Essen gesünder machen.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Kantine",
+     "plurale": "die Kantinen",
+     "italian": "la mensa"
+    },
+    {
+     "type": "aggettivo",
+     "german": "nachhaltig",
+     "italian": "sostenibile"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Gericht",
+     "plurale": "die Gerichte",
+     "italian": "il piatto; il tribunale"
+    },
+    {
+     "type": "aggettivo",
+     "german": "lecker",
+     "italian": "buono, gustoso"
+    }
+   ]
+  },
+  {
+   "id": "kurzbuendig:3cbc3ec9a50972a5",
+   "pod": "kurzbuendig",
+   "title": "Moore retten",
+   "url": "https://kurz-buendig.stationista.com/moore-retten_64536e452b31b4946906cdd5",
+   "audio": "https://goethe-institut.stationista.com/fd/63ef5908f5fbcd3a7b578efd/audio/83/64536ee2954bb710a10ba483/93d0c326fd4f8ba6bdce07cf591d4391.mp3",
+   "dur": 876,
+   "date": "2023-09-13T04:00Z",
+   "cats": [
+    "wissenschaft",
+    "nachrichten"
+   ],
+   "level": "B2",
+   "it": "Il 95% delle torbiere tedesche è prosciugato ed emette CO2: un professore cerca il modo di farle rivivere.",
+   "de": "95 Prozent der deutschen Moore sind trockengelegt und stoßen CO2 aus. Ein Professor sucht Lösungen.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Moor",
+     "plurale": "die Moore",
+     "italian": "la torbiera, la palude"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Naturschutz",
+     "plurale": "— Sg.",
+     "italian": "la tutela della natura"
+    },
+    {
+     "type": "verbo",
+     "german": "retten",
+     "praesens": "rettet",
+     "praeteritum": "rettete",
+     "perfekt": "hat gerettet",
+     "italian": "salvare"
+    }
+   ]
+  },
+  {
+   "id": "kurzbuendig:ab049b17588ba0df",
+   "pod": "kurzbuendig",
+   "title": "Barrierefreiheit",
+   "url": "https://kurz-buendig.stationista.com/barrierefreiheit_6453666eaf15031542059271",
+   "audio": "https://goethe-institut.stationista.com/fd/63ef5908f5fbcd3a7b578efd/audio/c0/645369482b31b4946906cdc0/502415ab4405cbfdb87f9381a6e69147.mp3",
+   "dur": 927,
+   "date": "2023-05-04T08:12Z",
+   "cats": [
+    "nachrichten"
+   ],
+   "level": "B2",
+   "it": "L’attivista Raúl Krauthausen racconta a che punto è l’accessibilità in Germania.",
+   "de": "Der Aktivist Raúl Krauthausen erklärt, wie barrierefrei Deutschland heute ist.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Barrierefreiheit",
+     "plurale": "— Sg.",
+     "italian": "l’accessibilità"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Behinderung",
+     "plurale": "die Behinderungen",
+     "italian": "la disabilità"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Gesetz",
+     "plurale": "die Gesetze",
+     "italian": "la legge"
+    },
+    {
+     "type": "verbo",
+     "german": "umsetzen",
+     "praesens": "setzt um",
+     "praeteritum": "setzte um",
+     "perfekt": "hat umgesetzt",
+     "italian": "mettere in pratica"
+    }
+   ]
+  },
+  {
+   "id": "kurzbuendig:90df8800556b9f12",
+   "pod": "kurzbuendig",
+   "title": "Ausbildung garantieren",
+   "url": "https://kurz-buendig.stationista.com/ausbildung-garantieren_6421efe0de04bee02d0e903e",
+   "audio": "https://goethe-institut.stationista.com/fd/63ef5908f5fbcd3a7b578efd/audio/13/6421efe1a5a093fe7100b813/89a469861742420d2eb6b787851631ca.mp3",
+   "dur": 839,
+   "date": "2022-11-25T10:00Z",
+   "cats": [
+    "nachrichten"
+   ],
+   "level": "B2",
+   "it": "I giovani del sindacato chiedono che lo Stato garantisca a tutti un posto di apprendistato.",
+   "de": "Die Gewerkschaftsjugend fordert eine Garantie auf einen Ausbildungsplatz.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Ausbildung",
+     "plurale": "die Ausbildungen",
+     "italian": "la formazione professionale"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Gewerkschaft",
+     "plurale": "die Gewerkschaften",
+     "italian": "il sindacato"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Ausbildungsplatz",
+     "plurale": "die Ausbildungsplätze",
+     "italian": "il posto di apprendistato"
+    },
+    {
+     "type": "verbo",
+     "german": "fordern",
+     "praesens": "fordert",
+     "praeteritum": "forderte",
+     "perfekt": "hat gefordert",
+     "italian": "esigere, chiedere"
+    }
+   ]
+  }
+ ]
+}

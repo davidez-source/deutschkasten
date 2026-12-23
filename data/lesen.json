@@ -1,0 +1,61 @@
+{
+ "version": 1,
+ "sources": [
+  {
+   "id": "topthema",
+   "title": "DW Top-Thema",
+   "url": "https://learngerman.dw.com/de/top-thema/s-55861562",
+   "feed": "https://rss.dw.com/xml/DKpodcast_topthemamitvokabeln_de",
+   "cat": "nachrichten",
+   "level": "B1",
+   "cors": true,
+   "it": "Testi brevi per il livello B1, con vocaboli ed esercizi.",
+   "de": "Kurze Texte auf Niveau B1, mit Vokabeln und Übungen."
+  },
+  {
+   "id": "tswissen",
+   "title": "tagesschau Wissen",
+   "url": "https://www.tagesschau.de/wissen",
+   "feed": "https://www.tagesschau.de/wissen/index~rss2.xml",
+   "cat": "wissenschaft",
+   "level": "B2",
+   "cors": true,
+   "it": "Scienza, clima, salute e tecnologia dalla redazione della tagesschau.",
+   "de": "Forschung, Klima, Gesundheit und Technik aus der tagesschau-Redaktion."
+  },
+  {
+   "id": "dw",
+   "title": "DW Nachrichten",
+   "url": "https://www.dw.com/de/themen/s-9077",
+   "feed": "https://rss.dw.com/xml/rss-de-all",
+   "cat": "nachrichten",
+   "level": "B2",
+   "cors": true,
+   "it": "Attualità internazionale della Deutsche Welle.",
+   "de": "Internationale Nachrichten der Deutschen Welle."
+  },
+  {
+   "id": "spektrum",
+   "title": "Spektrum der Wissenschaft",
+   "url": "https://www.spektrum.de/",
+   "feed": "https://www.spektrum.de/alias/rss/spektrum-de-rss-feed/996406",
+   "cat": "wissenschaft",
+   "level": "C1",
+   "cors": true,
+   "it": "Divulgazione scientifica approfondita. Alcuni articoli possono essere a pagamento.",
+   "de": "Wissenschaft im Detail. Einzelne Artikel können kostenpflichtig sein."
+  },
+  {
+   "id": "heise",
+   "title": "heise online",
+   "url": "https://www.heise.de/",
+   "feed": "https://www.heise.de/rss/heise-atom.xml",
+   "cat": "technologie",
+   "level": "C1",
+   "cors": true,
+   "skip": "heise\\+|im Test\\b|\\bim Vergleich\\b|Bestenliste|Top \\d+|Angebot|Black Friday|Rabatt|günstig|Ausprobiert|Podcast|Webinar|Workshop|iX-",
+   "it": "Notizie di informatica e tecnologia.",
+   "de": "Nachrichten aus IT und Technik."
+  }
+ ]
+}
