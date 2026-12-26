@@ -1,6 +1,263 @@
 {
- "version": 1,
+ "version": 2,
  "sources": [
+  {
+   "id": "nleicht",
+   "title": "Nachrichtenleicht",
+   "url": "https://www.nachrichtenleicht.de/",
+   "feed": "https://www.nachrichtenleicht.de/",
+   "cat": "nachrichten",
+   "level": "A2-B1",
+   "it": "Notizie in tedesco semplice, con le parole difficili spiegate e l’audio.",
+   "de": "Nachrichten in Einfacher Sprache, mit Wörterbuch und Audio.",
+   "html": true
+  },
+  {
+   "id": "logo",
+   "title": "logo!",
+   "url": "https://www.logo.de/",
+   "feed": "https://www.zdf.de/rss/zdf/kinder/logo",
+   "cat": "nachrichten",
+   "level": "A2-B1",
+   "it": "Le notizie per ragazzi della ZDF: lessico di tutti i giorni, testi brevi e video.",
+   "de": "Kindernachrichten des ZDF: Alltagswortschatz, kurze Texte und Videos.",
+   "frame": true,
+   "rewrite": [
+    "https://www.zdf.de/kinder/logo/",
+    "https://www.logo.de/"
+   ],
+   "only": "://www.logo.de/",
+   "skip": "^Türchen|Weihnachtslied!|^logo!-Nachrichten|Bilder der Woche|Gewinnt mit"
+  },
+  {
+   "id": "hanisauland",
+   "title": "HanisauLand",
+   "url": "https://www.hanisauland.de/",
+   "cat": "politik",
+   "level": "A2-B1",
+   "it": "Politica, democrazia e diritti spiegati in modo semplice, con un fumetto ogni settimana.",
+   "de": "Politik, Demokratie und Rechte einfach erklärt, dazu jede Woche ein Comic.",
+   "frame": true,
+   "items": [
+    {
+     "id": "hanisauland:comic",
+     "title": "Der HanisauLand-Comic der Woche",
+     "url": "https://www.hanisauland.de/spass/comic",
+     "teaser": "Hasen, Nilpferde und Wildsauen regieren ein Land: jede Woche eine neue Folge.",
+     "cats": [
+      "kultur"
+     ]
+    },
+    {
+     "id": "hanisauland:demokratie",
+     "title": "Was ist eine Demokratie?",
+     "url": "https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/d/demokratie.html",
+     "teaser": "In einer Demokratie bestimmen alle mit. Wie funktioniert das?",
+     "cats": [
+      "politik"
+     ]
+    },
+    {
+     "id": "hanisauland:wahlen",
+     "title": "Wahlen: Wer darf wählen und warum?",
+     "url": "https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/w/wahlen.html",
+     "teaser": "Wie Bürgerinnen und Bürger ihre Vertreter im Parlament bestimmen.",
+     "cats": [
+      "politik"
+     ]
+    },
+    {
+     "id": "hanisauland:grundgesetz",
+     "title": "Das Grundgesetz",
+     "url": "https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/g/grundgesetz.html",
+     "teaser": "Die Verfassung Deutschlands, einfach erklärt.",
+     "cats": [
+      "politik"
+     ]
+    },
+    {
+     "id": "hanisauland:parteien",
+     "title": "Parteien",
+     "url": "https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/p/parteien.html",
+     "teaser": "Warum sich Menschen mit ähnlichen Ideen zusammenschließen.",
+     "cats": [
+      "politik"
+     ]
+    },
+    {
+     "id": "hanisauland:koalition",
+     "title": "Koalition",
+     "url": "https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/k/koalition.html",
+     "teaser": "Wenn Parteien zusammen regieren: ein Bündnis auf Zeit.",
+     "cats": [
+      "politik"
+     ]
+    },
+    {
+     "id": "hanisauland:menschenrechte",
+     "title": "Menschenrechte",
+     "url": "https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/m/menschenrechte.html",
+     "teaser": "Rechte, die für alle Menschen auf der Welt gelten.",
+     "cats": [
+      "politik"
+     ]
+    },
+    {
+     "id": "hanisauland:meinungsfreiheit",
+     "title": "Meinungsfreiheit",
+     "url": "https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/m/meinungsfreiheit.html",
+     "teaser": "Darf man alles sagen? Was die Meinungsfreiheit bedeutet.",
+     "cats": [
+      "politik",
+      "kultur"
+     ]
+    },
+    {
+     "id": "hanisauland:pressefreiheit",
+     "title": "Pressefreiheit",
+     "url": "https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/p/pressefreiheit.html",
+     "teaser": "Warum freie Medien für die Demokratie wichtig sind.",
+     "cats": [
+      "politik"
+     ]
+    },
+    {
+     "id": "hanisauland:steuern",
+     "title": "Steuern",
+     "url": "https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/s/steuern.html",
+     "teaser": "Wofür der Staat Geld braucht und wer es bezahlt.",
+     "cats": [
+      "politik",
+      "alltag"
+     ]
+    },
+    {
+     "id": "hanisauland:inflation",
+     "title": "Inflation",
+     "url": "https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/i/inflation.html",
+     "teaser": "Warum das Geld an Wert verlieren kann.",
+     "cats": [
+      "politik",
+      "alltag"
+     ]
+    },
+    {
+     "id": "hanisauland:streik",
+     "title": "Streik",
+     "url": "https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/s/streik.html",
+     "teaser": "Wenn Beschäftigte die Arbeit niederlegen.",
+     "cats": [
+      "alltag",
+      "politik"
+     ]
+    },
+    {
+     "id": "hanisauland:gewerkschaft",
+     "title": "Gewerkschaft",
+     "url": "https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/g/gewerkschaft.html",
+     "teaser": "Wer sich um Lohn und Arbeitszeiten kümmert.",
+     "cats": [
+      "alltag",
+      "politik"
+     ]
+    },
+    {
+     "id": "hanisauland:sozialstaat",
+     "title": "Sozialstaat",
+     "url": "https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/s/sozialstaat.html",
+     "teaser": "Wie der Staat Menschen in Not hilft.",
+     "cats": [
+      "politik",
+      "alltag"
+     ]
+    },
+    {
+     "id": "hanisauland:ehrenamt",
+     "title": "Ehrenamt",
+     "url": "https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/e/ehrenamt.html",
+     "teaser": "Menschen, die freiwillig und ohne Geld helfen.",
+     "cats": [
+      "alltag",
+      "kultur"
+     ]
+    },
+    {
+     "id": "hanisauland:nachhaltigkeit",
+     "title": "Nachhaltigkeit",
+     "url": "https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/n/nachhaltigkeit.html",
+     "teaser": "Nicht mehr verbrauchen, als nachwachsen kann.",
+     "cats": [
+      "natur"
+     ]
+    },
+    {
+     "id": "hanisauland:integration",
+     "title": "Integration",
+     "url": "https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/i/integration.html",
+     "teaser": "Neu in einer Gemeinschaft: Wie gelingt das?",
+     "cats": [
+      "kultur",
+      "politik"
+     ]
+    },
+    {
+     "id": "hanisauland:gleichberechtigung",
+     "title": "Gleichberechtigung",
+     "url": "https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/g/gleichberechtigung.html",
+     "teaser": "Gleiche Rechte für Frauen und Männer.",
+     "cats": [
+      "kultur",
+      "politik"
+     ]
+    },
+    {
+     "id": "hanisauland:mobbing",
+     "title": "Mobbing",
+     "url": "https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/m/mobbing.html",
+     "teaser": "Was man tun kann, wenn jemand ausgegrenzt wird.",
+     "cats": [
+      "alltag",
+      "gesundheit"
+     ]
+    },
+    {
+     "id": "hanisauland:asyl",
+     "title": "Asyl",
+     "url": "https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/a/asyl.html",
+     "teaser": "Schutz für Menschen, die fliehen müssen.",
+     "cats": [
+      "politik"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kindernetz",
+   "title": "SWR Kindernetz",
+   "url": "https://www.kindernetz.de/wissen/index.html",
+   "feed": "https://www.kindernetz.de/~rss/wissen/index.xml",
+   "cat": "wissenschaft",
+   "level": "A2-B1",
+   "it": "Animali, natura, spazio, Paesi e società in testi brevi e chiari.",
+   "de": "Tiere, Natur, Weltall, Länder und Gesellschaft in kurzen, klaren Texten.",
+   "frame": true,
+   "evergreen": true,
+   "max": 45,
+   "only": "kindernetz.de/wissen/",
+   "skip": "Quiz|Hilfe!|Tierlexikon|Alle Länder|Die Länder der EU|Geschichten aus aller Welt|DIY|Aprilscherz|Weltkarte|Netzangriff|Kinder und Krieg|DSGVO"
+  },
+  {
+   "id": "slowgerman",
+   "title": "Slow German",
+   "url": "https://slowgerman.com/",
+   "feed": "https://slowgerman.com/feed/",
+   "cat": "alltag",
+   "level": "B1-B2",
+   "it": "I testi degli episodi: vita quotidiana e cultura in Germania. Puoi leggere e poi ascoltare.",
+   "de": "Die Texte zu den Folgen: Alltag und Kultur in Deutschland. Erst lesen, dann hören.",
+   "frame": true,
+   "skip": "Premium-User"
+  },
   {
    "id": "topthema",
    "title": "DW Top-Thema",
@@ -35,6 +292,16 @@
    "de": "Internationale Nachrichten der Deutschen Welle."
   },
   {
+   "id": "quarks",
+   "title": "Quarks",
+   "url": "https://www.quarks.de/",
+   "feed": "https://www.quarks.de/feed/",
+   "cat": "wissenschaft",
+   "level": "B2-C1",
+   "it": "Scienza, salute, ambiente e società in articoli divulgativi.",
+   "de": "Wissenschaft, Gesundheit, Umwelt und Gesellschaft, verständlich erklärt."
+  },
+  {
    "id": "spektrum",
    "title": "Spektrum der Wissenschaft",
    "url": "https://www.spektrum.de/",
@@ -43,7 +310,8 @@
    "level": "C1",
    "cors": true,
    "it": "Divulgazione scientifica approfondita. Alcuni articoli possono essere a pagamento.",
-   "de": "Wissenschaft im Detail. Einzelne Artikel können kostenpflichtig sein."
+   "de": "Wissenschaft im Detail. Einzelne Artikel können kostenpflichtig sein.",
+   "frame": true
   },
   {
    "id": "heise",

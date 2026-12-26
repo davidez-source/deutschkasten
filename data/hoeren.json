@@ -1,32 +1,198 @@
 {
- "version": 1,
+ "version": 2,
  "categories": [
-  {
-   "id": "weltraum",
-   "name": "Weltraum & Astronomie",
-   "it": "Spazio, pianeti, missioni e cosmologia",
-   "de": "Planeten, Missionen, Universum"
-  },
-  {
-   "id": "technologie",
-   "name": "Technologie & KI",
-   "it": "Intelligenza artificiale, informatica, società digitale",
-   "de": "Künstliche Intelligenz, Informatik, digitale Gesellschaft"
-  },
   {
    "id": "nachrichten",
    "name": "Nachrichten & Weltgeschehen",
+   "short": "Nachrichten",
    "it": "Attualità, politica, economia",
    "de": "Aktuelles, Politik, Wirtschaft"
   },
   {
+   "id": "alltag",
+   "name": "Alltag & Leben",
+   "short": "Alltag",
+   "it": "Casa, lavoro, famiglia, abitudini",
+   "de": "Wohnen, Arbeit, Familie, Gewohnheiten"
+  },
+  {
+   "id": "kultur",
+   "name": "Kultur & Gesellschaft",
+   "short": "Kultur",
+   "it": "Tradizioni, cinema, musica, convivenza",
+   "de": "Traditionen, Kino, Musik, Zusammenleben"
+  },
+  {
+   "id": "sprache",
+   "name": "Deutsch lernen",
+   "short": "Deutsch lernen",
+   "it": "Lessico, grammatica, consigli per studiare",
+   "de": "Wortschatz, Grammatik, Lerntipps"
+  },
+  {
+   "id": "gesundheit",
+   "name": "Gesundheit & Körper",
+   "short": "Gesundheit",
+   "it": "Corpo, alimentazione, benessere",
+   "de": "Körper, Ernährung, Wohlbefinden"
+  },
+  {
+   "id": "natur",
+   "name": "Natur & Umwelt",
+   "short": "Natur",
+   "it": "Animali, clima, ambiente",
+   "de": "Tiere, Klima, Umwelt"
+  },
+  {
+   "id": "sport",
+   "name": "Sport & Freizeit",
+   "short": "Sport",
+   "it": "Sport, giochi, tempo libero",
+   "de": "Sport, Spiele, Freizeit"
+  },
+  {
+   "id": "politik",
+   "name": "Politik & Geschichte",
+   "short": "Politik",
+   "it": "Democrazia, diritti, storia tedesca",
+   "de": "Demokratie, Rechte, deutsche Geschichte"
+  },
+  {
    "id": "wissenschaft",
    "name": "Wissenschaft & Entdeckungen",
-   "it": "Ricerca, medicina, natura, divulgazione",
-   "de": "Forschung, Medizin, Natur"
+   "short": "Wissenschaft",
+   "it": "Ricerca, esperimenti, scoperte",
+   "de": "Forschung, Experimente, Entdeckungen"
+  },
+  {
+   "id": "technologie",
+   "name": "Technologie & KI",
+   "short": "Technologie",
+   "it": "Intelligenza artificiale, informatica, società digitale",
+   "de": "Künstliche Intelligenz, Informatik, digitale Gesellschaft"
+  },
+  {
+   "id": "weltraum",
+   "name": "Weltraum & Astronomie",
+   "short": "Weltraum",
+   "it": "Spazio, pianeti, missioni e cosmologia",
+   "de": "Planeten, Missionen, Universum"
   }
  ],
  "podcasts": [
+  {
+   "id": "nleicht",
+   "title": "Nachrichtenleicht",
+   "publisher": "Deutschlandfunk",
+   "url": "https://www.nachrichtenleicht.de/",
+   "feed": "https://www.deutschlandfunk.de/podcast-nachrichtenleicht-der-wochenrueckblick-in-einfacher-sprache-100.xml",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/3e/da/c9/3edac908-07f7-1170-c581-830be73d5b62/mza_12297951822350382000.jpg/320x320bb.jpg",
+   "cats": [
+    "nachrichten"
+   ],
+   "level": "A2-B1",
+   "it": "Le notizie del giorno in tedesco semplice: circa cinque minuti, dal lunedì al venerdì.",
+   "de": "Die Nachrichten des Tages in Einfacher Sprache: etwa fünf Minuten, montags bis freitags.",
+   "daily": true,
+   "max": 12
+  },
+  {
+   "id": "tseinfach",
+   "title": "tagesschau in Einfacher Sprache",
+   "publisher": "ARD",
+   "url": "https://www.tagesschau.de/multimedia/sendung/tagesschau_in_einfacher_sprache",
+   "feed": "https://www.tagesschau.de/multimedia/sendung/tagesschau_in_einfacher_sprache/podcast-tse-audio-100~podcast.xml",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5b/47/ef/5b47ef2c-aab6-63eb-84b4-a760fcc52328/mza_12512440859358827091.jpg/320x320bb.jpg",
+   "cats": [
+    "nachrichten"
+   ],
+   "level": "A2-B1",
+   "it": "Il telegiornale della ARD riscritto in modo semplice, con frasi brevi e parole spiegate.",
+   "de": "Die tagesschau in Einfacher Sprache: kurze Sätze, schwierige Wörter werden erklärt.",
+   "daily": true,
+   "max": 12
+  },
+  {
+   "id": "kurzleicht",
+   "title": "Kurz und leicht",
+   "publisher": "DW",
+   "url": "https://learngerman.dw.com/de/kurz-und-leicht/s-69137519",
+   "feed": "https://rss.dw.com/xml/DKpodcast_kurzundleicht_de",
+   "cover": "https://static.dw.com/image/64619310_7.jpg",
+   "cats": [
+    "nachrichten",
+    "sprache"
+   ],
+   "level": "A2",
+   "it": "Notizie in video per chi inizia, con sottotitoli, testo e glossario. Si guarda sul sito della DW.",
+   "de": "Videonachrichten für den Anfang, mit Untertiteln, Text und Glossar. Zu sehen auf der DW-Seite.",
+   "links": true,
+   "skip": "Weihnachtspause|Sommerpause",
+   "max": 10
+  },
+  {
+   "id": "logo",
+   "title": "logo!",
+   "publisher": "ZDF",
+   "url": "https://www.logo.de/",
+   "feed": "https://www.zdf.de/rss/podcast/video/zdf/kinder/logo",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/f7/fd/8f/f7fd8fcd-8871-6249-be8e-52b8d760c51a/mza_1182494624048755099.jpg/320x320bb.jpg",
+   "cats": [
+    "nachrichten",
+    "alltag"
+   ],
+   "level": "A2-B1",
+   "it": "Le notizie per ragazzi della ZDF: temi difficili spiegati con parole di tutti i giorni. È un video: si guarda sul sito.",
+   "de": "Die Kindernachrichten des ZDF: schwierige Themen mit einfachen Wörtern erklärt. Ein Video, zu sehen auf der Webseite.",
+   "links": true,
+   "max": 10
+  },
+  {
+   "id": "lgn",
+   "title": "Langsam gesprochene Nachrichten",
+   "publisher": "DW",
+   "url": "https://learngerman.dw.com/de/langsam-gesprochene-nachrichten/s-60040332",
+   "feed": "https://rss.dw.com/xml/DKpodcast_lgn_de",
+   "cover": "https://static.dw.com/image/64619170_7.jpg",
+   "cats": [
+    "nachrichten"
+   ],
+   "level": "B1-B2",
+   "it": "Le notizie della Deutsche Welle lette lentamente, con la trascrizione completa sul sito.",
+   "de": "Die Nachrichten der Deutschen Welle, langsam gelesen, mit vollständigem Text auf der Webseite.",
+   "daily": true,
+   "max": 12
+  },
+  {
+   "id": "slowgerman",
+   "title": "Slow German",
+   "publisher": "Annik Rubens",
+   "url": "https://slowgerman.com/",
+   "feed": "https://feed.slowgerman.com/feed/mp3",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/19/f6/0b/19f60bbe-3bb3-ce26-b346-e60dfbb3518c/mza_3134750145267089852.jpg/320x320bb.jpg",
+   "cats": [
+    "alltag",
+    "kultur"
+   ],
+   "level": "B1-B2",
+   "it": "Vita quotidiana, cultura e società in Germania, raccontate lentamente. Il testo di ogni episodio è gratuito sul sito.",
+   "de": "Alltag, Kultur und Gesellschaft in Deutschland, langsam gesprochen. Den Text zu jeder Folge gibt es kostenlos auf der Webseite."
+  },
+  {
+   "id": "deutschpodcast",
+   "title": "Deutsch Podcast",
+   "publisher": "Sandra und Virpi",
+   "url": "https://deutsch-podcast.com/",
+   "feed": "https://anchor.fm/s/109b8bd98/podcast/rss",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/ed/e6/ca/ede6cac4-1cc6-6854-0acc-7642946c0bb3/mza_5745807081005945806.jpg/320x320bb.jpg",
+   "cats": [
+    "sprache",
+    "alltag"
+   ],
+   "level": "A2-B2",
+   "it": "Due insegnanti ed esaminatrici parlano ogni settimana di un tema quotidiano e, spesso, di un punto di grammatica.",
+   "de": "Zwei Lehrerinnen und Prüferinnen sprechen jede Woche über ein Alltagsthema, oft mit einem Grammatikpunkt."
+  },
   {
    "id": "liftoff",
    "title": "Ready for Liftoff!",
@@ -109,7 +275,7 @@
    "cover": "https://www1.wdr.de/mediathek/audio/sendereihen-bilder/quarks-daily-podcast-cover-102~_v-Podcast.jpg",
    "cats": [
     "wissenschaft",
-    "technologie"
+    "gesundheit"
    ],
    "level": "B2",
    "it": "Domande di tutti i giorni con la risposta della scienza: salute, clima, tecnologia, psicologia.",
@@ -123,9 +289,9 @@
    "feed": "https://www.easygerman.fm/rss",
    "cover": "https://static.libsyn.com/p/assets/4/b/c/6/4bc68a67265de8e127a2322813b393ee/Easy_German_Podcast_Cover__public.jpg",
    "cats": [
-    "nachrichten",
-    "technologie",
-    "wissenschaft"
+    "alltag",
+    "kultur",
+    "sprache"
    ],
    "level": "B1",
    "it": "Conversazioni spontanee ma chiare su vita quotidiana, cultura e società. Il migliore per iniziare.",
@@ -140,7 +306,7 @@
    "cover": "https://static.dw.com/image/64619300_7.jpg",
    "cats": [
     "nachrichten",
-    "wissenschaft"
+    "kultur"
    ],
    "level": "B1",
    "it": "Notizie di circa tre minuti pensate per il livello B1, con manoscritto ed esercizi sulla pagina originale.",
@@ -198,14 +364,1328 @@
    "feed": "https://goethe-institut.stationista.com/feeds/kurz-buendig",
    "cover": "https://goethe-institut.stationista.com/fd/63ef5908f5fbcd3a7b578efd/images/22/6421efdcde04bee02d0e9022/pc/6421f0ea60569f2c08067b8f_feed.jpg",
    "cats": [
-    "nachrichten"
+    "nachrichten",
+    "alltag"
    ],
    "level": "B2",
    "it": "Politica, economia e società tedesca per chi studia la lingua (B2/C1), con parole ed espressioni spiegate. Serie conclusa nel 2023.",
    "de": "Politik, Wirtschaft und Gesellschaft für Deutschlernende (B2/C1), mit Worterklärungen. Reihe 2023 abgeschlossen."
+  },
+  {
+   "id": "aufdeutsch",
+   "title": "Auf Deutsch gesagt!",
+   "publisher": "Robin Meinert",
+   "url": "https://www.aufdeutschgesagt.de",
+   "feed": "https://feeds.acast.com/public/shows/63cfc6d668877900110ea42a",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/35/57/c3/3557c381-1733-b417-86c4-7a4b776318db/mza_2538361760308803451.jpeg/320x320bb.jpg",
+   "cats": [
+    "kultur",
+    "sprache"
+   ],
+   "level": "B2-C1",
+   "it": "Interviste spontanee con ospiti sempre diversi; alla fine, l’analisi del lessico più interessante.",
+   "de": "Natürliche Gespräche mit wechselnden Gästen, am Ende eine Analyse des interessantesten Wortschatzes."
+  },
+  {
+   "id": "sciencecops",
+   "title": "Quarks Science Cops",
+   "publisher": "WDR",
+   "url": "https://www.quarks.de/science-cops/",
+   "feed": "https://www1.wdr.de/wdr/mediathek/audio/quarks-science-cops/science-cops-100.podcast",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/7b/36/19/7b361958-7fc2-49f9-1535-8931da0653ba/mza_6214749160383578611.jpg/320x320bb.jpg",
+   "cats": [
+    "wissenschaft",
+    "gesundheit"
+   ],
+   "level": "B2-C1",
+   "it": "Bufale e pseudoscienza smontate con ironia da due giornalisti scientifici.",
+   "de": "Zwei Wissenschaftsjournalisten zerlegen Mythen und Pseudowissenschaft, mit viel Humor.",
+   "skip": "kein Podcast|kein neue|Auf geheimer Mission|Science Cops present"
   }
  ],
  "episodes": [
+  {
+   "id": "slowgerman:4765cd7230db712c",
+   "pod": "slowgerman",
+   "title": "Vor- und Nachteile des Homeoffice - SG 329",
+   "url": "https://feed.slowgerman.com/329-vor-und-nachteile-des-homeoffice-sg-329",
+   "audio": "https://audio.podigee-cdn.net/2668143-m-eabc4069d42e8b6f8e3d8ad062201812.mp3?source=feed",
+   "dur": 699,
+   "date": "2026-12-07T23:00Z",
+   "cats": [
+    "alltag"
+   ],
+   "level": "B1-B2",
+   "it": "Dalla pandemia in poi lavorare da casa è diventato normale per molti in Germania: quali sono i vantaggi e quali gli svantaggi?",
+   "de": "Seit der Pandemie ist das Arbeiten von zu Hause für viele normal: Welche Vorteile gibt es, welche Nachteile?",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Homeoffice",
+     "plurale": "die Homeoffices",
+     "italian": "il lavoro da casa"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Arbeitsweg",
+     "plurale": "die Arbeitswege",
+     "italian": "il tragitto casa-lavoro"
+    },
+    {
+     "type": "verbo",
+     "german": "sich konzentrieren",
+     "praesens": "konzentriert sich",
+     "praeteritum": "konzentrierte sich",
+     "perfekt": "hat sich konzentriert",
+     "italian": "concentrarsi"
+    },
+    {
+     "type": "espressione",
+     "german": "von zu Hause aus arbeiten",
+     "italian": "lavorare da casa"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "id": "slowgerman:45f0140345d2fbfb",
+   "pod": "slowgerman",
+   "title": "Sollte man Hausaufgaben abschaffen? - SG 328",
+   "url": "https://feed.slowgerman.com/328-sollte-man-hausaufgaben-abschaffen-sg-328",
+   "audio": "https://audio.podigee-cdn.net/2658175-m-75c6f79206dddfa8c99eaeba6c3e231a.mp3?source=feed",
+   "dur": 590,
+   "date": "2026-11-23T23:00Z",
+   "cats": [
+    "alltag",
+    "kultur"
+   ],
+   "level": "B1",
+   "it": "I compiti servono davvero ad approfondire quello che si impara a scuola? Argomenti a favore e contro.",
+   "de": "Helfen Hausaufgaben wirklich, den Unterrichtsstoff zu vertiefen? Argumente dafür und dagegen.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Hausaufgabe",
+     "plurale": "die Hausaufgaben",
+     "italian": "il compito (per casa)"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Unterrichtsstoff",
+     "plurale": "— Sg.",
+     "italian": "la materia trattata a lezione"
+    },
+    {
+     "type": "verbo",
+     "german": "abschaffen",
+     "praesens": "schafft ab",
+     "praeteritum": "schaffte ab",
+     "perfekt": "hat abgeschafft",
+     "italian": "abolire"
+    },
+    {
+     "type": "verbo",
+     "german": "vertiefen",
+     "praesens": "vertieft",
+     "praeteritum": "vertiefte",
+     "perfekt": "hat vertieft",
+     "italian": "approfondire"
+    }
+   ]
+  },
+  {
+   "id": "slowgerman:8565a0f84e0b5094",
+   "pod": "slowgerman",
+   "title": "Auf Wohnungssuche in Deutschland – SG 325",
+   "url": "https://feed.slowgerman.com/318-auf-wohnungssuche-in-deutschland-sg-325",
+   "audio": "https://audio.podigee-cdn.net/2648550-m-4cc0ed7f1a9fd273262557e29910841c.mp3?source=feed",
+   "dur": 750,
+   "date": "2026-10-06T08:35Z",
+   "cats": [
+    "alltag",
+    "politik"
+   ],
+   "level": "B1-B2",
+   "it": "Trovare casa in Germania è sempre più difficile: affitti in aumento, stipendi che non tengono il passo e la discussione politica a Berlino.",
+   "de": "Eine Wohnung zu finden wird immer schwieriger: steigende Mieten, kaum höhere Löhne und die politische Debatte in Berlin.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Miete",
+     "plurale": "die Mieten",
+     "italian": "l’affitto"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Vermieter",
+     "plurale": "die Vermieter",
+     "italian": "il locatore, il padrone di casa"
+    },
+    {
+     "type": "aggettivo",
+     "german": "bezahlbar",
+     "comparativo": "bezahlbarer",
+     "superlativo": "am bezahlbarsten",
+     "italian": "accessibile, che ci si può permettere"
+    },
+    {
+     "type": "verbo",
+     "german": "umziehen",
+     "praesens": "zieht um",
+     "praeteritum": "zog um",
+     "perfekt": "ist umgezogen",
+     "italian": "traslocare"
+    }
+   ]
+  },
+  {
+   "id": "slowgerman:84659f65b2660f3d",
+   "pod": "slowgerman",
+   "title": "Vier-Tage-Woche in Deutschland? – SG 324",
+   "url": "https://feed.slowgerman.com/317-vier-tage-woche-in-deutschland-sg-324",
+   "audio": "https://audio.podigee-cdn.net/2648548-m-dde5e12075db75da20f4bd1c29662f09.mp3?source=feed",
+   "dur": 820,
+   "date": "2026-09-22T06:56Z",
+   "cats": [
+    "alltag",
+    "politik"
+   ],
+   "level": "B1-B2",
+   "it": "Quattro giorni di lavoro invece di cinque: i diversi modelli, la storia dell’orario di lavoro e la discussione di oggi.",
+   "de": "Vier Arbeitstage statt fünf: verschiedene Modelle, die Geschichte der Arbeitszeit und die Diskussion von heute.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Beschäftigte",
+     "plurale": "die Beschäftigten",
+     "italian": "il lavoratore, il dipendente"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Gehalt",
+     "plurale": "die Gehälter",
+     "italian": "lo stipendio"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Arbeitszeit",
+     "plurale": "die Arbeitszeiten",
+     "italian": "l’orario di lavoro"
+    },
+    {
+     "type": "espressione",
+     "german": "mehr Freizeit haben",
+     "italian": "avere più tempo libero"
+    }
+   ]
+  },
+  {
+   "id": "slowgerman:7f659786b1f92182",
+   "pod": "slowgerman",
+   "title": "Brauchen wir noch Bargeld? – SG 323",
+   "url": "https://feed.slowgerman.com/316-brauchen-wir-noch-bargeld-sg-323",
+   "audio": "https://audio.podigee-cdn.net/2648546-m-d05cc4e8b938ff56bbb15e8ea4d58379.mp3?source=feed",
+   "dur": 839,
+   "date": "2026-09-08T07:51Z",
+   "cats": [
+    "alltag",
+    "kultur"
+   ],
+   "level": "B1-B2",
+   "it": "In Germania il contante è ancora molto amato. Ne abbiamo ancora bisogno o basta la carta?",
+   "de": "In Deutschland ist Bargeld noch immer beliebt. Brauchen wir es noch oder reicht die Karte?",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Bargeld",
+     "plurale": "— Sg.",
+     "italian": "il denaro contante"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Geldschein",
+     "plurale": "die Geldscheine",
+     "italian": "la banconota"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Münze",
+     "plurale": "die Münzen",
+     "italian": "la moneta"
+    },
+    {
+     "type": "espressione",
+     "german": "bar oder mit Karte zahlen",
+     "italian": "pagare in contanti o con la carta"
+    }
+   ]
+  },
+  {
+   "id": "slowgerman:c166fe090109bddd",
+   "pod": "slowgerman",
+   "title": "Vorurteile / Stereotype über Deutschland – SG 312",
+   "url": "https://feed.slowgerman.com/305-vorurteile-stereotype-uber-deutschland-sg-312",
+   "audio": "https://audio.podigee-cdn.net/2648534-m-23df121d54c72ab91a3fde0431988e92.mp3?source=feed",
+   "dur": 531,
+   "date": "2025-12-09T05:39Z",
+   "cats": [
+    "kultur"
+   ],
+   "level": "B1",
+   "it": "Pregiudizi e stereotipi: perché crediamo di conoscere un intero popolo dopo aver incontrato poche persone?",
+   "de": "Vorurteile und Stereotype: Warum glauben wir, eine ganze Gruppe zu kennen, obwohl wir nur wenige Personen getroffen haben?",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Vorurteil",
+     "plurale": "die Vorurteile",
+     "italian": "il pregiudizio"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Klischee",
+     "plurale": "die Klischees",
+     "italian": "il cliché, il luogo comune"
+    },
+    {
+     "type": "aggettivo",
+     "german": "pünktlich",
+     "comparativo": "pünktlicher",
+     "superlativo": "am pünktlichsten",
+     "italian": "puntuale"
+    },
+    {
+     "type": "aggettivo",
+     "german": "typisch",
+     "comparativo": "typischer",
+     "superlativo": "am typischsten",
+     "italian": "tipico"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "id": "slowgerman:3ef3d545559cda79",
+   "pod": "slowgerman",
+   "title": "Das Ehrenamt und der Freiwilligendienst – SG 304",
+   "url": "https://feed.slowgerman.com/297-das-ehrenamt-und-der-freiwilligendienst-sg-304",
+   "audio": "https://audio.podigee-cdn.net/2648525-m-ebe3d3397bbc1e0603b72087155198e1.mp3?source=feed",
+   "dur": 646,
+   "date": "2025-08-19T08:59Z",
+   "cats": [
+    "alltag",
+    "kultur"
+   ],
+   "level": "B1-B2",
+   "it": "Aiutare senza essere pagati: quali forme di volontariato esistono in Germania e come si trova quella giusta.",
+   "de": "Helfen, ohne Geld zu bekommen: welche Formen des Ehrenamts es in Deutschland gibt und wie man eine passende Aufgabe findet.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Ehrenamt",
+     "plurale": "die Ehrenämter",
+     "italian": "l’attività di volontariato"
+    },
+    {
+     "type": "aggettivo",
+     "german": "freiwillig",
+     "italian": "volontario, spontaneo"
+    },
+    {
+     "type": "verbo",
+     "german": "sich engagieren",
+     "praesens": "engagiert sich",
+     "praeteritum": "engagierte sich",
+     "perfekt": "hat sich engagiert",
+     "italian": "impegnarsi"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Aufgabe",
+     "plurale": "die Aufgaben",
+     "italian": "il compito"
+    }
+   ]
+  },
+  {
+   "id": "slowgerman:ade9f6a679ba6926",
+   "pod": "slowgerman",
+   "title": "Dialog: Das Bewerbungsgespräch – SG 298",
+   "url": "https://feed.slowgerman.com/291-dialog-das-bewerbungsgesprach-sg-298",
+   "audio": "https://audio.podigee-cdn.net/2648519-m-2c3c09381efcffaf51f4c585bed2e977.mp3?source=feed",
+   "dur": 202,
+   "date": "2025-05-27T05:00Z",
+   "cats": [
+    "alltag"
+   ],
+   "level": "B1",
+   "it": "Un dialogo breve: il signor Meier si presenta a un colloquio di lavoro. Ottimo modello anche per la prova orale.",
+   "de": "Ein kurzer Dialog: Herr Meier hat ein Vorstellungsgespräch. Ein gutes Modell auch für die mündliche Prüfung.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Vorstellungsgespräch",
+     "plurale": "die Vorstellungsgespräche",
+     "italian": "il colloquio di lavoro"
+    },
+    {
+     "type": "verbo",
+     "german": "sich bewerben",
+     "praesens": "bewirbt sich",
+     "praeteritum": "bewarb sich",
+     "perfekt": "hat sich beworben",
+     "italian": "candidarsi"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Lebenslauf",
+     "plurale": "die Lebensläufe",
+     "italian": "il curriculum"
+    },
+    {
+     "type": "espressione",
+     "german": "Nehmen Sie doch Platz.",
+     "italian": "Si accomodi."
+    }
+   ],
+   "featured": true
+  },
+  {
+   "id": "slowgerman:217cce52f073274e",
+   "pod": "slowgerman",
+   "title": "Die Krankenkasse – SG 291",
+   "url": "https://feed.slowgerman.com/284-die-krankenkasse-sg-291",
+   "audio": "https://audio.podigee-cdn.net/2648512-m-b55c014c052495ce87d966714ba475b4.mp3?source=feed",
+   "dur": 470,
+   "date": "2025-02-17T23:23Z",
+   "cats": [
+    "gesundheit",
+    "alltag"
+   ],
+   "level": "B1-B2",
+   "it": "Assicurazione sanitaria pubblica o privata? Come funziona il sistema tedesco e che cosa succede quando si va dal medico.",
+   "de": "Gesetzlich oder privat versichert? Wie das deutsche System funktioniert und was beim Arztbesuch passiert.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Krankenkasse",
+     "plurale": "die Krankenkassen",
+     "italian": "la cassa malattia"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Versicherung",
+     "plurale": "die Versicherungen",
+     "italian": "l’assicurazione"
+    },
+    {
+     "type": "aggettivo",
+     "german": "gesetzlich",
+     "italian": "per legge, pubblico"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Versichertenkarte",
+     "plurale": "die Versichertenkarten",
+     "italian": "la tessera sanitaria"
+    }
+   ]
+  },
+  {
+   "id": "slowgerman:07080aaf492cb24f",
+   "pod": "slowgerman",
+   "title": "Der Döner – SG 285",
+   "url": "https://feed.slowgerman.com/278-der-doner-sg-285",
+   "audio": "https://audio.podigee-cdn.net/2648506-m-0307361c6debdd49301ddcb7ce369a9a.mp3?source=feed",
+   "dur": 636,
+   "date": "2024-11-26T09:28Z",
+   "cats": [
+    "kultur",
+    "alltag"
+   ],
+   "level": "B1",
+   "it": "Da dove viene il döner e perché è diventato uno dei piatti più amati in Germania?",
+   "de": "Woher kommt der Döner und warum gehört er zu den beliebtesten Gerichten in Deutschland?",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Gericht",
+     "plurale": "die Gerichte",
+     "italian": "il piatto, la pietanza"
+    },
+    {
+     "type": "aggettivo",
+     "german": "beliebt",
+     "comparativo": "beliebter",
+     "superlativo": "am beliebtesten",
+     "italian": "amato, popolare"
+    },
+    {
+     "type": "verbo",
+     "german": "probieren",
+     "praesens": "probiert",
+     "praeteritum": "probierte",
+     "perfekt": "hat probiert",
+     "italian": "assaggiare"
+    },
+    {
+     "type": "aggettivo",
+     "german": "scharf",
+     "comparativo": "schärfer",
+     "superlativo": "am schärfsten",
+     "italian": "piccante; affilato"
+    }
+   ]
+  },
+  {
+   "id": "slowgerman:8d255fb54d058325",
+   "pod": "slowgerman",
+   "title": "Mit der Bahn fahren in Deutschland – SG 278",
+   "url": "https://feed.slowgerman.com/271-mit-der-bahn-fahren-in-deutschland-sg-278",
+   "audio": "https://audio.podigee-cdn.net/2648499-m-8793904f58db8a33c651825adbb9a11a.mp3?source=feed",
+   "dur": 697,
+   "date": "2024-08-06T07:16Z",
+   "cats": [
+    "alltag",
+    "kultur"
+   ],
+   "level": "B1",
+   "it": "Viaggiare in treno in Germania: dalla prima linea del 1835 alla grande rete di oggi.",
+   "de": "Bahnfahren in Deutschland: von der ersten Strecke im Jahr 1835 bis zum großen Bahnnetz von heute.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Strecke",
+     "plurale": "die Strecken",
+     "italian": "la tratta, il percorso"
+    },
+    {
+     "type": "verbo",
+     "german": "umsteigen",
+     "praesens": "steigt um",
+     "praeteritum": "stieg um",
+     "perfekt": "ist umgestiegen",
+     "italian": "cambiare (treno, autobus)"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Verspätung",
+     "plurale": "die Verspätungen",
+     "italian": "il ritardo"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Gleis",
+     "plurale": "die Gleise",
+     "italian": "il binario"
+    }
+   ]
+  },
+  {
+   "id": "deutschpodcast:ba601c8566613b19",
+   "pod": "deutschpodcast",
+   "title": "#245 Bringt uns die Deutsche Bahn nach Hause",
+   "url": "https://podcasters.spotify.com/pod/show/sandra-deutsch-podcast4/episodes/245-Bringt-uns-die-Deutsche-Bahn-nach-Hause-e3t95fb",
+   "audio": "https://traffic.megaphone.fm/APO6721488436.mp3",
+   "dur": 1175,
+   "date": "2026-12-22T23:08Z",
+   "cats": [
+    "alltag"
+   ],
+   "level": "B1",
+   "it": "Tutti a casa per Natale, tutti in treno: due insegnanti parlano a lungo della Deutsche Bahn.",
+   "de": "Alle fahren zu Weihnachten nach Hause: Zwei Lehrerinnen sprechen ausführlich über die Deutsche Bahn.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Fahrplan",
+     "plurale": "die Fahrpläne",
+     "italian": "l’orario (dei treni)"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Anschlusszug",
+     "plurale": "die Anschlusszüge",
+     "italian": "la coincidenza"
+    },
+    {
+     "type": "verbo",
+     "german": "verpassen",
+     "praesens": "verpasst",
+     "praeteritum": "verpasste",
+     "perfekt": "hat verpasst",
+     "italian": "perdere (un treno, un’occasione)"
+    },
+    {
+     "type": "verbo",
+     "german": "ausfallen",
+     "praesens": "fällt aus",
+     "praeteritum": "fiel aus",
+     "perfekt": "ist ausgefallen",
+     "italian": "essere cancellato, non avere luogo"
+    }
+   ]
+  },
+  {
+   "id": "deutschpodcast:131450551a3b29a9",
+   "pod": "deutschpodcast",
+   "title": "#241 Was kannst du gut? (Deutsch lernen B1/B2)",
+   "url": "https://podcasters.spotify.com/pod/show/sandra-deutsch-podcast4/episodes/241-Was-kannst-du-gut--Deutsch-lernen-B1B2-e3rra4e",
+   "audio": "https://traffic.megaphone.fm/APO7838624029.mp3",
+   "dur": 745,
+   "date": "2026-11-24T23:07Z",
+   "cats": [
+    "sprache",
+    "alltag"
+   ],
+   "level": "B1-B2",
+   "it": "Guardiamo spesso a ciò che non sappiamo fare. Qui si parla invece delle cose che riescono bene, e di come dirlo.",
+   "de": "Oft sehen wir nur, was wir nicht können. Hier geht es darum, was man richtig gut kann und wie man das sagt.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Fähigkeit",
+     "plurale": "die Fähigkeiten",
+     "italian": "la capacità"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Stärke",
+     "plurale": "die Stärken",
+     "italian": "il punto di forza"
+    },
+    {
+     "type": "verbo",
+     "german": "gelingen",
+     "praesens": "gelingt",
+     "praeteritum": "gelang",
+     "perfekt": "ist gelungen",
+     "italian": "riuscire (mir gelingt etwas)"
+    },
+    {
+     "type": "espressione",
+     "german": "Das fällt mir leicht.",
+     "italian": "Mi viene facile."
+    }
+   ]
+  },
+  {
+   "id": "deutschpodcast:89c2110a0759e044",
+   "pod": "deutschpodcast",
+   "title": "#239 Komm in unser Wohnzimmer (A1/A2)",
+   "url": "https://podcasters.spotify.com/pod/show/sandra-deutsch-podcast4/episodes/239-Komm-in-unser-Wohnzimmer-A1A2-e3p39g4",
+   "audio": "https://traffic.megaphone.fm/APO8250758265.mp3",
+   "dur": 857,
+   "date": "2026-11-10T23:03Z",
+   "cats": [
+    "sprache",
+    "alltag"
+   ],
+   "level": "A2",
+   "it": "Come è fatto il tuo soggiorno? Per ripassare auf, über, unter, zwischen con accusativo e dativo.",
+   "de": "Wie sieht dein Wohnzimmer aus? Zum Wiederholen von auf, über, unter, zwischen mit Akkusativ und Dativ.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Sofa",
+     "plurale": "die Sofas",
+     "italian": "il divano"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Regal",
+     "plurale": "die Regale",
+     "italian": "lo scaffale"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Teppich",
+     "plurale": "die Teppiche",
+     "italian": "il tappeto"
+    },
+    {
+     "type": "verbo",
+     "german": "hängen",
+     "praesens": "hängt",
+     "praeteritum": "hing",
+     "perfekt": "hat gehangen",
+     "italian": "essere appeso"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "id": "deutschpodcast:edb8ff3e2c0487fc",
+   "pod": "deutschpodcast",
+   "title": "#235 Ferienwohnung oder Hotel?",
+   "url": "https://podcasters.spotify.com/pod/show/sandra-deutsch-podcast4/episodes/235-Ferienwohnung-oder-Hotel-e3ifojl",
+   "audio": "https://traffic.megaphone.fm/APO7259974858.mp3",
+   "dur": 496,
+   "date": "2026-09-29T22:08Z",
+   "cats": [
+    "sprache",
+    "alltag"
+   ],
+   "level": "A2-B1",
+   "it": "Casa vacanze o albergo? Un confronto per esercitare il comparativo: più caro, più comodo, più accogliente.",
+   "de": "Ferienwohnung oder Hotel? Ein Vergleich, mit dem man den Komparativ übt: teurer, besser, gemütlicher.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Ferienwohnung",
+     "plurale": "die Ferienwohnungen",
+     "italian": "la casa vacanze"
+    },
+    {
+     "type": "aggettivo",
+     "german": "gemütlich",
+     "comparativo": "gemütlicher",
+     "superlativo": "am gemütlichsten",
+     "italian": "accogliente"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Unterkunft",
+     "plurale": "die Unterkünfte",
+     "italian": "l’alloggio"
+    },
+    {
+     "type": "verbo",
+     "german": "vergleichen",
+     "praesens": "vergleicht",
+     "praeteritum": "verglich",
+     "perfekt": "hat verglichen",
+     "italian": "confrontare"
+    }
+   ]
+  },
+  {
+   "id": "deutschpodcast:b1891745bb1cd2a1",
+   "pod": "deutschpodcast",
+   "title": "#230 Kaffeekultur in Deutschland - Podcast-Classic",
+   "url": "https://podcasters.spotify.com/pod/show/sandra-deutsch-podcast4/episodes/230-Kaffeekultur-in-Deutschland---Podcast-Classic-e3m1amg",
+   "audio": "https://traffic.megaphone.fm/APO4054991112.mp3",
+   "dur": 1224,
+   "date": "2026-07-21T22:16Z",
+   "cats": [
+    "kultur",
+    "alltag"
+   ],
+   "level": "B1",
+   "it": "Caffè e torta, un rito del pomeriggio: due insegnanti raccontano un’abitudine molto tedesca.",
+   "de": "Kaffee und Kuchen, ein Ritual am Nachmittag: Zwei Lehrerinnen erzählen von einer typisch deutschen Gewohnheit.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Kuchen",
+     "plurale": "die Kuchen",
+     "italian": "la torta, il dolce"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Gewohnheit",
+     "plurale": "die Gewohnheiten",
+     "italian": "l’abitudine"
+    },
+    {
+     "type": "verbo",
+     "german": "genießen",
+     "praesens": "genießt",
+     "praeteritum": "genoss",
+     "perfekt": "hat genossen",
+     "italian": "godersi, gustare"
+    },
+    {
+     "type": "espressione",
+     "german": "sich zum Kaffee verabreden",
+     "italian": "darsi appuntamento per un caffè"
+    }
+   ]
+  },
+  {
+   "id": "deutschpodcast:4902030c784f9c1a",
+   "pod": "deutschpodcast",
+   "title": "#223 Komm in unser Schlafzimmer! (A1/A2)",
+   "url": "https://podcasters.spotify.com/pod/show/sandra-deutsch-podcast4/episodes/223-Komm-in-unser-Schlafzimmer--A1A2-e3g413d",
+   "audio": "https://traffic.megaphone.fm/APO6098267284.mp3",
+   "dur": 685,
+   "date": "2026-04-14T22:06Z",
+   "cats": [
+    "sprache",
+    "alltag"
+   ],
+   "level": "A2",
+   "it": "Il lessico della camera da letto e come descrivere una stanza: utile per chi sta costruendo le basi.",
+   "de": "Wortschatz rund ums Schlafzimmer und wie man ein Zimmer beschreibt: gut für die Grundlagen.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Bett",
+     "plurale": "die Betten",
+     "italian": "il letto"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Kleiderschrank",
+     "plurale": "die Kleiderschränke",
+     "italian": "l’armadio"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Decke",
+     "plurale": "die Decken",
+     "italian": "la coperta; il soffitto"
+    },
+    {
+     "type": "verbo",
+     "german": "liegen",
+     "praesens": "liegt",
+     "praeteritum": "lag",
+     "perfekt": "hat gelegen",
+     "italian": "essere disteso, trovarsi"
+    }
+   ]
+  },
+  {
+   "id": "deutschpodcast:3ebe1be0261950ba",
+   "pod": "deutschpodcast",
+   "title": "#220 Das tut weh! Schmerzen beschreiben",
+   "url": "https://podcasters.spotify.com/pod/show/sandra-deutsch-podcast4/episodes/220-Das-tut-weh--Schmerzen-beschreiben-e3e3h7b",
+   "audio": "https://traffic.megaphone.fm/APO9323914043.mp3",
+   "dur": 567,
+   "date": "2026-03-03T23:05Z",
+   "cats": [
+    "gesundheit",
+    "sprache"
+   ],
+   "level": "B1-B2",
+   "it": "Martellante, lancinante o pungente? Le parole giuste per spiegare al medico dove e come fa male.",
+   "de": "Hämmernd, bohrend oder stechend? Die richtigen Wörter, um Schmerzen beim Arzt zu beschreiben.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Schmerz",
+     "plurale": "die Schmerzen",
+     "italian": "il dolore"
+    },
+    {
+     "type": "verbo",
+     "german": "wehtun",
+     "praesens": "tut weh",
+     "praeteritum": "tat weh",
+     "perfekt": "hat wehgetan",
+     "italian": "fare male"
+    },
+    {
+     "type": "aggettivo",
+     "german": "stechend",
+     "comparativo": "stechender",
+     "superlativo": "am stechendsten",
+     "italian": "pungente (di dolore)"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Beschwerde",
+     "plurale": "die Beschwerden",
+     "italian": "il disturbo; il reclamo"
+    }
+   ]
+  },
+  {
+   "id": "deutschpodcast:91a498071a2164df",
+   "pod": "deutschpodcast",
+   "title": "#210 Familie in Deutschland - Welche Lebensformen gibt es?",
+   "url": "https://podcasters.spotify.com/pod/show/sandra-deutsch-podcast4/episodes/210-Familie-in-Deutschland---Welche-Lebensformen-gibt-es-e38t0bn",
+   "audio": "https://traffic.megaphone.fm/APO9874533630.mp3",
+   "dur": 870,
+   "date": "2025-11-11T23:07Z",
+   "cats": [
+    "kultur",
+    "alltag"
+   ],
+   "level": "B1-B2",
+   "it": "Il concetto di famiglia è cambiato molto: quali forme di vita esistono oggi e con quali parole se ne parla?",
+   "de": "Der Begriff der Familie hat sich stark gewandelt: Welche Lebensformen gibt es heute und mit welchen Wörtern spricht man darüber?",
+   "words": [
+    {
+     "type": "aggettivo",
+     "german": "alleinerziehend",
+     "italian": "che cresce i figli da solo/a"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Patchworkfamilie",
+     "plurale": "die Patchworkfamilien",
+     "italian": "la famiglia allargata"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Lebensform",
+     "plurale": "die Lebensformen",
+     "italian": "la forma di vita, lo stile di convivenza"
+    },
+    {
+     "type": "verbo",
+     "german": "zusammenleben",
+     "praesens": "lebt zusammen",
+     "praeteritum": "lebte zusammen",
+     "perfekt": "hat zusammengelebt",
+     "italian": "convivere"
+    }
+   ]
+  },
+  {
+   "id": "deutschpodcast:754a37ee0fb00030",
+   "pod": "deutschpodcast",
+   "title": "#206 Hausmittel und Hausapotheke",
+   "url": "https://podcasters.spotify.com/pod/show/sandra-deutsch-podcast4/episodes/206-Hausmittel-und-Hausapotheke-e38lq4q",
+   "audio": "https://traffic.megaphone.fm/APO8427770830.mp3",
+   "dur": 631,
+   "date": "2025-09-16T22:38Z",
+   "cats": [
+    "gesundheit",
+    "sprache"
+   ],
+   "level": "B1",
+   "it": "Medicine importanti e rimedi della nonna: il lessico della farmacia di casa.",
+   "de": "Wichtige Medikamente und Medizin aus der Küche: Wortschatz rund um die Hausapotheke.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Hausmittel",
+     "plurale": "die Hausmittel",
+     "italian": "il rimedio casalingo"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Medikament",
+     "plurale": "die Medikamente",
+     "italian": "il farmaco"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Pflaster",
+     "plurale": "die Pflaster",
+     "italian": "il cerotto"
+    },
+    {
+     "type": "espressione",
+     "german": "Gute Besserung!",
+     "italian": "Buona guarigione!"
+    }
+   ]
+  },
+  {
+   "id": "aufdeutsch:14aa15e223fb7110",
+   "pod": "aufdeutsch",
+   "title": "Episode 181: Gehör verschaffen mit Anne Kühl",
+   "url": "https://www.aufdeutschgesagt.de",
+   "audio": "https://sphinx.acast.com/p/open/s/63cfc6d668877900110ea42a/e/6b129fbb1650b219b8421aba/media.mp3",
+   "dur": 2725,
+   "date": "2026-12-06T23:00Z",
+   "cats": [
+    "sprache",
+    "kultur"
+   ],
+   "level": "B2-C1",
+   "it": "Una formatrice della voce spiega come farsi ascoltare e difendere la propria opinione senza sembrare scortesi.",
+   "de": "Eine Sprecherzieherin erklärt, wie man sich Gehör verschafft und seine Meinung vertritt, ohne unhöflich zu wirken.",
+   "words": [
+    {
+     "type": "espressione",
+     "german": "sich Gehör verschaffen",
+     "italian": "farsi ascoltare"
+    },
+    {
+     "type": "aggettivo",
+     "german": "souverän",
+     "comparativo": "souveräner",
+     "superlativo": "am souveränsten",
+     "italian": "sicuro di sé, padrone della situazione"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Haltung",
+     "plurale": "die Haltungen",
+     "italian": "l’atteggiamento; la postura"
+    },
+    {
+     "type": "espressione",
+     "german": "eine Meinung vertreten",
+     "italian": "sostenere un’opinione"
+    }
+   ]
+  },
+  {
+   "id": "aufdeutsch:b774f13d8b98d629",
+   "pod": "aufdeutsch",
+   "title": "Episode 170: Ehrenamt mit Susanne",
+   "url": "https://www.aufdeutschgesagt.de",
+   "audio": "https://sphinx.acast.com/p/open/s/63cfc6d668877900110ea42a/e/6a4a8f340069388b7afc4a63/media.mp3",
+   "dur": 2657,
+   "date": "2026-07-05T22:00Z",
+   "cats": [
+    "kultur",
+    "alltag"
+   ],
+   "level": "B2-C1",
+   "it": "Una volontaria di un servizio di assistenza ai malati terminali ad Amburgo racconta perché lo fa e che cosa ne riceve.",
+   "de": "Eine Ehrenamtliche eines Hospizdienstes in Hamburg erzählt, warum sie sich engagiert und was ihre Aufgabe bedeutet.",
+   "words": [
+    {
+     "type": "espressione",
+     "german": "ein Ohr für jemanden haben",
+     "italian": "saper ascoltare qualcuno"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "das",
+     "german": "Hospiz",
+     "plurale": "die Hospize",
+     "italian": "l’hospice"
+    },
+    {
+     "type": "verbo",
+     "german": "begleiten",
+     "praesens": "begleitet",
+     "praeteritum": "begleitete",
+     "perfekt": "hat begleitet",
+     "italian": "accompagnare"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Nutzen",
+     "plurale": "— Sg.",
+     "italian": "l’utilità, il beneficio"
+    }
+   ]
+  },
+  {
+   "id": "aufdeutsch:90eaf3e6a565e56c",
+   "pod": "aufdeutsch",
+   "title": "Episode 162: Sprache und Identität mit Anna Cardinal",
+   "url": "https://www.aufdeutschgesagt.de",
+   "audio": "https://sphinx.acast.com/p/open/s/63cfc6d668877900110ea42a/e/69b719a263444515f9882494/media.mp3",
+   "dur": 3270,
+   "date": "2026-03-15T23:00Z",
+   "cats": [
+    "kultur",
+    "sprache"
+   ],
+   "level": "B2-C1",
+   "it": "Lingua e identità: perché anche una domanda gentile può far sentire esclusi e come parlare in modo più attento.",
+   "de": "Sprache und Identität: Warum auch gut gemeinte Fragen ausgrenzen können und wie man es im Alltag besser macht.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Mehrsprachigkeit",
+     "plurale": "— Sg.",
+     "italian": "il plurilinguismo"
+    },
+    {
+     "type": "verbo",
+     "german": "ausgrenzen",
+     "praesens": "grenzt aus",
+     "praeteritum": "grenzte aus",
+     "perfekt": "hat ausgegrenzt",
+     "italian": "escludere, emarginare"
+    },
+    {
+     "type": "espressione",
+     "german": "gut gemeint",
+     "italian": "detto o fatto a fin di bene"
+    },
+    {
+     "type": "verbo",
+     "german": "radebrechen",
+     "praesens": "radebrecht",
+     "praeteritum": "radebrechte",
+     "perfekt": "hat geradebrecht",
+     "italian": "parlare a stento una lingua"
+    }
+   ]
+  },
+  {
+   "id": "aufdeutsch:b1df9df46267e766",
+   "pod": "aufdeutsch",
+   "title": "Episode 159: Handwerker-Deutsch mit Arne",
+   "url": "https://www.aufdeutschgesagt.de",
+   "audio": "https://sphinx.acast.com/p/open/s/63cfc6d668877900110ea42a/e/697f7d494b1113c2c86b1bfb/media.mp3",
+   "dur": 3237,
+   "date": "2026-02-01T23:00Z",
+   "cats": [
+    "alltag",
+    "sprache"
+   ],
+   "level": "B2-C1",
+   "it": "Il tedesco che non si trova nei manuali: modi di dire e lingua parlata del cantiere e dell’officina.",
+   "de": "Das Deutsch, das in keinem Lehrbuch steht: Umgangssprache und Sprüche von der Baustelle und aus der Werkstatt.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Handwerker",
+     "plurale": "die Handwerker",
+     "italian": "l’artigiano"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Baustelle",
+     "plurale": "die Baustellen",
+     "italian": "il cantiere"
+    },
+    {
+     "type": "verbo",
+     "german": "pfuschen",
+     "praesens": "pfuscht",
+     "praeteritum": "pfuschte",
+     "perfekt": "hat gepfuscht",
+     "italian": "fare un lavoro malfatto"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Geselle",
+     "plurale": "die Gesellen",
+     "italian": "l’artigiano qualificato"
+    }
+   ]
+  },
+  {
+   "id": "sciencecops:2490cba07e03b520",
+   "pod": "sciencecops",
+   "title": "Der Fall StopWatt: Stromsparstecker sind dreiste Abzocke!",
+   "url": "https://www1.wdr.de/mediathek/audio/quarks-science-cops/audio-der-fall-stopwatt-stromsparstecker-sind-dreiste-abzocke-100.html",
+   "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/11/e7fd0af0-a1f5-4306-ad30-f18919274bab/e7fd0af0-a1f5-4306-ad30-f18919274bab_MP3-128.mp3",
+   "dur": 2439,
+   "date": "2026-12-12T03:24Z",
+   "cats": [
+    "alltag",
+    "wissenschaft"
+   ],
+   "level": "B2-C1",
+   "it": "Una scatoletta promette bollette dimezzate. Aperta in laboratorio, si rivela plastica con qualche lucina.",
+   "de": "Eine kleine Box soll die Stromrechnung senken. Im Labor zeigt sich: nur Plastik mit ein paar Lämpchen.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Abzocke",
+     "plurale": "— Sg.",
+     "italian": "la fregatura, la truffa"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Stromrechnung",
+     "plurale": "die Stromrechnungen",
+     "italian": "la bolletta della luce"
+    },
+    {
+     "type": "verbo",
+     "german": "senken",
+     "praesens": "senkt",
+     "praeteritum": "senkte",
+     "perfekt": "hat gesenkt",
+     "italian": "abbassare, ridurre"
+    },
+    {
+     "type": "aggettivo",
+     "german": "dreist",
+     "comparativo": "dreister",
+     "superlativo": "am dreistesten",
+     "italian": "sfacciato"
+    }
+   ]
+  },
+  {
+   "id": "sciencecops:043500263a90396a",
+   "pod": "sciencecops",
+   "title": "Der Fall Ancient Aliens: Haben sie die Pyramiden gebaut?",
+   "url": "https://www1.wdr.de/mediathek/audio/quarks-science-cops/audio-der-fall-ancient-aliens-haben-sie-die-pyramiden-gebaut-100.html",
+   "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/09/17/212439fb-899b-420d-ac74-1e1c9bb7b2cb/212439fb-899b-420d-ac74-1e1c9bb7b2cb_MP3-128.mp3",
+   "dur": 4613,
+   "date": "2026-09-19T02:24Z",
+   "cats": [
+    "kultur",
+    "wissenschaft"
+   ],
+   "level": "B2-C1",
+   "it": "Le piramidi le hanno costruite gli extraterrestri? Una teoria bizzarra messa alla prova con i metodi della scienza.",
+   "de": "Haben Außerirdische die Pyramiden gebaut? Eine wilde Theorie, geprüft mit den Methoden der Wissenschaft.",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Außerirdische",
+     "plurale": "die Außerirdischen",
+     "italian": "l’extraterrestre"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Verschwörung",
+     "plurale": "die Verschwörungen",
+     "italian": "il complotto"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Beleg",
+     "plurale": "die Belege",
+     "italian": "la prova, il riscontro"
+    },
+    {
+     "type": "aggettivo",
+     "german": "unwahrscheinlich",
+     "comparativo": "unwahrscheinlicher",
+     "superlativo": "am unwahrscheinlichsten",
+     "italian": "improbabile"
+    }
+   ]
+  },
+  {
+   "id": "sciencecops:f37601ae9aa81ca6",
+   "pod": "sciencecops",
+   "title": "Die Akte Mückenstich: Womit geht der Juckreiz weg?",
+   "url": "https://www1.wdr.de/mediathek/audio/quarks-science-cops/audio-die-akte-mueckenstich-womit-geht-der-juckreiz-weg-100.html",
+   "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/08/21/a00975e6-97a9-4b64-93f9-57d022b6b2d4/a00975e6-97a9-4b64-93f9-57d022b6b2d4_MP3-128.mp3",
+   "dur": 3853,
+   "date": "2026-08-22T02:24Z",
+   "cats": [
+    "gesundheit",
+    "natur"
+   ],
+   "level": "B2-C1",
+   "it": "Cerotti, penne a calore e gel contro le punture di zanzara: che cosa dicono davvero gli studi?",
+   "de": "Pflaster, Hitzestifte und Gele gegen Mückenstiche: Was sagen die Studien wirklich?",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Mückenstich",
+     "plurale": "die Mückenstiche",
+     "italian": "la puntura di zanzara"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "der",
+     "german": "Juckreiz",
+     "plurale": "— Sg.",
+     "italian": "il prurito"
+    },
+    {
+     "type": "verbo",
+     "german": "kratzen",
+     "praesens": "kratzt",
+     "praeteritum": "kratzte",
+     "perfekt": "hat gekratzt",
+     "italian": "grattare"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Wirkung",
+     "plurale": "die Wirkungen",
+     "italian": "l’effetto"
+    }
+   ]
+  },
+  {
+   "id": "sciencecops:5fd75a057dc532b5",
+   "pod": "sciencecops",
+   "title": "Sinupret, Gelomyrtol, ACC Akut: Die Akte Erkältungsmittel Teil 2",
+   "url": "https://www1.wdr.de/mediathek/audio/quarks-science-cops/audio-sinupret-gelomyrtol-acc-akut-die-akte-erkaeltungsmittel-teil--100.html",
+   "audio": "https://wdrmedien-a.akamaihd.net/medp/podcast/weltweit/fsk0/341/3418718/3418718_65530475.mp3",
+   "dur": 4194,
+   "date": "2026-01-10T03:24Z",
+   "cats": [
+    "gesundheit",
+    "wissenschaft"
+   ],
+   "level": "B2-C1",
+   "it": "I farmaci da banco contro il raffreddore funzionano o è soprattutto effetto placebo?",
+   "de": "Wirken Erkältungsmittel aus der Apotheke oder ist es vor allem der Placeboeffekt?",
+   "words": [
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Erkältung",
+     "plurale": "die Erkältungen",
+     "italian": "il raffreddore"
+    },
+    {
+     "type": "verbo",
+     "german": "bekämpfen",
+     "praesens": "bekämpft",
+     "praeteritum": "bekämpfte",
+     "perfekt": "hat bekämpft",
+     "italian": "combattere"
+    },
+    {
+     "type": "sostantivo",
+     "articolo": "die",
+     "german": "Studie",
+     "plurale": "die Studien",
+     "italian": "lo studio (scientifico)"
+    },
+    {
+     "type": "espressione",
+     "german": "Die Nase ist zu.",
+     "italian": "Il naso è chiuso."
+    }
+   ]
+  },
   {
    "id": "liftoff:a0711a277bddbd2f",
    "pod": "liftoff",
@@ -268,7 +1748,7 @@
    "date": "2026-11-06T03:59Z",
    "cats": [
     "weltraum",
-    "nachrichten"
+    "politik"
    ],
    "level": "B2",
    "it": "Si può comprare un terreno nello spazio? E chi giudica un delitto sulla ISS? Una giurista spiega perché è difficile stabilire regole valide per tutti.",
@@ -905,7 +2385,7 @@
    "date": "2026-04-01T16:11Z",
    "cats": [
     "weltraum",
-    "wissenschaft"
+    "kultur"
    ],
    "level": "B2",
    "it": "Hanno catalogato stelle e trovato indizi della materia oscura, spesso senza riconoscimenti: le donne nella storia dell’astronomia.",
@@ -1186,6 +2666,7 @@
    "dur": 1220,
    "date": "2026-05-28T13:00Z",
    "cats": [
+    "gesundheit",
     "wissenschaft"
    ],
    "level": "B2",
@@ -1220,6 +2701,7 @@
    "dur": 1269,
    "date": "2026-07-02T13:00Z",
    "cats": [
+    "natur",
     "wissenschaft"
    ],
    "level": "B2",
@@ -1256,7 +2738,8 @@
    "dur": 1743,
    "date": "2026-12-19T18:00Z",
    "cats": [
-    "nachrichten"
+    "alltag",
+    "kultur"
    ],
    "level": "B1",
    "it": "Perché in Germania è difficile fare amicizia, e perché funziona meglio cucinando, suonando o studiando insieme.",
@@ -1294,8 +2777,8 @@
    "dur": 1998,
    "date": "2026-04-18T17:00Z",
    "cats": [
-    "technologie",
-    "nachrichten"
+    "alltag",
+    "technologie"
    ],
    "level": "B1",
    "it": "Dalle carote vendute in sacchi da due chili all’intelligenza artificiale: vantaggi, svantaggi e app usate davvero dai conduttori.",
@@ -1338,6 +2821,7 @@
    "dur": 2090,
    "date": "2022-01-25T10:00Z",
    "cats": [
+    "alltag",
     "technologie"
    ],
    "level": "B1",
@@ -1376,7 +2860,8 @@
    "dur": 1871,
    "date": "2025-05-10T17:00Z",
    "cats": [
-    "wissenschaft"
+    "alltag",
+    "kultur"
    ],
    "level": "B1",
    "it": "Sale, pepe, cannella, basilico: quali spezie servono davvero in cucina? Una classifica semiseria. Con trascrizione pubblica.",
@@ -1493,7 +2978,8 @@
    "dur": 1983,
    "date": "2021-02-16T10:00Z",
    "cats": [
-    "nachrichten"
+    "politik",
+    "kultur"
    ],
    "level": "B1",
    "it": "In Germania si può parlare di politica? Partiti, voto e presidente federale in una chiacchierata personale.",
@@ -1661,6 +3147,7 @@
    "dur": 154,
    "date": "2026-12-15T12:21Z",
    "cats": [
+    "gesundheit",
     "wissenschaft"
    ],
    "level": "B1",
@@ -1896,8 +3383,8 @@
    "dur": 161,
    "date": "2026-12-18T11:30Z",
    "cats": [
-    "nachrichten",
-    "wissenschaft"
+    "natur",
+    "alltag"
    ],
    "level": "B1",
    "it": "Il vuoto a rendere funziona per le bottiglie. E per il cibo da asporto, i pacchi e le batterie?",
@@ -2305,7 +3792,8 @@
    "dur": 1561,
    "date": "2026-12-16T16:00Z",
    "cats": [
-    "nachrichten"
+    "nachrichten",
+    "politik"
    ],
    "level": "C1",
    "it": "La Costituzione tedesca permette di socializzare le abitazioni: il ministro vuole renderlo più difficile.",
@@ -2343,8 +3831,8 @@
    "dur": 903,
    "date": "2022-10-24T10:00Z",
    "cats": [
-    "nachrichten",
-    "wissenschaft"
+    "natur",
+    "alltag"
    ],
    "level": "B2",
    "it": "Currywurst e spaghetti dominano ancora le mense: due esperti vogliono renderle più sane e sostenibili.",
@@ -2385,8 +3873,8 @@
    "dur": 876,
    "date": "2023-09-13T04:00Z",
    "cats": [
-    "wissenschaft",
-    "nachrichten"
+    "natur",
+    "wissenschaft"
    ],
    "level": "B2",
    "it": "Il 95% delle torbiere tedesche è prosciugato ed emette CO2: un professore cerca il modo di farle rivivere.",
@@ -2425,7 +3913,8 @@
    "dur": 927,
    "date": "2023-05-04T08:12Z",
    "cats": [
-    "nachrichten"
+    "alltag",
+    "politik"
    ],
    "level": "B2",
    "it": "L’attivista Raúl Krauthausen racconta a che punto è l’accessibilità in Germania.",
@@ -2471,6 +3960,7 @@
    "dur": 839,
    "date": "2022-11-25T10:00Z",
    "cats": [
+    "alltag",
     "nachrichten"
    ],
    "level": "B2",

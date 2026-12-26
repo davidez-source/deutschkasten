@@ -1,4 +1,4 @@
-/* Start: saluto, ripasso del giorno e novità dei quattro moduli. */
+/* Start: saluto, ripasso del giorno e le quattro sezioni, tutto in una schermata sola. */
 (window.WK_MODULES = window.WK_MODULES || []).push(function (WK) {
 "use strict";
 var tr = WK.tr, esc = WK.esc, icons = WK.icons, store = WK.store;
@@ -12,45 +12,37 @@ function avatar() {
   var nick = store.prefs.nick;
   return '<button class="avatar" data-act="go" data-v="progressi" aria-label="' + tr("home.profile") + '">' + (nick ? esc(Array.from(nick)[0].toUpperCase()) : icons.user) + "</button>";
 }
+function safe(f) { try { return f ? f() : null; } catch (e) { console.error(e); return null; } }
 
 function wordsCard() {
-  var due = WK.dueItems().length, streak = store.stats.streak || 0;
+  var due = WK.dueItems().length, streak = store.stats.streak || 0, sm = WK.samCount ? WK.samCount() : 0;
   var h = '<section class="wgcard"><div class="wgtop"><button class="wghead" data-act="go" data-v="lessico">' + icons.book + "<b>" + tr("home.wg") + "</b></button>" +
     '<button class="wgstreak" data-act="streak" aria-label="' + tr("st.open") + '">' + (streak ? WK.flameHtml(streak) : '<span class="flame flame-idle" aria-hidden="true">' + icons.flame + "</span>") + "<b>" + streak + "</b></button></div>";
-  h += due ? '<p class="wgdue"><b>' + due + "</b> " + tr("home.due", { n: due }) + "</p>" : '<p class="wgdue calm">' + tr("home.none") + "</p>";
+  h += due ? '<p class="wgdue"><b>' + due + "</b> " + tr("home.due", { n: due }) + "</p>" : '<p class="wgdue">' + tr("home.none") + "</p>";
   h += '<div class="wgbtns">' +
     (due ? '<button class="btn" data-act="startdue">' + tr("home.go") + "</button>" : "") +
     '<button class="btn ' + (due ? "ghost" : "") + '" data-act="startnew">' + tr("home.new") + "</button></div>";
-  h += '<button class="wgmore" data-act="go" data-v="lessico"><span>' + tr("home.area") + "</span>" + icons.next + "</button></section>";
-  return h;
+  return h + '<div class="wglinks"><button data-act="go" data-v="lessico">' + tr("lx.title") + '</button><button data-act="go" data-v="uebungen">' + tr("ex.title") + "</button>" +
+    (sm ? '<button data-act="go" data-v="sammlung">' + tr("sm.t") + "<i>" + sm + "</i></button>" : "") + "</div></section>";
 }
 
-function moduleBox(id) {
-  var info = null;
-  try { info = WK.home[id] && WK.home[id](); } catch (e) { console.error(e); }
+// una riga sola: la cosa lasciata a metà più di recente
+function resumeLine() {
+  var r = MODS.map(function (id) { var x = safe(WK.home[id]); return x ? Object.assign({ id: id }, x) : null; }).filter(Boolean).sort(function (a, b) { return b.at - a.at; })[0];
+  return r ? '<button class="homeline resume" style="--c:var(--c-' + r.id + ')" data-act="go" data-v="' + esc(r.v) + '"><em>' + tr("home.resume") + "</em><span>" + esc(r.title) + "</span>" + icons.next + "</button>" : "";
+}
+function tile(id) {
   if (!WK.views[id]) return "";
-  info = info || {};
-  var h = '<section class="modbox" style="--c:var(--c-' + id + ')"><button class="modhead" data-act="go" data-v="' + id + '"><span class="modico">' + icons[id] + "</span>" +
-    "<span class=\"modt\"><b>" + tr("tab." + id) + "</b><small>" + tr("home." + id + ".sub") + "</small></span>" +
-    (info.badge ? '<span class="modbadge">' + esc(info.badge) + "</span>" : "") + '<span class="exgo">' + icons.next + "</span></button>";
-  if (info.item) {
-    var i = info.item, inner = "<em>" + esc(i.label) + "</em><span><b>" + esc(i.title) + "</b>" + (i.sub ? "<small>" + esc(i.sub) + "</small>" : "") + "</span>";
-    h += i.url ? '<a class="moditem" href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer" data-read="' + esc(i.id) + '">' + inner + "</a>"
-      : '<button class="moditem" data-act="' + (i.act || "go") + '" data-v="' + esc(i.v) + '" data-id="' + esc(i.id || "") + '">' + inner + "</button>";
-  }
-  return h + "</section>";
+  var n = safe(WK.badge[id]) || 0;
+  return '<button class="tile" style="--c:var(--c-' + id + ");--t:var(--t-" + id + ')" data-act="go" data-v="' + id + '"><span class="tileico">' + icons[id] + "</span><span><b>" + tr("tab." + id) + "</b><small>" + tr("home." + id + ".sub") + "</small></span>" +
+    (n ? '<span class="tilebadge"><span aria-hidden="true">' + (n > 20 ? "20+" : n) + '</span><span class="sr">' + tr("home.badge", { n: n }) + "</span></span>" : "") + "</button>";
 }
 
 WK.views.start = function () {
   var date = new Date().toLocaleDateString(WK.i18n.locale(), { weekday: "long", day: "numeric", month: "long" });
-  var h = WK.topbar(greeting(), date, { left: avatar(), back: false });
-  if (!store.prefs.nick && !store.prefs.nickAsked) {
-    h += '<form class="nickcard" id="nickForm"><b>' + tr("home.nick.q") + "</b><p>" + tr("home.nick.p") + '</p><div class="two"><input id="nickInput" maxlength="24" autocomplete="nickname" placeholder="' + tr("home.nick.ph") + '" aria-label="' + tr("home.nick.ph") + '" />' +
-      '<button class="btn" type="submit" style="flex:0 0 auto">' + tr("ok.save") + '</button></div><button class="linkbtn" type="button" data-act="nickskip">' + tr("home.nick.skip") + "</button></form>";
-  }
-  h += wordsCard();
-  h += '<h2 class="section-h">' + tr("home.news") + '</h2><div class="modlist">' + MODS.map(moduleBox).join("") + "</div>";
-  return h;
+  var h = WK.topbar(greeting(), date, { left: avatar(), back: false }) + '<div class="home">';
+  if (!store.prefs.nick && !store.prefs.nickAsked) h += '<div class="homeline"><button class="homeask" data-act="nickask">' + tr("home.nick.q") + '</button><button data-act="nickskip" aria-label="' + tr("home.nick.skip") + '">✕</button></div>';
+  return h + wordsCard() + resumeLine() + '<div class="tiles">' + MODS.map(tile).join("") + "</div></div>";
 };
 
 document.addEventListener("submit", function (e) {
@@ -58,9 +50,14 @@ document.addEventListener("submit", function (e) {
   e.preventDefault();
   store.prefs.nick = WK.el("nickInput").value.trim();
   store.prefs.nickAsked = true;
-  WK.save("prefs");
+  WK.save("prefs"); WK.closeSheet();
   WK.render();
 });
+WK.ACTIONS.nickask = function () {
+  WK.openSheet(WK.sheetHead(tr("home.nick.q")) + '<p class="setnote" style="margin:0">' + tr("home.nick.p") + '</p><form class="nickform" id="nickForm"><input id="nickInput" maxlength="24" autocomplete="nickname" placeholder="' + tr("home.nick.ph") + '" aria-label="' + tr("home.nick.ph") + '" />' +
+    '<button class="btn" type="submit" style="flex:0 0 auto">' + tr("ok.save") + "</button></form>");
+  WK.el("nickInput").focus();
+};
 WK.ACTIONS.nickskip = function () { store.prefs.nickAsked = true; WK.save("prefs"); WK.render(); };
 
 // il saluto cambia con l'ora anche se l'app resta aperta

@@ -20,14 +20,16 @@ Lancialo dalla cartella del progetto, aspetta la scritta «Serving HTTP» (può 
 |---|---|
 | `index.html` | base dell'app: lessico, ripasso, quiz, progressi, impostazioni, backup, temi |
 | `js/home.js` | schermata Start |
-| `js/lesen.js`, `js/hoeren.js` | Lesen e Hören |
+| `js/lesen.js`, `js/hoeren.js` | Lesen (con il lettore) e Hören |
+| `js/filter.js` | filtri di Lesen e Hören: livello e chip |
+| `js/sammlung.js` | raccolta di parole e frasi, richiesta per l'IA, importazione |
 | `js/pruefung.js` | Schreiben e Sprechen |
-| `js/grammatik.js` | schede ed esercizi di grammatica |
+| `js/grammatik.js` | corso di grammatica: lezioni, prove di unità, ripasso misto |
 | `js/i18n.js` | tutti i testi dell'interfaccia, in italiano e tedesco |
-| `modules.css` | aspetto dei moduli (i colori vengono dai temi) |
+| `modules.css` | aspetto dei moduli e colori delle quattro sezioni (`--c-lesen`, `--t-lesen` …) |
 | `vocab-data.json` | lessico di base: una copia propria, che qui si modifica liberamente |
 | `data/aufgaben.json` | tracce di Schreiben e Sprechen |
-| `data/grammatik.json` | schede di grammatica |
+| `data/grammatik.json` | corso di grammatica: 6 unità, 24 lezioni |
 | `data/hoeren.json` | podcast, episodi scelti, parole e quiz |
 | `data/lesen.json` | fonti degli articoli |
 | `data/*-feed.json` | novità dai feed: li scrive l'automatismo, non modificarli a mano |
@@ -61,12 +63,22 @@ Solo per sé: Schreiben o Sprechen → «+ Aggiungi una traccia». Resta sul tel
 - **Automatismo:** `.github/workflows/feeds.yml` legge i feed quattro volte al giorno e salva titoli, anteprime e link. Dopo la pubblicazione controlla nella scheda *Actions* di GitHub che «Aggiorna podcast e articoli» sia attivo e avvialo una volta con *Run workflow*. Se il salvataggio viene rifiutato: *Settings → Actions → General → Workflow permissions → Read and write*.
 - **Un podcast per tutti:** aggiungi un blocco in `podcasts` di `data/hoeren.json` con `id`, `title`, `url`, `feed`, `cover`, `cats`, `level` e le descrizioni `it` e `de`.
 - **Un podcast solo per sé:** Hören → «Podcast e feed» → «+ Podcast». Alcuni siti non permettono la lettura dal browser: in quel caso l'app lo dice e gli episodi si aggiungono a mano.
-- **Una fonte di articoli:** un blocco in `sources` di `data/lesen.json`.
+- **Una fonte di articoli:** un blocco in `sources` di `data/lesen.json`. Con `"frame": true` l'articolo si apre dentro l'app: mettilo solo se il sito lo permette (se la pagina resta bianca, toglilo). Senza, l'app mostra una pagina di appoggio con il link e la stessa barra per raccogliere parole.
+- **Notizie di ogni giorno:** `"daily": true` su un podcast lo mette nel riquadro «Ogni giorno, in tedesco semplice». `"links": true` è per i video che si guardano solo sul sito.
+- **Livelli:** uno solo (`"B1"`) o due (`"A2-B1"`). Con due, il contenuto compare in entrambi i filtri.
 - Nel repository entrano solo titoli, descrizioni e link. Mai audio, trascrizioni o articoli interi.
 
 ## Quiz di ascolto
 
 I quiz si basano su una trascrizione, mai sul titolo. Nella pagina di un episodio, «Prepara il quiz» crea la richiesta per un'IA partendo dalla trascrizione che incolli. Al ritorno l'app scarta le domande la cui citazione non compare nel testo.
+
+## La raccolta
+
+Mentre legge o ascolta, chi usa l'app mette da parte parole e frasi grezze. «Copia tutto per l'IA» copia l'elenco insieme alla richiesta, con i campi da compilare e un file d'esempio. Il file che l'IA restituisce si importa dalla stessa pagina o da ⋯ → Backup, con anteprima. Il testo della richiesta è in `js/i18n.js`, alle righe `sm.ai`.
+
+## Corso di grammatica
+
+L'ordine delle lezioni è quello degli elenchi `topics` dentro `units`, in `data/grammatik.json`. Una lezione è superata dall'80% in su. Anche la prova dell'unità con l'80% rende superate le sue lezioni. Il codice (`id`) di una lezione non va cambiato: collega risultati salvati e tracce d'esame.
 
 ## Tradurre o correggere un testo
 
@@ -89,7 +101,7 @@ Per ora non partono: hanno bisogno di un server che le spedisca, e quello del Wo
 
 ## Da rivedere con chi insegna
 
-- Le 12 schede di grammatica e i 96 esercizi in `data/grammatik.json`.
-- I livelli B1/B2/C1 di podcast e articoli: sono stime.
-- Le 30 domande dei quiz di ascolto e le 167 parole abbinate agli episodi.
+- Le 24 lezioni di grammatica e i 192 esercizi in `data/grammatik.json` (12 lezioni sono nuove), e l'ordine del corso.
+- I livelli da A2 a C1 di podcast e articoli: sono stime.
+- Le 30 domande dei quiz di ascolto e le 279 parole abbinate agli episodi.
 - I pesi della prova completa di Schreiben (40/40/20).

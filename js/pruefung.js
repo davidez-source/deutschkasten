@@ -83,7 +83,7 @@ function words(t) { return (String(t || "").match(/[\p{L}\p{N}][\p{L}\p{N}'’.\
 function fmtG(g) { return g == null ? "–" : String(g).replace(".", ","); }
 function fmtDay(at) { return WK.fmtDate(new Date(at).toISOString()); }
 function minutes(sec) { return Math.max(sec ? 1 : 0, Math.round(sec / 60)); }
-function sub(type, skill) { return type === "k" ? tr("pf.gk." + skill[0]) : tr("pf.g" + type + "." + skill[0]); }
+function sub(type, skill) { return tr("pf.g" + type + (skill === "sprechen" ? ".p" : ".s")); }
 function groupName(type, skill) { return type === "k" ? sub("k", skill) : "Aufgabe " + type; }
 
 /* ---------------- pezzi grafici ---------------- */
@@ -636,11 +636,8 @@ Object.assign(A, {
   function open() { return Object.keys(drafts(skill)).map(function (k) { return { u: unit(skill, k), d: drafts(skill)[k] }; }).filter(function (x) { return x.u; }).sort(function (a, b) { return b.d.at - a.d.at; })[0]; }
   WK.badge[skill] = function () { return fresh().length; };
   WK.home[skill] = function () {
-    var o = open(), n = fresh().length;
-    if (o) return { badge: tr("home.openbadge"), item: { label: tr("home.resume"), title: o.u.title, sub: groupName(o.u.type, skill) + (o.d.sec ? " · " + tr("pf.min", { n: minutes(o.d.sec) }) + " / " + o.u.min : ""), v: skill + "/t/" + o.u.key } };
-    var next = tasks(skill).filter(function (t) { return !runsOf(skill, t.id).length; })[0], old = runsOf(skill)[0];
-    var u = next || (old && task(old.key));
-    return { badge: n ? tr("home.badge", { n: n }) : "", item: u ? { label: next ? tr("home.newone") : tr("pf.d.redo"), title: u.title, sub: groupName(u.type, skill) + " · " + sub(u.type, skill), v: skill + "/t/" + u.id } : null };
+    var o = open();
+    return o ? { title: o.u.title, at: +new Date(o.d.at) || 0, v: skill + "/t/" + o.u.key } : null;
   };
 });
 WK.onWipe.push(function () { leaveRoom(true); });

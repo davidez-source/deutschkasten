@@ -1018,6 +1018,8 @@ html[data-theme="crepuscolo"] {
 <div id="toast" role="status" hidden></div>
 <input id="importFile" type="file" accept="application/json,.json" class="sr" tabindex="-1" aria-hidden="true" />
 <script src="js/i18n.js"></script>
+<script src="js/filter.js"></script>
+<script src="js/sammlung.js"></script>
 <script src="js/home.js"></script>
 <script src="js/grammatik.js"></script>
 <script src="js/hoeren.js"></script>
@@ -1065,7 +1067,8 @@ var LS = {
   hoeren: "dk_hoeren",
   lesen: "dk_lesen",
   pruefung: "dk_pruefung",
-  gram: "dk_gram"
+  gram: "dk_gram",
+  raccolta: "dk_raccolta"
 };
 
 // --- notifiche programmate ---
@@ -1218,7 +1221,8 @@ var store = {
   hoeren: lsGet(LS.hoeren, {}),
   lesen: lsGet(LS.lesen, {}),
   pruefung: lsGet(LS.pruefung, {}),
-  gram: lsGet(LS.gram, {})
+  gram: lsGet(LS.gram, {}),
+  raccolta: lsGet(LS.raccolta, {})
 };
 var state = {
   tab: "start", r: "",      // sezione aperta e pagina interna, es. "hoeren" + "ep/…"
@@ -1239,7 +1243,7 @@ var PREF_DEFAULTS = {
   lang: "it", nick: "", nickAsked: false,
   quizN: 5,                 // domande per Verständnisquiz
   // categorie incluse nei backup (esportazione manuale e backup automatico)
-  backupCats: { progress: true, custom: true, allwords: true, topics: true, stats: true, settings: true, flags: true, edits: true, hoeren: true, lesen: true, pruefung: true, gram: true },
+  backupCats: { progress: true, custom: true, allwords: true, topics: true, stats: true, settings: true, flags: true, edits: true, hoeren: true, lesen: true, pruefung: true, gram: true, raccolta: true },
   // dow: 0 = domenica … 6 = sabato
   autoBackup: { on: false, dow: 0, time: "20:00" },
   prioUnseen: false,        // ripasso per argomento: prima le parole mai viste
@@ -1478,7 +1482,7 @@ document.addEventListener("keydown", function (e) {
 });
 
 /* ---------------- backup: contenuto ---------------- */
-var MODULE_CATS = ["hoeren", "lesen", "pruefung", "gram"];
+var MODULE_CATS = ["hoeren", "lesen", "pruefung", "gram", "raccolta"];
 var BK_CATS = ["progress", "custom", "allwords", "topics", "stats", "settings", "flags", "edits"].concat(MODULE_CATS).map(function (id) {
   return { id: id, get label() { return tr("bk." + id); }, get hint() { return tr("bk." + id + ".h"); } };
 });
@@ -1608,7 +1612,7 @@ function detectCats(d) {
   return {
     progress: !!d.srs, custom: !!d.customItems, allwords: !!(d.allWords && d.allWords.items), topics: !!d.customTopics,
     stats: !!(d.stats || d.time || d.hist), settings: !!d.prefs, flags: !!d.flags, edits: !!(d.overrides || d.deletedIds),
-    hoeren: !!m.hoeren, lesen: !!m.lesen, pruefung: !!m.pruefung, gram: !!m.gram
+    hoeren: !!m.hoeren, lesen: !!m.lesen, pruefung: !!m.pruefung, gram: !!m.gram, raccolta: !!m.raccolta
   };
 }
 function mergeDayMax(a, b) {
@@ -2138,6 +2142,23 @@ function applyTheme() {
     m.content = bg;
     document.head.appendChild(m);
   }
+  // colore d'accento del tema, con sopra il testo che si legge meglio
+  var th = THEMES.filter(function (t) { return t.id === resolved; })[0], root = document.documentElement.style;
+  root.setProperty("--accent", th.swatch[1]);
+  root.setProperty("--accent-ink", lum(th.swatch[1]) > 0.195 ? "#101418" : "#FFFFFF");
+  paintChrome();
+}
+function lum(hex) {
+  return [1, 3, 5].reduce(function (s, i, n) {
+    var v = parseInt(hex.substr(i, 2), 16) / 255;
+    return s + [0.2126, 0.7152, 0.0722][n] * (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+  }, 0);
+}
+// ogni sezione ha un velo del suo colore: la barra di sistema segue lo sfondo della pagina
+function paintChrome() {
+  var m = $('meta[name="theme-color"]'), c = getComputedStyle(document.body).backgroundColor, p = /^color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)/.exec(c);
+  if (p) c = "rgb(" + [1, 2, 3].map(function (i) { return Math.round(p[i] * 255); }).join(", ") + ")";
+  if (m && c && m.content !== c) m.content = c;
 }
 if (darkQuery) {
   // addEventListener sui MediaQueryList manca su iOS < 14
@@ -2159,8 +2180,8 @@ function renderTabs() {
   el("tabbar").innerHTML = TABS.map(function (id) {
     var badge = "";
     if (id === "start") badge = due ? '<span class="badge">' + (due > 99 ? "99+" : due) + "</span>" : "";
-    else if (safeCall(WK.badge[id])) badge = '<span class="badge dot" style="--c:var(--c-' + id + ')"></span>';
-    return '<button class="tab" role="tab" data-tab="' + id + '" style="--c:var(--c-' + id + ')" aria-selected="' + (cur === id) + '">' +
+    else if (safeCall(WK.badge[id])) badge = '<span class="badge dot"></span>';
+    return '<button class="tab" role="tab" data-tab="' + id + '" style="--c:var(--c-' + id + ');--t:var(--t-' + id + ')" aria-selected="' + (cur === id) + '">' +
       icons[id] + badge + "<span>" + tr("tab." + id) + "</span></button>";
   }).join("");
 }
@@ -2222,6 +2243,8 @@ function goBack() {
 
 var VIEWS = { lessico: viewLessico, uebungen: viewUebungen, ripasso: viewRipasso, quiz: viewQuiz, progressi: viewProgressi };
 function render(keep) {
+  // una pagina con un sito aperto dentro non si ridisegna finché resta aperta
+  if (keep === true && WK.still.some(function (f) { return safeCall(f); })) return;
   var y = window.scrollY, view = VIEWS[state.tab] || WK.views[state.tab], html;
   if (!view) { state.tab = "lessico"; state.r = ""; view = viewLessico; }
   try { html = view(state.r); }
@@ -2230,6 +2253,7 @@ function render(keep) {
     html = topbar(tr("tab.start"), "") + '<div class="empty"><strong>' + tr("ok.loadfail") + '</strong><button class="btn ghost" data-act="go" data-v="start">' + tr("tab.start") + "</button></div>";
   }
   document.body.setAttribute("data-page", state.tab + (state.r ? " " + state.r.split("/")[0] : ""));
+  paintChrome();
   renderTabs();
   el("app").innerHTML = html;
   afterRender();
@@ -2448,6 +2472,7 @@ function viewRipasso() {
   if (rv) return h + reviewSessionHtml();
 
   h += '<div class="review-head">';
+  h += '<div class="dirline"><span>' + tr("rv.dir") + "</span>" + dirSeg() + "</div>";
   h += '<div class="dueline"><span class="big">' + due.length + "</span>" +
     '<span class="lbl">' + (due.length ? tr("rv.due1") + "<br>" + tr("rv.due2") : tr("rv.free1") + "<br>" + tr("rv.free2")) + "</span></div>";
 
@@ -2462,9 +2487,6 @@ function viewRipasso() {
 
   h += '<div class="section-h">' + tr("rv.train") + '</div>';
   h += '<p style="margin:0 0 12px;font-size:14px;color:var(--ink-2)">' + tr("rv.train.p", { x: state.topics.length ? esc(topicsSummary(state.topics)) : tr("rv.train.all") }) + "</p>";
-  h += '<div class="pickrow" style="margin-bottom:12px">' +
-    dirBtn("de-it", tr("rv.d1")) + dirBtn("it-de", tr("rv.d2")) + dirBtn("mix", tr("rv.d3")) +
-    "</div>";
   h += '<button class="btn ghost block" data-act="startfree">' + tr("rv.with", { n: filtered().length }) + "</button>";
   if (store.prefs.prioUnseen && state.topics.length) {
     var unseenN = filtered().filter(function (i) { return isNew(i.id); }).length;
@@ -2476,8 +2498,18 @@ function viewRipasso() {
   h += "</div>";
   return h;
 }
-function dirBtn(v, label) {
-  return '<button class="pick ' + (store.prefs.dir === v ? "on" : "") + '" data-act="setdir" data-v="' + v + '">' + label + "</button>";
+// verso delle schede: tedesco davanti, italiano davanti, oppure a caso scheda per scheda
+var DIRS = [["de-it", "DE → IT", "rv.d1"], ["it-de", "IT → DE", "rv.d2"], ["mix", "", "rv.d3"]];
+function dirSeg() {
+  return '<div class="seg three" role="radiogroup" aria-label="' + tr("rv.dir") + '">' + DIRS.map(function (d) {
+    var on = store.prefs.dir === d[0];
+    return '<button role="radio" class="' + (on ? "on" : "") + '" aria-checked="' + on + '" aria-label="' + tr(d[2]) + '" data-act="setdir" data-v="' + d[0] + '">' + (d[1] || tr(d[2])) + "</button>";
+  }).join("") + "</div>";
+}
+function sideNow() {
+  if (store.prefs.dir !== "mix") return store.prefs.dir === "it-de" ? "it" : "de";
+  if (!rv.side) rv.side = Math.random() < .5 ? "de" : "it";   // si sorteggia a ogni scheda
+  return rv.side;
 }
 
 function startSession(list, label, opts) {
@@ -2502,8 +2534,7 @@ function reviewSessionHtml() {
   var it = currentCard();
   if (!it) return sessionDoneHtml();
 
-  var germanFirst = store.prefs.dir === "de-it" ||
-    (store.prefs.dir === "mix" && (rv.done % 2 === 0));
+  var germanFirst = sideNow() === "de";
   var g = genderVar(it);
   var pct = Math.round((rv.done / Math.max(1, rv.total)) * 100);
 
@@ -2512,7 +2543,7 @@ function reviewSessionHtml() {
     '<button class="linkbtn" data-act="endsession">' + tr("rv.close") + '</button></div>';
 
   h += '<div class="cardtools">' +
-    '<button class="iconbtn" data-act="flipdir">⇄ ' + (germanFirst ? "DE → IT" : "IT → DE") + "</button>" +
+    '<button class="iconbtn" data-act="flipdir">⇄ ' + (store.prefs.dir === "mix" ? tr("rv.d3") : germanFirst ? "DE → IT" : "IT → DE") + "</button>" +
     '<button class="iconbtn ' + (store.flags[it.id] ? "on" : "") + '" data-act="flag" data-id="' + esc(it.id) + '">' +
       icons.flag + " " + tr(store.flags[it.id] ? "rv.marked" : "rv.mark") + "</button>" +
     '<button class="iconbtn" data-act="speak" data-id="' + esc(it.id) + '">' + icons.sound + "</button>" +
@@ -2582,17 +2613,18 @@ var QUIZ_MODES = [
   { id: "scrittura", icon: "pencil" }
 ];
 
-// elenco degli esercizi, uno sotto l'altro
+// le flashcard in grande, gli altri esercizi in un menu richiudibile, poi la grammatica in grande
+var exOpen = false;
 function viewUebungen() {
-  var due = dueItems().length;
-  function row(act, v, icon, key, badge) {
-    return '<button class="exrow" data-act="' + act + '" data-v="' + v + '"><span class="exico">' + icons[icon] + '</span><span class="extxt"><b>' + tr("ex." + key) + "</b><small>" + tr("ex." + key + ".p") + "</small></span>" +
-      (badge ? '<span class="exbadge">' + badge + "</span>" : "") + '<span class="exgo">' + icons.next + "</span></button>";
-  }
-  return topbar(tr("home.wg"), tr("ex.sub")) + studySwitch("uebungen") + '<div class="exlist">' +
-    row("go", "ripasso", "cards", "cards", due ? tr("ex.cards.due", { n: due }) : "") +
-    QUIZ_MODES.map(function (m) { return row("startquiz", m.id, m.icon, m.id); }).join("") +
-    (WK.views.grammatik ? row("go", "grammatik", "gram", "gram", safeCall(WK.gramBadge) || "") : "") + "</div>";
+  var due = dueItems().length, h = topbar(tr("home.wg"), tr("ex.sub")) + studySwitch("uebungen");
+  h += '<section class="bigcard"><div class="bighead"><span class="exico">' + icons.cards + "</span><b>" + tr("ex.cards") + '</b><button class="linkbtn" data-act="go" data-v="ripasso">' + tr("ex.cards.all") + "</button></div>" +
+    '<p class="bigdue">' + (due ? "<b>" + due + "</b> " + tr("home.due", { n: due }) : tr("home.none")) + "</p>" + dirSeg() +
+    '<div class="wgbtns">' + (due ? '<button class="btn" data-act="startdue">' + tr("home.go") + "</button>" : "") + '<button class="btn' + (due ? " ghost" : "") + '" data-act="startnew">' + tr("home.new") + "</button></div></section>";
+  h += '<div class="moreex' + (exOpen ? " open" : "") + '"><button class="morebtn" data-act="exmore" aria-expanded="' + exOpen + '"><span>' + tr("ex.more") + "</span><small>" + tr("ex.more.p") + "</small>" + icons.next + "</button>" +
+    (exOpen ? '<div class="exlist">' + QUIZ_MODES.map(function (m) {
+      return '<button class="exrow" data-act="startquiz" data-v="' + m.id + '"><span class="exico">' + icons[m.icon] + '</span><span class="extxt"><b>' + tr("ex." + m.id) + "</b><small>" + tr("ex." + m.id + ".p") + '</small></span><span class="exgo">' + icons.next + "</span></button>";
+    }).join("") + "</div>" : "") + "</div>";
+  return h + (safeCall(WK.gramCard) || "");
 }
 
 function viewQuiz() {
@@ -3038,6 +3070,22 @@ function storeCard(data) {
   return own;
 }
 
+// più parole insieme (dalla raccolta): le nuove entrano nel lessico, quelle che ci sono già si completano
+function addWords(list) {
+  var r = { added: 0, merged: 0 };
+  list.forEach(function (d, n) {
+    var twin = findDuplicate(d);
+    if (!twin) { store.custom.push(Object.assign({ id: "custom_" + Date.now().toString(36) + n.toString(36) + Math.random().toString(36).slice(2, 6) }, d)); r.added++; return; }
+    var m = mergeWord(twin, d);
+    if (String(twin.id).indexOf("custom_") === 0) store.custom = store.custom.map(function (i) { return i.id === twin.id ? m : i; });
+    else store.overrides[twin.id] = m;
+    r.merged++;
+  });
+  save("custom"); save("overrides");
+  if (list.length) markStreakActivity();
+  return r;
+}
+
 /* =================================================================
    AZIONI
    ================================================================= */
@@ -3139,13 +3187,14 @@ var ACTIONS = {
   back: function () { goBack(); },
   goret: function () { var x = state.ret; if (!x) return; state.ret = null; rv = null; go(x.path); },
   study: function (v) { if (state.tab !== v) go(v, { replace: true }); },
+  exmore: function () { exOpen = !exOpen; render(true); var b = document.querySelector(".morebtn"); if (b) b.focus({ preventScroll: true }); },
   startquiz: function (v) { qz = newQuiz(v, qz); newQuestion(); go("quiz"); },
   setlang: function (v) { store.prefs.lang = v === "de" ? "de" : "it"; save("prefs"); applyLang(); openSettings(); if (!WK.busy.some(function (f) { return safeCall(f); })) render(true); },
 
-  setdir: function (v) { store.prefs.dir = v; save("prefs"); render(); },
+  setdir: function (v) { store.prefs.dir = v; save("prefs"); render(true); var b = document.querySelector('[data-act="setdir"][data-v="' + v + '"]'); if (b) b.focus({ preventScroll: true }); },
   flipdir: function () {
-    store.prefs.dir = store.prefs.dir === "de-it" ? "it-de" : "de-it";
-    save("prefs"); rv.flipped = false; render();
+    store.prefs.dir = { "de-it": "it-de", "it-de": "mix" }[store.prefs.dir] || "de-it";
+    save("prefs"); rv.flipped = false; rv.side = null; render();
   },
   settheme: function (v) { store.prefs.theme = v; save("prefs"); applyTheme(); openSettings(); },
   setaudio: function (v) { store.prefs.audio = v === "1"; save("prefs"); openSettings(); },
@@ -3175,7 +3224,7 @@ var ACTIONS = {
     gradeItem(id, g);
     if (g === 0) { rv.again++; rv.queue.push(id); }
     else { rv.right++; rv.done++; }
-    rv.flipped = false;
+    rv.flipped = false; rv.side = null;
     render();
   },
   endsession: function () { rv = null; render(); },
@@ -3600,6 +3649,8 @@ document.addEventListener("change", function (e) {
   reader.onload = function () {
     var d = null;
     try { d = JSON.parse(reader.result); } catch (err) { d = null; }
+    // il file preparato dall'IA per la raccolta non è un backup: ha la sua anteprima
+    if (!d || WK.isSam(d)) { if (WK.samImport(d || String(reader.result))) return; if (d) return; }
     if (!d || typeof d !== "object" || ["deutschkasten", "wortschatzkasten"].indexOf(d.app) === -1) { toast(tr("bk.notours")); return; }
     openImport(d);
   };
@@ -3695,13 +3746,13 @@ document.addEventListener("pointerdown", function (e) { if (e.target.closest && 
 
 var WK = window.WK = {
   // i moduli riempiono questi elenchi
-  views: {}, after: {}, leave: {}, badge: {}, home: {}, merge: {}, normalize: {}, busy: [], stats: [], onWipe: [],
+  views: {}, after: {}, leave: {}, badge: {}, home: {}, merge: {}, normalize: {}, busy: [], still: [], stats: [], onWipe: [],
   // strumenti condivisi
   $: $, el: el, esc: esc, tr: tr, tp: tp, i18n: I18N, icons: icons, svg: SVG, db: db, store: store, state: state, save: save, lsGet: lsGet, lsSet: lsSet,
   today: today, addDays: addDays, fold: fold, shuffle: shuffle, sample: sample, fmtTime: fmtTime, fmtClock: fmtClock, fmtCompact: fmtCompact, speak: speak,
   mergeDayMax: mergeDayMax, clone: clone, need: need, insertAt: insertAt, loadData: loadData, data: dataFiles, copyText: copyText,
   allItems: allItems, allTopics: allTopics, srsOf: srsOf, isNew: isNew, dueItems: dueItems, headword: headword, genderVar: genderVar, entryHtml: entryHtml,
-  findDuplicate: findDuplicate, lemma: lemma, unseenFirst: unseenFirst, startSession: startSession, openForm: openForm, markStreakActivity: markStreakActivity,
+  findDuplicate: findDuplicate, lemma: lemma, unseenFirst: unseenFirst, startSession: startSession, openForm: openForm, addWords: addWords, markStreakActivity: markStreakActivity,
   render: render, softRender: softRender, go: go, back: goBack, topbar: topbar, renderTabs: renderTabs, toast: toast, swRow: swRow, pickBtn: pickBtn,
   openSheet: openSheet, closeSheet: closeSheet, sheetHead: sheetHead, sheet: function () { return sheetEl; }, openSettings: openSettings, flameHtml: flameHtml,
   ACTIONS: ACTIONS

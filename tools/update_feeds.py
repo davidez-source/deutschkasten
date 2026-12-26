@@ -5,6 +5,15 @@ data/hoeren-feed.json e data/lesen-feed.json: solo titoli, anteprime, date e lin
 Gira da solo ogni poche ore con .github/workflows/feeds.yml. Serve perché molti feed
 non si possono leggere direttamente dal browser (CORS). Nessuna dipendenza esterna.
 
+Campi facoltativi di una fonte in hoeren.json o lesen.json:
+  skip       espressione regolare: le voci che la contengono si saltano
+  max        quante voci tenere al massimo
+  links      (podcast) accetta anche puntate da guardare sul sito, senza file audio
+  html       (articoli) il sito non ha un feed: leggo i titoli dalla pagina iniziale
+  evergreen  (articoli) schede sempre valide: niente data, quindi mai segnate come novità
+  only       (articoli) tiene solo gli indirizzi che contengono questo testo
+  rewrite    (articoli) [vecchio, nuovo]: corregge l'inizio degli indirizzi
+
 Uso:  python3 tools/update_feeds.py
 """
 import html
@@ -107,6 +116,14 @@ def child(node, *names):
     return ""
 
 
+def parse(raw):
+    """Alcuni feed contengono riferimenti a caratteri vietati in XML (es. &#11;): li tolgo."""
+    def ok(m):
+        n = int(m.group(1)[1:], 16) if m.group(1)[0] in b"xX" else int(m.group(1))
+        return m.group(0) if n in (9, 10, 13) or 32 <= n < 0xD800 or 0xE000 <= n <= 0xFFFD or 0x10000 <= n <= 0x10FFFF else b""
+    return ET.fromstring(re.sub(rb"&#([xX][0-9a-fA-F]+|[0-9]+);", ok, raw))
+
+
 def items_of(root):
     return [e for e in root.iter() if local(e.tag) in ("item", "entry")]
 
@@ -121,53 +138,79 @@ def link_of(node):
     return ""
 
 
-def episodes(pod):
-    out = []
-    for it in items_of(ET.fromstring(fetch(pod["feed"]))):
-        enc = next((e for e in it if local(e.tag) == "enclosure"), None)
+def skipper(src):
+    return re.compile(src["skip"], re.I) if src.get("skip") else None
+
+
+def episodes(pod, old):
+    out, skip = [], skipper(pod)
+    for it in items_of(parse(fetch(pod["feed"]))):
+        enc = next((e for e in it if local(e.tag) == "enclosure" and not (pod.get("links") and (e.get("type") or "").startswith("video"))), None)
         audio = https(enc.get("url")) if enc is not None else ""
         title = clean(child(it, "title"))
-        if not title or not audio:
+        url = link_of(it) or pod.get("url", "")
+        if not title or not (audio or (pod.get("links") and url)):
             continue
-        guid = child(it, "guid").strip() or audio
-        if re.match(r"(?i)^trailer\b", title):
+        guid = child(it, "guid").strip() or audio or url
+        if re.match(r"(?i)^trailer\b", title) or (skip and skip.search(title)):
             continue
         out.append({
             "id": make_id(pod["id"], guid),
             "title": title,
-            "url": link_of(it) or pod.get("url", ""),
+            "url": url,
             "audio": audio,
             "dur": seconds(it.findtext(ITUNES + "duration")),
             "date": iso(child(it, "pubDate", "published", "updated")),
             "desc": clean(child(it, "description", "summary"), 260),
         })
     out.sort(key=lambda e: e["date"], reverse=True)
-    return out[: 1 if pod.get("live") else MAX_EPISODES]
+    return out[: 1 if pod.get("live") else pod.get("max", MAX_EPISODES)]
 
 
-def articles(src):
-    skip = re.compile(src["skip"], re.I) if src.get("skip") else None
+def from_page(src, old):
+    """Titoli e anteprime dalla pagina iniziale. La data è quella del primo avvistamento."""
+    page = fetch(src["feed"]).decode("utf-8", "replace")
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    before = {a["url"]: a for a in old}
+    out = []
+    for block in re.findall(r"(?s)<article\b.*?</article>", page):
+        a = re.search(r'<a href="(https://[^"]+)" title="([^"]+)"', block)
+        p = re.search(r'(?s)<p class="[^"]*description[^"]*">(.*?)</p>', block)
+        if a:
+            url = html.unescape(a.group(1))
+            out.append((clean(a.group(2)), url, clean(p.group(1), 240) if p else "", before.get(url, {}).get("date") or now))
+    if not out:
+        raise ValueError("nessun articolo trovato: la pagina è cambiata?")
+    seen = {x[1] for x in out}
+    # ciò che non è più in prima pagina resta in elenco finché c'è posto
+    return out + [(a["title"], a["url"], a["teaser"], a["date"]) for a in old if a["url"] not in seen]
+
+
+def from_feed(src, old):
+    for it in items_of(parse(fetch(src["feed"]))):
+        yield (clean(child(it, "title")), link_of(it).split("?")[0], clean(child(it, "description", "summary"), 240),
+               iso(child(it, "pubDate", "published", "updated", "date")))
+
+
+def articles(src, old):
+    skip = skipper(src)
     out, seen = [], set()
-    for it in items_of(ET.fromstring(fetch(src["feed"]))):
-        title = clean(child(it, "title"))
-        url = link_of(it).split("?")[0]
-        teaser = clean(child(it, "description", "summary"), 240)
-        if not title or not url or url in seen:
+    for title, url, teaser, date in (from_page if src.get("html") else from_feed)(src, old):
+        if src.get("rewrite") and url.startswith(src["rewrite"][0]):
+            url = src["rewrite"][1] + url[len(src["rewrite"][0]):]
+        if not title or not url or url in seen or (src.get("only") and src["only"] not in url):
             continue
         if skip and skip.search(title + " " + teaser):
             continue
         seen.add(url)
+        if re.match(r"Der Beitrag .* erschien zuerst auf", teaser):
+            teaser = ""
         if teaser.startswith(title):
             teaser = teaser[len(title):].lstrip(" –-:|")
-        out.append({
-            "id": make_id(src["id"], url),
-            "title": title,
-            "url": url,
-            "teaser": teaser,
-            "date": iso(child(it, "pubDate", "published", "updated", "date")),
-        })
-    out.sort(key=lambda a: a["date"], reverse=True)
-    return out[:MAX_ARTICLES]
+        out.append({"id": make_id(src["id"], url), "title": title, "url": url, "teaser": teaser, "date": "" if src.get("evergreen") else date})
+    if not src.get("evergreen"):
+        out.sort(key=lambda a: a["date"], reverse=True)
+    return out[: src.get("max", MAX_ARTICLES)]
 
 
 def collect(sources, reader, old):
@@ -176,7 +219,7 @@ def collect(sources, reader, old):
 
     def one(s):
         try:
-            data = reader(s)
+            data = reader(s, old.get(s["id"], []))
             if not data:
                 raise ValueError("feed vuoto")
             return s["id"], data, None

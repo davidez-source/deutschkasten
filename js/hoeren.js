@@ -9,7 +9,7 @@
    ================================================================= */
 (window.WK_MODULES = window.WK_MODULES || []).push(function (WK) {
 "use strict";
-var tr = WK.tr, esc = WK.esc, icons = WK.icons, store = WK.store, el = WK.el, A = WK.ACTIONS;
+var tr = WK.tr, esc = WK.esc, icons = WK.icons, store = WK.store, el = WK.el, A = WK.ACTIONS, F = WK.filter;
 var LEVELS = ["A2", "B1", "B2", "C1"], HEARD_AT = 90, RESUME_BACK = 15, STREAK_SEC = 300;
 
 /* ---------------- dati personali ---------------- */
@@ -337,7 +337,7 @@ function media(e) {
 var dragging = false;
 function ui() {
   var box = el("miniplayer"), e = P.id && get(P.id), on = !!(P.a && !P.a.paused), cur = P.a ? P.a.currentTime : 0, dur = P.a && isFinite(P.a.duration) && P.a.duration || (e && e.dur) || 0;
-  var here = e && WK.state.tab === "hoeren" && WK.state.r === "ep/" + P.id, room = /^schreiben room/.test(document.body.getAttribute("data-page") || "");
+  var here = e && WK.state.tab === "hoeren" && WK.state.r === "ep/" + P.id, room = /^(schreiben room|lesen read)/.test(document.body.getAttribute("data-page") || "");
   var show = !!e && !here && !room;
   document.body.classList.toggle("has-mini", show);
   box.hidden = !show;
@@ -430,29 +430,26 @@ function empty(key) { return '<div class="empty"><p>' + tr(key) + "</p></div>"; 
 /* ---------------- statistiche ---------------- */
 function sumDays(n) { var tm = H().time, s = 0, d = WK.today(); for (var i = 0; i < n; i++) s += tm.byDay[WK.addDays(d, -i)] || 0; return s; }
 function hoerenWords() { return WK.allItems().filter(function (i) { return (i.srcs || []).some(function (s) { return s.k === "hoeren"; }); }); }
-function numbers() {
-  var h = H(), tries = 0, ok = 0, n = 0;
-  Object.keys(h.quiz).forEach(function (id) { h.quiz[id].forEach(function (x) { tries++; ok += x.ok; n += x.n; }); });
-  return { heard: Object.keys(h.heard).length, fav: Object.keys(h.fav).length, quiz: tries, avg: n ? Math.round(ok / n * 100) + "%" : "–", words: hoerenWords().length };
-}
 function statBox(v, label, act) { return '<div class="statbox"' + (act ? ' role="button" tabindex="0" data-act="go" data-v="' + act + '"' : "") + "><b>" + v + "</b><span>" + label + "</span></div>"; }
 WK.statBox = statBox;
-function statsHtml(full) {
-  var x = numbers();
-  return '<div class="statgrid">' + statBox(x.heard, tr("ho.x.heard"), "hoeren/gehoert") + statBox(WK.fmtTime(sumDays(7)), tr("ho.x.time") + ", " + tr("ho.x.week")) + statBox(x.avg, tr("ho.x.avg")) + "</div>" +
-    (full ? '<div class="statgrid">' + statBox(x.quiz, tr("ho.x.quiz")) + statBox(x.words, tr("ho.x.words"), "hoeren/wortschatz") + statBox(x.fav, tr("ho.x.fav"), "hoeren/favoriten") + "</div>" +
-      '<div class="statgrid four">' + [["today", sumDays(1)], ["week", sumDays(7)], ["month", sumDays(30)], ["all", H().time.total || 0]].map(function (r) { return statBox(WK.fmtTime(r[1]), tr("ho.x." + r[0])); }).join("") + "</div>" : "");
+// minuti di ascolto come la scheda del tempo nell'app, ma più piccola; sotto solo tre numeri
+var RANGES = { today: 1, week: 7, month: 30, all: 0 };
+function statsHtml() {
+  var h = H(), r = RANGES.hasOwnProperty(h.range) ? h.range : "week";
+  return '<div class="timecard mini"><div class="seg" role="tablist" aria-label="' + tr("pr.period") + '">' + Object.keys(RANGES).map(function (k) {
+    return '<button role="tab" class="' + (k === r ? "on" : "") + '" aria-selected="' + (k === r) + '" data-act="hrange" data-v="' + k + '">' + tr("pr." + k) + "</button>";
+  }).join("") + '</div><p><b>' + WK.fmtTime(RANGES[r] ? sumDays(RANGES[r]) : h.time.total || 0) + "</b> " + tr("ho.x.time") + "</p></div>" +
+    '<div class="statgrid">' + statBox(Object.keys(h.heard).length, tr("ho.x.heard"), "hoeren/gehoert") + statBox(hoerenWords().length, tr("ho.x.words"), "hoeren/wortschatz") + statBox(Object.keys(h.fav).length, tr("ho.x.fav"), "hoeren/favoriten") + "</div>";
 }
-WK.stats.push(function () { return '<h2 class="section-h">Hören · ' + tr("ho.stats") + "</h2>" + statsHtml(true); });
+A.hrange = function (v) { H().range = v; save(); F.redraw("hrange", v); };
+WK.stats.push(function () { return '<h2 class="section-h">Hören</h2>' + statsHtml(); });
 
 /* ---------------- pagine ---------------- */
 var SUBS = ["uebersicht", "entdecken", "favoriten", "gehoert", "wortschatz"];
 function head(sub) {
   var cur = sub || "uebersicht";
   return WK.topbar("Hören", WK.i18n.lang === "it" && cur !== "uebersicht" ? tr("ho." + cur + ".h") : tr("ho.sub"), { back: false }) +
-    '<div class="chiprow subnav" role="tablist">' + SUBS.map(function (s) {
-      return '<button class="chip ' + (cur === s ? "on" : "") + '" role="tab" aria-selected="' + (cur === s) + '" data-act="hsub" data-v="' + s + '">' + tr("ho." + s) + "</button>";
-    }).join("") + "</div>";
+    WK.subTabs(SUBS.map(function (s) { return [s, tr("ho." + s)]; }), cur, "hsub");
 }
 A.hsub = function (s) { WK.go(s === "uebersicht" ? "hoeren" : "hoeren/" + s, { replace: true }); };
 
@@ -461,65 +458,77 @@ function resumable() {
   var h = H();
   return Object.keys(h.pos).filter(function (id) { return h.pos[id].t > 20 && !h.heard[id] && get(id) && !get(id).hidden && get(id).src !== "live"; }).sort(function (a, b) { return h.pos[b].at - h.pos[a].at; }).map(get);
 }
-function freshNews() { return index().news.filter(function (e) { return (e.date || "").slice(0, 10) > H().seen; }); }
+// il numero su Start conta solo le novità adatte al livello obiettivo
+function freshNews() { return index().news.filter(function (e) { return (e.date || "").slice(0, 10) > H().seen && F.levelIn(e.level, F.GOAL); }); }
 
 function viewUebersicht() {
   var h = head(), x = index(), live = x.live[0], res = resumable().slice(0, 2);
   h += '<p class="lead">' + tr("ho.intro") + "</p>";
-  if (live) h += '<section class="livecard" style="--c:var(--c-hoeren)">' + coverHtml(live) + "<div><em>" + tr("ho.live") + "</em><b>" + esc(live.podTitle) + "</b><small>" + esc(new Date(live.date).toLocaleString(WK.i18n.locale(), { weekday: "short", hour: "2-digit", minute: "2-digit" })) + " · " + fmtDur(live.dur || 100) + '</small></div><button class="playbtn big" data-act="hplay" data-id="' + esc(live.id) + '" aria-label="' + tr("ho.play") + '">' + icons.play + "</button></section>";
+  // appuntamenti di ogni giorno in tedesco semplice: l'ultima puntata di ognuno
+  var daily = x.pods.filter(function (p) { return p.daily && !p.hidden; }).map(function (p) { return x.news.filter(function (e) { return e.pod === p.id; })[0]; }).filter(Boolean), day = {};
+  daily.forEach(function (e) { day[e.id] = 1; });
+  function when(e) { return new Date(e.date).toLocaleDateString(WK.i18n.locale(), { weekday: "short", day: "numeric", month: "short" }); }
+  h += sec(tr("ho.daily"), null, daily.length || live ? '<section class="daycard">' + daily.concat(live || []).map(function (e) {
+    var ok = statusOf(e.id) === "heard";
+    return '<div class="dayrow">' + (e.src === "live" ? '<div class="daymain">' : '<button class="daymain" data-act="go" data-v="hoeren/ep/' + esc(e.id) + '">') + coverHtml(e) + "<span><b>" + esc(e.podTitle) + "</b><small>" + (ok ? "✓ " : "") + esc([e.src === "live" ? tr("ho.live") : when(e), fmtDur(e.dur || 100), e.level].join(" · ")) + "</small></span>" + (e.src === "live" ? "</div>" : "</button>") +
+      '<button class="playbtn" data-act="hplay" data-id="' + esc(e.id) + '" aria-label="' + tr("ho.play") + '">' + icons.play + "</button></div>";
+  }).join("") + "</section>" : "");
   h += sec(tr("ho.continue"), null, res.length ? cards(res, { slim: true }) : "");
   h += sec(tr("ho.cats"), null, '<div class="catgrid">' + x.cats.map(function (c) {
-    var n = x.list.filter(function (e) { return e.cats.indexOf(c.id) !== -1; }).length;
-    return '<button class="catbox cat-' + esc(c.id) + '" data-act="hcat" data-v="' + esc(c.id) + '"><b>' + esc(c.name) + "</b><small>" + esc(c[WK.i18n.lang] || "") + "</small><i>" + n + "</i></button>";
+    var n = inCat(c.id, f.level).length || inCat(c.id, "").length;
+    return n ? '<button class="catbox cat-' + esc(c.id) + '" data-act="hcat" data-v="' + esc(c.id) + '"><b>' + esc(c.short || c.name) + "</b><i>" + n + "</i></button>" : "";
   }).join("") + "</div>");
-  var rec = x.list.filter(function (e) { return e.featured && statusOf(e.id) === "open"; });
-  // metto in evidenza un episodio per categoria, nell'ordine scelto: spazio, tecnologia, attualità, scienza
+  function fit(e) { return F.levelIn(e.level, F.GOAL) ? 0 : 1; }
+  var rec = x.list.filter(function (e) { return e.featured && statusOf(e.id) === "open"; }).sort(function (a, b) { return fit(a) - fit(b); });
+  // metto in evidenza un episodio per categoria, prima quelli adatti al livello obiettivo
   var used = {}, pick = [];
-  x.cats.forEach(function (c) { var f = rec.filter(function (e) { return !used[e.id] && e.cats[0] === c.id; })[0]; if (f) { used[f.id] = 1; pick.push(f); } });
+  x.cats.forEach(function (c) { var f = rec.filter(function (e) { return !used[e.id] && e.cats[0] === c.id; })[0]; if (f && pick.length < 5) { used[f.id] = 1; pick.push(f); } });
   rec.forEach(function (e) { if (pick.length < 5 && !used[e.id]) { used[e.id] = 1; pick.push(e); } });
-  h += sec(tr("ho.featured"), null, pick.length ? cards(pick) : "");
+  h += sec(tr("ho.featured"), null, pick.length ? cards(pick.sort(function (a, b) { return fit(a) - fit(b); })) : "");
   h += sec(tr("ho.latest"), ["entdecken", tr("ho.showall"), "hsub"], cards(x.list.slice().sort(function (a, b) { return (H().imp[b.id] || b).at - (H().imp[a.id] || a).at || byDate(a, b); }).slice(0, 4), { slim: true }));
-  if (x.news.length) h += sec(tr("ho.feednew"), ["feed", tr("ho.showall"), "hfeed"], cards(x.news.slice(0, 3), { slim: true, feed: true }));
+  var news = x.news.filter(function (e) { return !day[e.id] && !fit(e); }).concat(x.news.filter(function (e) { return !day[e.id] && fit(e); })).slice(0, 3);
+  if (news.length) h += sec(tr("ho.feednew"), ["feed", tr("ho.showall"), "hfeed"], cards(news, { slim: true, feed: true }));
   var recent = (H().recent || []).map(get).filter(function (e) { return e && !e.hidden && e.src !== "live"; }).slice(0, 3);
   h += sec(tr("ho.recent"), ["gehoert", tr("ho.gehoert"), "hsub"], recent.length ? cards(recent, { slim: true }) : "");
-  h += sec("Favoriten", ["favoriten", tr("ho.showall"), "hsub"], '<div class="statgrid" style="margin:0">' + statBox(Object.keys(H().fav).length, tr("ho.x.fav"), "hoeren/favoriten") + statBox(numbers().words, tr("ho.x.words"), "hoeren/wortschatz") + statBox(numbers().quiz, tr("ho.x.quiz")) + "</div>");
-  h += sec(tr("ho.stats"), null, statsHtml(false));
+  h += sec(tr("ho.stats"), null, statsHtml());
   h += '<button class="rowlink" data-act="go" data-v="hoeren/pods"><span>' + tr("ho.pods") + "</span><small>" + tr("set.pods.h") + "</small></button>";
   return h + '<p class="setnote">' + tr("ho.stream") + "</p>";
 }
 
 /* ---- Entdecken: ricerca e filtri ---- */
-var f = { q: "", cat: "", level: "", dur: "", status: "", pod: "", sort: "new", src: "cat" }, limit = 24;
+function blank(src) { return { q: "", cats: [], level: F.GOAL, dur: "", status: "", pod: "", sort: "new", src: src || "cat", open: !!(f && f.open) }; }
+var f = blank(), limit = 24;
+function inCat(id, level) { return index().list.filter(function (e) { return e.cats.indexOf(id) !== -1 && F.levelIn(e.level, level); }); }
 var DUR = { d1: [0, 600], d2: [600, 1200.01], d3: [1200.01, 2400.01], d4: [2400.01, 1e9] };
 var SORT = { "new": byDate, old: function (a, b) { return !a.date || !b.date ? byDate(a, b) : -byDate(a, b); }, short: function (a, b) { return (a.dur || 1e9) - (b.dur || 1e9); }, long: function (a, b) { return (b.dur || 0) - (a.dur || 0); }, az: function (a, b) { return a.title.replace(/^\W+/, "").localeCompare(b.title.replace(/^\W+/, ""), "de"); } };
 function found() {
   var q = WK.fold(f.q);
   return (f.src === "feed" ? index().news : index().list).filter(function (e) {
-    if (f.cat && e.cats.indexOf(f.cat) === -1) return false;
-    if (f.level && e.level !== f.level) return false;
+    if (f.cats.length && !f.cats.some(function (c) { return e.cats.indexOf(c) !== -1; })) return false;
+    if (!F.levelIn(e.level, f.level)) return false;
     if (f.pod && e.pod !== f.pod) return false;
     if (f.dur && !(e.dur && e.dur >= DUR[f.dur][0] && e.dur < DUR[f.dur][1])) return false;
     if (f.status === "fav" ? !H().fav[e.id] : f.status && statusOf(e.id) !== f.status) return false;
     return !q || WK.fold([e.title, e.podTitle, e.desc, e.it, e.de, e.cats.map(catName).join(" ")].join(" ")).indexOf(q) !== -1;
   }).sort(SORT[f.sort]);
 }
-function filterCount() { return ["level", "dur", "status", "pod"].filter(function (k) { return f[k]; }).length; }
+function filterCount() { return ["dur", "status", "pod"].filter(function (k) { return f[k]; }).length; }
 function listHtml() {
   var list = found(), n = filterCount();
-  return '<div class="resultline"><span>' + tr("ho.n", { n: list.length }) + '</span><button class="linkbtn" data-act="hfilter">' + tr("lx.order", { x: tr("ho.o." + f.sort) }) + "</button></div>" +
+  return '<div class="resultline"><span aria-live="polite">' + tr("ho.n", { n: list.length }) + " · " + F.levelText(f.level) + '</span><button class="linkbtn" data-act="hfilter">' + tr("lx.order", { x: tr("ho.o." + f.sort) }) + "</button></div>" +
     (list.length ? cards(list.slice(0, limit), { feed: f.src === "feed" }) + (list.length > limit ? '<button class="btn ghost block" style="margin-top:10px" data-act="hmore">' + tr("le.more") + "</button>" : "")
-      : '<div class="empty"><strong>' + tr("ho.none") + "</strong><p>" + tr("ho.none.p") + "</p>" + (n || f.q || f.cat ? '<button class="btn ghost" data-act="hreset">' + tr("lx.reset") + "</button>" : "") + "</div>");
+      : '<div class="empty"><strong>' + tr("ho.none") + "</strong><p>" + tr("ho.none.p") + "</p>" + (n || f.q || f.cats.length || f.level !== F.GOAL ? '<button class="btn" data-act="hreset">' + tr("fl.reset") + "</button>" : '<button class="btn ghost" data-act="hlev" data-v="">' + tr("fl.showall") + "</button>") + "</div>");
 }
 function viewEntdecken() {
   var x = index(), n = filterCount();
   var h = head("entdecken") + '<div class="searchrow"><label class="search">' + icons.search + '<input id="hSearch" type="search" enterkeyhint="search" value="' + esc(f.q) + '" placeholder="' + tr("ho.search") + '" aria-label="' + tr("ho.search") + '" /></label>' +
     '<button class="iconbtn' + (n ? " on" : "") + '" style="height:var(--tap)" data-act="hfilter">' + (n ? tr("ho.filter.n", { n: n }) : tr("ho.filter")) + "</button></div>";
-  h += '<div class="chiprow" role="group">' + '<button class="chip ' + (!f.cat ? "on" : "") + '" data-act="hsetcat" data-v="">' + tr("ho.allcats") + "</button>" + x.cats.map(function (c) {
-    return '<button class="chip ' + (f.cat === c.id ? "on" : "") + '" data-act="hsetcat" data-v="' + esc(c.id) + '">' + esc(c.name) + "</button>";
-  }).join("") + "</div>";
-  h += '<div class="seg two" role="tablist" style="margin-top:12px">' + [["cat", tr("ho.catalog"), x.list.length], ["feed", tr("ho.feednew"), x.news.length]].map(function (o) {
+  h += '<div class="seg two" role="tablist" style="margin:12px 0 0">' + [["cat", tr("ho.catalog"), x.list.length], ["feed", tr("ho.feednew"), x.news.length]].map(function (o) {
     return '<button role="tab" aria-selected="' + (f.src === o[0]) + '" class="' + (f.src === o[0] ? "on" : "") + '" data-act="hsrc" data-v="' + o[0] + '">' + o[1] + " · " + o[2] + "</button>";
   }).join("") + "</div>";
+  // solo le categorie che hanno episodi in questo elenco
+  var pool = f.src === "feed" ? x.news : x.list, cats = x.cats.filter(function (c) { return f.cats.indexOf(c.id) !== -1 || pool.some(function (e) { return e.cats.indexOf(c.id) !== -1; }); }).map(function (c) { return { id: c.id, name: c.short || c.name }; });
+  h += '<div class="filters">' + F.levelBar("hlev", f.level) + F.chips(cats, f.cats, { act: "hsetcat", more: "hcats", open: f.open, label: tr("fl.cat") }) + "</div>";
   return h + '<div id="hList">' + listHtml() + "</div>";
 }
 document.addEventListener("input", function (e) { if (e.target.id === "hSearch") { f.q = e.target.value; limit = 24; el("hList").innerHTML = listHtml(); ui(); } });
@@ -532,7 +541,6 @@ function openFilter() {
   var any = [["", tr("ho.f.any")]];
   var h = '<span id="hfMark" class="sr"></span>' + WK.sheetHead(tr("ho.filter"));
   h += group("sort", tr("ho.f.sort"), Object.keys(SORT).map(function (k) { return [k, tr("ho.o." + k)]; }));
-  h += group("level", tr("ho.f.level"), any.concat(LEVELS.slice(1).map(function (l) { return [l, l]; })));
   h += group("dur", tr("ho.f.dur"), any.concat(Object.keys(DUR).map(function (k) { return [k, tr("ho." + k)]; })));
   h += group("status", tr("ho.f.status"), any.concat(["open", "part", "heard", "fav"].map(function (k) { return [k, tr("ho.s." + k)]; })));
   h += group("pod", tr("ho.f.pod"), any.concat(index().pods.filter(function (p) { return !p.hidden && !p.live; }).map(function (p) { return [p.id, p.title]; })));
@@ -543,12 +551,15 @@ function refilter() { limit = 24; if (WK.sheet()) openFilter(); WK.render(true);
 Object.assign(A, {
   hfilter: openFilter,
   hset: function (v, k) { f[k] = v; refilter(); },
-  hsetcat: function (v) { f.cat = v; refilter(); },
+  hlev: function (v) { f.level = v; limit = 24; F.redraw("hlev", v); },
+  hsetcat: function (v) { F.toggle(f.cats, v); limit = 24; F.redraw("hsetcat", v); },
+  hcats: function () { f.open = !f.open; F.redraw("hcats"); },
   hsrc: function (v) { f.src = v; refilter(); },
-  hreset: function () { f = { q: "", cat: "", level: "", dur: "", status: "", pod: "", sort: "new", src: f.src }; refilter(); },
+  hreset: function () { f = blank(f.src); refilter(); },
   hmore: function () { limit += 24; WK.render(true); },
-  hcat: function (v) { f = { q: "", cat: v, level: "", dur: "", status: "", pod: "", sort: "new", src: "cat" }; WK.go("hoeren/entdecken"); },
-  hfeed: function () { f = { q: "", cat: "", level: "", dur: "", status: "", pod: "", sort: "new", src: "feed" }; WK.go("hoeren/entdecken"); }
+  // scorciatoia dalla panoramica: tengo il livello scelto, a meno che lì quella categoria sia vuota
+  hcat: function (v) { var l = f.level; f = blank("cat"); f.cats = [v]; f.level = inCat(v, l).length ? l : ""; limit = 24; WK.go("hoeren/entdecken"); },
+  hfeed: function () { var l = f.level; f = blank("feed"); f.level = l; limit = 24; WK.go("hoeren/entdecken"); }
 });
 
 function viewFavoriten() {
@@ -649,7 +660,11 @@ function viewEp(id) {
 
   // parole
   var mine = hoerenWords().filter(function (w) { return w.srcs.some(function (s) { return s.ep === id; }); });
-  h += '<section class="panel"><h3>' + tr("ho.wortschatz") + '</h3><button class="btn block" data-act="hword" data-v="" data-id="' + sid + '">' + tr("ho.word") + "</button>";
+  h += '<section class="panel"><h3>' + tr("ho.wortschatz") + '</h3><button class="btn block" data-act="hword" data-v="" data-id="' + sid + '">' + tr("ho.word") + '</button><div class="subh">' + tr("sm.h") + '</div><p class="setnote" style="margin-top:0">' + tr("sm.h.ho") + "</p>" + WK.capBar(function () {
+    var s = { k: "hoeren", ep: id, title: e.title, pod: e.podTitle };
+    if (P.id === id && P.a && P.a.currentTime > 1) s.t = Math.round(P.a.currentTime);
+    return s;
+  });
   if ((e.words || []).length) h += '<div class="subh">' + tr("ho.words") + '</div><p class="setnote" style="margin-top:0">' + tr("ho.words.h") + "</p>" + e.words.map(function (w, i) { return wordRow(w, i, e); }).join("");
   if (mine.length) h += '<div class="subh">' + tr("ho.words.mine") + "</div>" + mine.map(function (w) { return '<div class="wordrow" style="--g:' + WK.genderVar(w) + '"><span><b>' + esc(WK.headword(w)) + "</b><small>" + esc(w.italian) + "</small></span></div>"; }).join("") + '<button class="btn ghost block" style="margin-top:10px" data-act="hrev" data-v="' + sid + '">' + tr("ho.words.rev") + "</button>";
   h += "</section>";
@@ -846,7 +861,7 @@ function viewPod(id) {
   return h;
 }
 function field(id, label, val, type, attrs) { return '<div class="field"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + (type || "text") + '" value="' + esc(val || "") + '" ' + (attrs || "") + " /></div>"; }
-function levelPick(id, val) { return '<div class="field"><label for="' + id + '">' + tr("ho.ef.level") + '</label><select id="' + id + '">' + LEVELS.map(function (l) { return "<option" + (l === val ? " selected" : "") + ">" + l + "</option>"; }).join("") + "</select></div>"; }
+function levelPick(id, val) { return '<div class="field"><label for="' + id + '">' + tr("ho.ef.level") + '</label><select id="' + id + '">' + (val && LEVELS.indexOf(val) === -1 ? [val] : []).concat(LEVELS).map(function (l) { return "<option" + (l === val ? " selected" : "") + ">" + l + "</option>"; }).join("") + "</select></div>"; }
 var draftCats = [];
 function catPick() {
   return '<div class="field"><label>' + tr("ho.ef.cats") + '</label><div class="pickrow" id="catPick">' + index().cats.map(function (c) { return '<button type="button" class="pick ' + (draftCats.indexOf(c.id) !== -1 ? "on" : "") + '" data-act="hdcat" data-v="' + esc(c.id) + '">' + esc(c.name) + "</button>"; }).join("") +
@@ -986,10 +1001,8 @@ WK.leave.hoeren = function (to) {
 WK.hoerenUi = ui;
 WK.badge.hoeren = function () { return freshNews().length; };
 WK.home.hoeren = function () {
-  var res = resumable()[0], n = freshNews(), x = index();
-  if (res) return { badge: tr("home.openbadge"), item: { label: tr("home.resume"), title: res.title, sub: res.podTitle + " · " + WK.fmtClock(H().pos[res.id].t) + " / " + WK.fmtClock(H().pos[res.id].d || res.dur), v: "hoeren/ep/" + res.id } };
-  var top = n[0] || x.list.filter(function (e) { return e.featured && statusOf(e.id) === "open"; })[0];
-  return { badge: n.length ? tr("home.badge", { n: n.length > 20 ? "20+" : n.length }) : "", item: top ? { label: n[0] ? tr("home.newone") : tr("ho.featured"), title: top.title, sub: top.podTitle + " · " + fmtDur(top.dur), v: "hoeren/ep/" + top.id } : null };
+  var e = resumable()[0], p = e && H().pos[e.id];
+  return e ? { title: e.title, at: p.at || 0, v: "hoeren/ep/" + e.id } : null;
 };
 WK._hoeren = { index: index, get: get, pctOf: pctOf, addRange: addRange, parseFeed: parseFeed, embedOf: embedOf, P: P, dirty: dirty };
 
