@@ -53,7 +53,7 @@ Le app aperte da `localhost` o `127.0.0.1`, sulle porte 8765, 8766, 8767 o 8080,
 
 ## La copia del Wortschatzkasten
 
-Sta su <https://davidez-source.github.io/wortschatzkasten/>. È l'app della classe con in più la sincronizzazione. Legge le parole dal sito della classe, senza scriverci. Non ha le notifiche, perché quel server accetta solo il sito della classe.
+Sta su <https://davidez-source.github.io/wortschatzkasten/>. È l'app della classe con in più la sincronizzazione. Legge le parole dal sito della classe, senza scriverci. Le notifiche passano dallo stesso server di Deutschkasten (`push/GUIDA-NOTIFICHE.md`), perché quello della classe accetta solo il sito della classe.
 
 ## Se un giorno la vuole anche l'app della classe
 

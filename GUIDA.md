@@ -113,7 +113,7 @@ Il file di backup ora contiene anche Lesen, Hören, Schreiben, Sprechen e gramma
 
 ## Notifiche
 
-Per ora non partono: hanno bisogno di un server che le spedisca, e quello del Wortschatzkasten appartiene all'altra app. Quando ne avrai uno tuo, scrivi il suo indirizzo in `PUSH_SERVER_URL` e la chiave pubblica in `VAPID_PUBLIC_KEY`, in `index.html`.
+Promemoria ogni giorno all'ora che scegli: Impostazioni → Notifiche programmate. Le spedisce un server in comune con la copia del Wortschatzkasten, separato da quello della classe. Come funziona e come si aggiorna: `push/GUIDA-NOTIFICHE.md`.
 
 ## Da rivedere con chi insegna
 

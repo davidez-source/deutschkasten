@@ -1,6 +1,6 @@
 /* Deutschkasten — service worker: cache dell'app + notifiche */
 
-const CACHE_NAME = "deutschkasten-shell-v3";
+const CACHE_NAME = "deutschkasten-shell-v4";
 const SHELL_FILES = [
   "./index.html", "./modules.css", "./manifest.json", "./icon-192.png", "./icon-512.png",
   "./js/i18n.js", "./js/sync.js", "./js/filter.js", "./js/sammlung.js", "./js/home.js", "./js/grammatik.js", "./js/hoeren.js", "./js/lesen.js", "./js/pruefung.js",
@@ -208,6 +208,7 @@ async function handlePush(event) {
     icon: "icon-192.png",
     badge: "icon-192.png",
     tag: data.id || "dk",
+    renotify: true,                    // suona anche se quella di ieri è ancora nella tendina
     data: { url: "#ripasso" },
   });
 }

@@ -1072,11 +1072,11 @@ var LS = {
   raccolta: "dk_raccolta"
 };
 
-// --- notifiche programmate ---
-// Indirizzo del server notifiche (Cloudflare Worker). Finché è vuoto la sezione Notifiche spiega cosa manca.
-var PUSH_SERVER_URL = "";
+// --- notifiche programmate (vedi push/GUIDA-NOTIFICHE.md) ---
+// Indirizzo del server notifiche (push/worker.js). Sul computer si prova con un server locale.
+var PUSH_SERVER_URL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://" + location.hostname + ":8791" : "https://kasten-push.davide-zuccolo09.workers.dev";
 // Chiave pubblica VAPID (la coppia privata sta solo sul server).
-var VAPID_PUBLIC_KEY = "";
+var VAPID_PUBLIC_KEY = "BK-L2LQrnGymN21YHaRhJqtXhiO-Snry9pN2OtDA8tUmsYCXv0DA-N_ucKGD9MF1ri4XKQp2DhMkvBl-5Tqq4wY";
 var MAX_REMINDERS = 8;
 // Indirizzo del server di sincronizzazione (vedi sync/GUIDA-SYNC.md). Finché è vuoto la voce «Sincronizzazione» non compare.
 var SYNC_URL = "https://kasten-sync.davide-zuccolo09.workers.dev";
@@ -3424,9 +3424,9 @@ function b64uToUint8(s) {
 function pushPost(path, body) {
   return fetch(PUSH_SERVER_URL.replace(/\/+$/, "") + path, {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
-  }).then(function (r) {
+  }).catch(function () { throw new Error(tr("nt.e_net")); }).then(function (r) {
     return r.json().catch(function () { return {}; }).then(function (j) {
-      if (!r.ok) throw new Error(j.error || (tr("ok.error") + " " + r.status));
+      if (!r.ok) throw new Error(tr(j.error === "wait" ? "nt.e_wait" : "nt.e_srv"));
       return j;
     });
   });
@@ -3456,9 +3456,10 @@ function notifReady() {
 }
 function notifSummary() {
   var n = store.notif;
-  if (!n.reminders.length) return n.enabled ? tr("nt.none") : tr("nt.off");
+  if (!notifReady()) return tr("nt.off");
+  if (!n.reminders.length) return tr("nt.none");
   var on = n.reminders.filter(function (r) { return r.on !== false; }).length;
-  return n.enabled ? tr("nt.n", { n: on }) : tr("nt.off");
+  return tr("nt.n", { n: on });
 }
 function notifProblem() {
   if (!pushSupported()) {
@@ -3478,7 +3479,7 @@ function openNotifs() {
   h += '<p class="notif-intro">' + tr("nt.intro") + '</p>';
   if (prob) {
     h += '<div class="notif-note">' + esc(prob) + "</div>";
-  } else if (!n.enabled) {
+  } else if (!notifReady()) {          // spente, oppure permesso tolto dal telefono
     h += '<button class="btn block" data-act="notifenable" style="margin-bottom:12px">' + tr("nt.enable") + '</button>';
   } else {
     h += '<div class="notif-on"><span>' + tr("nt.on") + "<small>" + tr("nt.here") + '</small></span><span style="display:flex;gap:6px">' +
@@ -3534,6 +3535,7 @@ Object.assign(ACTIONS, {
     // il permesso va chiesto subito dopo il tocco (iPhone lo richiede)
     Notification.requestPermission().then(function (perm) {
       if (perm !== "granted") { toast(tr("nt.noperm")); openNotifs(); return; }
+      toast(tr("nt.wait"));
       store.notif.enabled = true; save("notif");
       return syncNotifs().then(function () { toast(tr("nt.enabled")); openNotifs(); });
     }).catch(function (err) {

@@ -1,0 +1,17 @@
+# Server delle notifiche. Per aggiornarlo, da questa cartella: npx wrangler deploy
+name = "kasten-push"
+main = "worker.js"
+compatibility_date = "2026-05-01"
+workers_dev = true
+
+[vars]
+VAPID_PUBLIC_KEY = "BK-L2LQrnGymN21YHaRhJqtXhiO-Snry9pN2OtDA8tUmsYCXv0DA-N_ucKGD9MF1ri4XKQp2DhMkvBl-5Tqq4wY"
+
+# ogni minuto guarda quali promemoria spedire
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kasten-push"
+database_id = "a1b5fd95-12e0-40d1-8898-53be2a2450e2"
