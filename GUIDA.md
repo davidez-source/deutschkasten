@@ -21,7 +21,7 @@ Lancialo dalla cartella del progetto, aspetta la scritta «Serving HTTP» (può 
 | File | Contenuto |
 |---|---|
 | `index.html` | base dell'app: lessico, ripasso, quiz, progressi, impostazioni, backup, temi |
-| `js/home.js` | schermata Start |
+| `js/home.js` | schermata Start: la frase, i sei verbi e che cosa propone ognuno |
 | `js/lesen.js`, `js/hoeren.js` | Lesen (con il lettore) e Hören |
 | `js/filter.js` | filtri di Lesen e Hören: livello e chip |
 | `js/sammlung.js` | raccolta di parole e frasi, richiesta per l'IA, importazione |
@@ -29,7 +29,8 @@ Lancialo dalla cartella del progetto, aspetta la scritta «Serving HTTP» (può 
 | `js/grammatik.js` | corso di grammatica: lezioni, prove di unità, ripasso misto |
 | `js/sync.js`, `sync/` | sincronizzazione con il Wortschatzkasten: parte nell'app, server e guida |
 | `js/i18n.js` | tutti i testi dell'interfaccia, in italiano e tedesco |
-| `modules.css` | aspetto dei moduli e colori delle cinque sezioni (`--c-lesen`, `--t-lesen` …) |
+| `modules.css` | aspetto dei moduli, colori delle cinque sezioni (`--c-lesen`, `--t-lesen` …) e dei sei verbi di Start (`--sz-bg` …, chiari e scuri) |
+| `fonts/` | Gloock, il carattere della frase su Start (© The Gloock Project Authors, licenza SIL OFL 1.1) |
 | `vocab-data.json` | parole della classe: le aggiorna l'automatismo, si possono correggere anche a mano |
 | `tools/vocab-klasse.json` | promemoria dell'automatismo delle parole: non modificarlo a mano |
 | `data/aufgaben.json` | tracce di Schreiben e Sprechen |

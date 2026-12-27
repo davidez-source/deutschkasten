@@ -635,6 +635,14 @@ Object.assign(A, {
   function fresh() { return tasks(skill).filter(function (t) { return !t.own && !S().seen[t.id]; }); }
   function open() { return Object.keys(drafts(skill)).map(function (k) { return { u: unit(skill, k), d: drafts(skill)[k] }; }).filter(function (x) { return x.u; }).sort(function (a, b) { return b.d.at - a.d.at; })[0]; }
   WK.badge[skill] = function () { return fresh().length; };
+  // le proposte per Start: prima le tracce nuove, poi quelle mai svolte, poi le altre
+  WK.pick[skill] = function () {
+    function rank(t) { return !t.own && !S().seen[t.id] ? 0 : runsOf(skill, t.id).length ? 2 : 1; }
+    return tasks(skill).map(function (t, i) { return { t: t, r: rank(t) * 1e4 + i }; }).sort(function (a, b) { return a.r - b.r; }).map(function (x) {
+      var t = x.t, o = skill === "schreiben" ? (t.type === 2 ? ["einen", "Beitrag"] : null) : t.type === 1 ? ["über", "einen", "Plan"] : null;
+      return { title: t.title, sub: ["Aufgabe " + t.type, t.min ? tr("pf.min", { n: t.min }) : "", skill === "schreiben" && t.words ? tr("pf.words", { n: t.words }) : ""].filter(Boolean).join(" · "), o: o, v: skill + "/t/" + t.id };
+    });
+  };
   WK.home[skill] = function () {
     var o = open();
     return o ? { title: o.u.title, at: +new Date(o.d.at) || 0, v: skill + "/t/" + o.u.key } : null;

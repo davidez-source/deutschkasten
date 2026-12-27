@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#EBEDEF" media="(prefers-color-scheme: light)" />
 <meta name="description" content="Il lessico di tedesco, sempre in tasca: schede, ripasso a intervalli ed esercizi." />
 <link rel="manifest" href="manifest.json" />
+<link rel="preload" href="fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="icon" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -2156,6 +2157,7 @@ function applyTheme() {
   var th = THEMES.filter(function (t) { return t.id === resolved; })[0], root = document.documentElement.style;
   root.setProperty("--accent", th.swatch[1]);
   root.setProperty("--accent-ink", lum(th.swatch[1]) > 0.195 ? "#101418" : "#FFFFFF");
+  document.documentElement.classList.toggle("isdark", lum(th.swatch[0]) < 0.195);   // la frase di Start ha colori più scuri
   paintChrome();
 }
 function lum(hex) {
@@ -2201,14 +2203,14 @@ function renderTabs() {
 }
 function safeCall(f, a) { if (!f) return null; try { return f(a); } catch (e) { console.error(e); return null; } }
 
-// opts: back (freccia indietro, già attiva fuori dalle pagine principali) · left (html al posto della freccia)
+// opts: back (freccia indietro, già attiva fuori dalle pagine principali) · left (html al posto della freccia) · actions (html prima di ⋯)
 function topbar(title, sub, opts) {
   opts = opts || {};
   var back = opts.back === undefined ? !!state.r || TABS.concat(AREA).indexOf(state.tab) === -1 : opts.back;
   return '<header class="topbar" id="topbar">' +
     (opts.left || (back ? '<button class="iconbtn round" data-act="back" aria-label="' + tr("ok.back") + '">' + icons.back + "</button>" : "")) +
     '<div class="brand"><h1>' + esc(title) + "</h1>" + (sub ? "<p>" + esc(sub) + "</p>" : "") + "</div>" +
-    '<div class="topbar-actions">' +
+    '<div class="topbar-actions">' + (opts.actions || "") +
       '<button class="iconbtn" data-act="settings" aria-label="' + tr("set.title") + '">⋯</button>' +
     "</div></header>" + bkBannerHtml() + retBannerHtml();
 }
@@ -3777,14 +3779,14 @@ document.addEventListener("pointerdown", function (e) { if (e.target.closest && 
 
 var WK = window.WK = {
   // i moduli riempiono questi elenchi
-  views: {}, after: {}, leave: {}, badge: {}, home: {}, merge: {}, normalize: {}, busy: [], still: [], stats: [], onWipe: [],
+  views: {}, after: {}, leave: {}, badge: {}, home: {}, pick: {}, merge: {}, normalize: {}, busy: [], still: [], stats: [], onWipe: [],
   // strumenti condivisi
   $: $, el: el, esc: esc, tr: tr, tp: tp, i18n: I18N, icons: icons, svg: SVG, db: db, store: store, state: state, save: save, lsGet: lsGet, lsSet: lsSet,
   today: today, addDays: addDays, fold: fold, shuffle: shuffle, sample: sample, fmtTime: fmtTime, fmtClock: fmtClock, fmtCompact: fmtCompact, speak: speak,
   mergeDayMax: mergeDayMax, clone: clone, need: need, insertAt: insertAt, loadData: loadData, data: dataFiles, copyText: copyText,
   allItems: allItems, allTopics: allTopics, srsOf: srsOf, isNew: isNew, dueItems: dueItems, headword: headword, genderVar: genderVar, entryHtml: entryHtml,
   findDuplicate: findDuplicate, lemma: lemma, unseenFirst: unseenFirst, startSession: startSession, openForm: openForm, addWords: addWords, markStreakActivity: markStreakActivity,
-  render: render, softRender: softRender, go: go, back: goBack, topbar: topbar, renderTabs: renderTabs, toast: toast, swRow: swRow, pickBtn: pickBtn,
+  render: render, softRender: softRender, paintChrome: paintChrome, go: go, back: goBack, topbar: topbar, renderTabs: renderTabs, toast: toast, swRow: swRow, pickBtn: pickBtn,
   openSheet: openSheet, closeSheet: closeSheet, sheetHead: sheetHead, sheet: function () { return sheetEl; }, openSettings: openSettings, flameHtml: flameHtml,
   ACTIONS: ACTIONS
 };

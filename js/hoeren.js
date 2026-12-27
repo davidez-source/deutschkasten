@@ -1000,6 +1000,13 @@ WK.leave.hoeren = function (to) {
 });
 WK.hoerenUi = ui;
 WK.badge.hoeren = function () { return freshNews().length; };
+// le proposte per Start: prima le novità, poi gli altri episodi non ancora ascoltati che si sentono dentro l'app
+WK.pick.hoeren = function () {
+  var x = index(), seen = {};
+  return freshNews().concat(x.list, x.news).filter(function (e) {
+    return !seen[e.id] && (seen[e.id] = 1) && statusOf(e.id) !== "heard" && F.levelIn(e.level, F.GOAL) && (e.audio || embedOf(e.url));
+  }).slice(0, 12).map(function (e) { return { title: e.title, sub: [e.podTitle, fmtDur(e.dur)].filter(Boolean).join(" · "), v: "hoeren/ep/" + e.id }; });
+};
 WK.home.hoeren = function () {
   var e = resumable()[0], p = e && H().pos[e.id];
   return e ? { title: e.title, at: p.at || 0, v: "hoeren/ep/" + e.id } : null;

@@ -230,6 +230,10 @@ Object.assign(A, {
   ldel: function (v, id) { if (delAsk !== id) delAsk = id; else { S().own = S().own.filter(function (o) { return o.id !== id; }); delete S().read[id]; delAsk = null; save(); } WK.render(true); }
 });
 
+// le proposte per Start: gli articoli non letti, nell'ordine dell'elenco
+WK.pick.lesen = function () {
+  return mix(feedItems().filter(function (a) { return !S().read[a.id] && F.levelIn(a.level, F.GOAL); })).slice(0, 12).map(function (a) { return { title: a.title, sub: a.src, v: "lesen/read/" + a.id }; });
+};
 // il numero su Start conta solo le novità adatte al livello obiettivo
 WK.badge.lesen = function () { return feedItems().filter(function (a) { return isNew(a) && F.levelIn(a.level, F.GOAL); }).length; };
 Promise.all([WK.loadData("lesen"), WK.loadData("lesen-feed"), WK.loadData("hoeren")]).then(function () { WK.softRender(); });
