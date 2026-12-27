@@ -1,6 +1,7 @@
-name: Aggiorna podcast e articoli
+name: Aggiorna podcast, articoli e parole
 
-# Legge i feed RSS e salva titoli, anteprime e link in data/*-feed.json.
+# Legge i feed RSS e salva titoli, anteprime e link in data/*-feed.json;
+# poi copia in vocab-data.json le parole nuove del Wortschatzkasten della classe (solo lettura).
 # Parte da sola quattro volte al giorno; si può lanciare a mano dalla scheda Actions.
 on:
   schedule:
@@ -22,12 +23,14 @@ jobs:
       - uses: actions/checkout@v6
       - name: Leggi i feed
         run: python3 tools/update_feeds.py
+      - name: Leggi le parole della classe
+        run: python3 tools/update_vocab.py
       - name: Salva se ci sono novità
         run: |
-          git add data/hoeren-feed.json data/lesen-feed.json
+          git add data/hoeren-feed.json data/lesen-feed.json vocab-data.json tools/vocab-klasse.json
           if git diff --cached --quiet; then echo "Nessuna novità"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Aggiorna podcast e articoli"
+          git commit -m "Aggiorna podcast, articoli e parole"
           git pull --rebase
           git push

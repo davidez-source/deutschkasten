@@ -2,18 +2,20 @@
    Deutschkasten — stile di Start, Hören, Lesen, Schreiben, Sprechen.
    Usa solo le variabili dei temi definite in index.html: ogni tema vale anche qui.
 ----------------------------------------------------------------*/
-/* Ogni sezione ha il suo colore, uguale in tutti i temi: Lesen blu, Hören viola, Sprechen giallo, Schreiben rosso.
+/* Ogni sezione ha il suo colore, uguale in tutti i temi: Wörter verde, Lesen blu, Hören viola, Sprechen giallo, Schreiben rosso.
    --c-… serve per testi e icone (leggibile sullo sfondo), --t-… per le tinte leggere. */
 html {
   --bg0: var(--bg); --wash: 7%;
   --c-start: var(--ink);
+  --c-woerter: #0B6E4B; --t-woerter: #17A673;
   --c-lesen: #1D5BCB; --c-hoeren: #7440C4; --c-sprechen: #8F6200; --c-schreiben: #C22F2F;
   --t-lesen: #2F7BF0; --t-hoeren: #8C54EE; --t-sprechen: #F4BC10; --t-schreiben: #EC4040;
 }
 html:is([data-theme="dark"], [data-theme="notte"], [data-theme="oceano"], [data-theme="ametista"], [data-theme="cacao"], [data-theme="prugna"], [data-theme="crepuscolo"]) {
   --wash: 9%;
-  --c-lesen: #82B2FF; --c-hoeren: #C6A4FF; --c-sprechen: #F3CC55; --c-schreiben: #FF9187;
+  --c-woerter: #6BD8A9; --c-lesen: #82B2FF; --c-hoeren: #C6A4FF; --c-sprechen: #F3CC55; --c-schreiben: #FF9187;
 }
+body:is([data-page^="lessico"], [data-page^="ripasso"], [data-page^="uebungen"], [data-page^="progressi"], [data-page^="quiz"], [data-page^="grammatik"], [data-page^="sammlung"]) { --c: var(--c-woerter); --t: var(--t-woerter); --bg: color-mix(in srgb, var(--t) var(--wash), var(--bg0)); }
 body[data-page^="lesen"] { --c: var(--c-lesen); --t: var(--t-lesen); }
 body[data-page^="hoeren"] { --c: var(--c-hoeren); --t: var(--t-hoeren); }
 body[data-page^="sprechen"] { --c: var(--c-sprechen); --t: var(--t-sprechen); }
@@ -33,7 +35,7 @@ a.btn svg, .btn svg { width: 17px; height: 17px; stroke: currentColor; fill: non
 .brand h1, .brand p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body[data-page^="start"] .brand h1 { white-space: normal; }
 
-/* --- barra in basso a cinque voci --- */
+/* --- barra in basso a sei voci --- */
 .tab svg { padding: 3px 13px; margin: -3px 0; width: 47px; height: 27px; border-radius: 14px; box-sizing: border-box; transition: background .2s; }
 .tab[aria-selected="true"] svg { color: var(--c, var(--ink)); background: color-mix(in srgb, var(--t, var(--ink-3)) 17%, transparent); }
 .tab .badge.dot { min-width: 9px; width: 9px; height: 9px; padding: 0; background: var(--c); border-radius: 50%; }
@@ -105,7 +107,13 @@ body[data-page="start"] .topbar { flex: none; align-items: center; }
 .moditem small { display: block; font-size: 12.5px; color: var(--ink-2); margin-top: 1px; }
 
 /* --- elenchi di righe (esercizi, schede, podcast, tracce) --- */
-.seg.two { grid-template-columns: 1fr 1fr; margin: 4px 0 12px; }
+.seg.area { margin: 4px 0 12px; } .seg.area button { min-height: 40px; }
+@media (max-width: 359px) { .seg.area { gap: 2px; } .seg.area button { font-size: 11.5px; padding: 8px 0; } }
+.movecard { display: flex; align-items: stretch; margin: 0 0 12px; border: 1px solid color-mix(in srgb, var(--t) 42%, var(--line)); border-radius: 12px; background: color-mix(in srgb, var(--t) 11%, var(--surface)); }
+.movecard button { border: 0; background: none; color: inherit; font: inherit; text-align: left; min-height: var(--tap); padding: 10px 0 11px 13px; flex: 1; min-width: 0; }
+.movecard b { display: block; font-size: 14.5px; line-height: 1.3; } .movecard small { display: block; font-size: 12.5px; line-height: 1.35; color: var(--ink-2); margin-top: 2px; }
+.movecard .movex { flex: none; width: var(--tap); padding: 0; text-align: center; color: var(--ink-2); }
+.movesteps { margin: 0 0 12px; padding-left: 22px; line-height: 1.45; font-size: 15px; } .movesteps li { margin: 0 0 10px; padding-left: 4px; }
 .seg.three { grid-template-columns: repeat(3, 1fr); }
 .exlist { display: flex; flex-direction: column; gap: 9px; }
 .exrow { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; text-align: left; min-height: 60px; }
@@ -426,3 +434,5 @@ body[data-page="schreiben room"] .tabbar { display: none; }
   .ephead .cover { width: 116px; height: 116px; }
 }
 @media (max-width: 380px) { .cmp.text { grid-template-columns: 1fr; } .tab span:last-child { font-size: 10px; } }
+/* sugli schermi bassi la scheda del ripasso si accorcia, così i tre voti restano visibili */
+@media (max-height: 640px) { body[data-page^="ripasso"] .face { min-height: 158px; padding: 16px 18px; } body[data-page^="ripasso"] .progressbar { margin: 10px 0 8px; } }

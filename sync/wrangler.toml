@@ -1,0 +1,10 @@
+# Server di sincronizzazione. Per aggiornarlo, da questa cartella: npx wrangler deploy
+name = "kasten-sync"
+main = "worker.js"
+compatibility_date = "2026-05-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kasten-sync"
+database_id = "4b61e42d-3b33-480f-b990-f73a996662b9"

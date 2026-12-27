@@ -202,7 +202,7 @@ var D = {
   "set.data": ["Lessico e dati", "Wortschatz und Daten"],
   "set.notif": ["Notifiche programmate", "Geplante Mitteilungen"],
   "set.update": ["Controlla aggiornamenti del lessico", "Wortschatz aktualisieren"],
-  "set.update.n": ["{n} parole di base", "{n} Wörter im Grundwortschatz"], "set.update.no": ["non scaricato", "nicht geladen"],
+  "set.update.n": ["{n} parole di classe", "{n} Wörter aus dem Kurs"], "set.update.no": ["non scaricato", "nicht geladen"],
   "set.export": ["Esporta un backup completo", "Vollständiges Backup exportieren"], "set.export.h": ["scegli sotto cosa includere", "unten wählst du, was hineinkommt"],
   "set.exportw": ["Esporta solo le parole aggiunte", "Nur eigene Wörter exportieren"],
   "set.exportw.n": ["{n} parola tua, senza progressi|{n} parole tue, senza progressi", "{n} eigenes Wort, ohne Fortschritt|{n} eigene Wörter, ohne Fortschritt"],
@@ -257,7 +257,7 @@ var D = {
   "lx.src": ["Da: {x}", "Aus: {x}"],
 
   /* ---- ripasso ---- */
-  "rv.title": ["Flashcards", "Karteikarten"], "rv.sub": ["Ripasso a intervalli crescenti", "Wiederholen in wachsenden Abständen"],
+  "rv.sub": ["Ripasso a intervalli crescenti", "Wiederholen in wachsenden Abständen"],
   "rv.due1": ["parole da ripassare oggi.", "Wörter heute zu wiederholen."], "rv.due2": ["Il momento giusto è adesso.", "Jetzt ist der richtige Moment."],
   "rv.free1": ["parole in scadenza oggi.", "Wörter heute fällig."], "rv.free2": ["Sei in pari: puoi allenarti lo stesso.", "Alles erledigt: Üben kannst du trotzdem."],
   "rv.start": ["Ripassa le {n} di oggi", "Die {n} von heute wiederholen"], "rv.never": ["mai viste", "nie gesehen"],
@@ -309,7 +309,7 @@ var D = {
   "ac.wipe.p": ["Spariscono le parole che hai aggiunto, le schede segnate, tutti i progressi, gli ascolti, i quiz, i testi scritti con le valutazioni, le note e i contenuti che hai aggiunto tu. Restano il lessico di base, il tuo nome e le impostazioni. Non si torna indietro: se ci tieni, esporta prima un backup.", "Gelöscht werden deine Wörter, Markierungen, der ganze Fortschritt, Gehörtes, Quiz, geschriebene Texte mit Bewertungen, Notizen und alles, was du selbst hinzugefügt hast. Es bleiben der Grundwortschatz, dein Name und die Einstellungen. Das lässt sich nicht rückgängig machen: Exportiere vorher ein Backup."],
   "ac.wipe.go": ["Cancella tutto", "Alles löschen"], "ac.wiped": ["Dati cancellati.", "Daten gelöscht."],
   "ac.auto": ["{n} parola nuova aggiunta al ripasso di oggi.|{n} parole nuove aggiunte al ripasso di oggi.", "{n} neues Wort für heute hinzugefügt.|{n} neue Wörter für heute hinzugefügt."],
-  "ac.vocab": ["{n} parola nuova dal lessico di base.|{n} parole nuove dal lessico di base.", "{n} neues Wort aus dem Grundwortschatz.|{n} neue Wörter aus dem Grundwortschatz."],
+  "ac.vocab": ["{n} parola nuova dalla classe.|{n} parole nuove dalla classe.", "{n} neues Wort aus dem Kurs.|{n} neue Wörter aus dem Kurs."],
   "ac.uptodate": ["Il lessico è già aggiornato.", "Der Wortschatz ist aktuell."], "ac.offline": ["Nessuna connessione: sto usando la copia salvata.", "Keine Verbindung: Ich nutze die gespeicherte Kopie."],
 
   /* ---- notifiche ---- */
@@ -522,6 +522,25 @@ var D = {
   "gr.weak": ["Da ripassare", "Zum Wiederholen"],
   "gr.wrong": ["{n} errore|{n} errori", "{n} Fehler|{n} Fehler"],
   "gr.from": ["Dalla lezione: {x}", "Aus der Lektion: {x}"],
+
+  /* ---- Wörter: il Wortschatzkasten dentro l'app ---- */
+  "tab.woerter": ["Wörter", "Wörter"],
+  "ar.cards": ["Ripasso", "Karten"],
+  "ar.prog": ["Progressi", "Fortschritt"],
+  "mv.q": ["Usavi il Wortschatzkasten?", "Hast du den Wortschatzkasten benutzt?"],
+  "mv.p": ["Porta qui progressi, parole tue e streak: d’ora in poi basta quest’app.", "Nimm Fortschritt, eigene Wörter und Serie mit: Ab jetzt reicht diese App."],
+  "mv.skip": ["Nascondi", "Ausblenden"],
+  "mv.later": ["Nascosto. Trovi «Importa un backup» in ⋯ → Backup.", "Ausgeblendet. Du findest „Backup importieren“ unter ⋯ → Backup."],
+  "mv.t": ["Porta qui i tuoi progressi", "Fortschritt übernehmen"],
+  "mv.1": ["Apri il Wortschatzkasten dove lo usi di solito: la sua icona, o lo stesso browser.", "Öffne den Wortschatzkasten dort, wo du ihn sonst benutzt: über sein Symbol oder im selben Browser."],
+  "mv.2": ["Vai in <b>Progressi → Impostazioni e dati</b> e tocca <b>Esporta un backup completo</b>. Salva il file sul telefono.", "Geh auf <b>Progressi → Impostazioni e dati</b> und tippe auf <b>Esporta un backup completo</b>. Speichere die Datei auf dem Gerät."],
+  "mv.3": ["Torna qui, tocca il pulsante e scegli quel file.", "Komm hierher zurück, tippe auf den Knopf und wähle diese Datei."],
+  "mv.note": ["Il Wortschatzkasten resta com’è: questo passaggio copia i dati una volta sola.", "Der Wortschatzkasten bleibt, wie er ist: Dieser Schritt kopiert die Daten nur einmal."],
+  "mv.pick": ["Scegli il file", "Datei wählen"],
+
+  /* ---- sincronizzazione ---- */
+  "mv.sync": ["Vuoi usare ancora tutte e due le app?", "Möchtest du beide Apps weiter benutzen?"],
+  "mv.sync.go": ["Sincronizzale", "Synchronisieren"],
 };
 
 /* Etichette tedesche degli argomenti: cambiano solo a schermo, mai nei dati. */

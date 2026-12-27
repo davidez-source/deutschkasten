@@ -1,8 +1,10 @@
 # Deutschkasten – guida per chi lo gestisce
 
-App a sé stante per preparare il B1. È nata dal codice del Wortschatzkasten, ma non ha più niente in comune con quello: nome, icona, dati sul telefono, cache e file di backup sono suoi. Aggiornare una delle due app non cambia l'altra.
+Un'app sola per il lessico e per il B1. La voce «Wörter» della barra in basso contiene tutto il Wortschatzkasten (Lessico, Ripasso, Esercizi, Progressi) più la grammatica; le altre voci preparano all'esame. Parole e progressi sono gli stessi in tutta l'app.
 
-Per portare qui i propri progressi: esporta un backup dal Wortschatzkasten e importalo in ⋯ → Backup. Il contrario non è possibile: il Wortschatzkasten rifiuta i backup di quest'app.
+Il Wortschatzkasten della classe resta un'app a parte, con il suo indirizzo e la sua icona. Da lì arrivano soltanto le parole (vedi «Le parole della classe»): quest'app non scrive mai niente sul suo sito.
+
+Per portare qui i propri progressi, una volta sola: Wörter → «Usavi il Wortschatzkasten?» spiega i passaggi. Lo stesso si fa da ⋯ → Backup → «Importa un backup». È una copia, non un collegamento: per usare ancora tutte e due le app c'è la sincronizzazione, spiegata in `sync/GUIDA-SYNC.md`. Il contrario non è possibile: il Wortschatzkasten rifiuta i backup di quest'app.
 
 ## Provarlo sul computer
 
@@ -25,9 +27,11 @@ Lancialo dalla cartella del progetto, aspetta la scritta «Serving HTTP» (può 
 | `js/sammlung.js` | raccolta di parole e frasi, richiesta per l'IA, importazione |
 | `js/pruefung.js` | Schreiben e Sprechen |
 | `js/grammatik.js` | corso di grammatica: lezioni, prove di unità, ripasso misto |
+| `js/sync.js`, `sync/` | sincronizzazione con il Wortschatzkasten: parte nell'app, server e guida |
 | `js/i18n.js` | tutti i testi dell'interfaccia, in italiano e tedesco |
-| `modules.css` | aspetto dei moduli e colori delle quattro sezioni (`--c-lesen`, `--t-lesen` …) |
-| `vocab-data.json` | lessico di base: una copia propria, che qui si modifica liberamente |
+| `modules.css` | aspetto dei moduli e colori delle cinque sezioni (`--c-lesen`, `--t-lesen` …) |
+| `vocab-data.json` | parole della classe: le aggiorna l'automatismo, si possono correggere anche a mano |
+| `tools/vocab-klasse.json` | promemoria dell'automatismo delle parole: non modificarlo a mano |
 | `data/aufgaben.json` | tracce di Schreiben e Sprechen |
 | `data/grammatik.json` | corso di grammatica: 6 unità, 24 lezioni |
 | `data/hoeren.json` | podcast, episodi scelti, parole e quiz |
@@ -58,9 +62,21 @@ Solo per sé: Schreiben o Sprechen → «+ Aggiungi una traccia». Resta sul tel
 
 **Diritti d'autore:** se il repository è pubblico, le tracce ufficiali di Goethe-Institut e ÖSD non possono starci: usa tracce scritte da te e aggiungi quelle ufficiali solo come tracce personali.
 
+## Le parole della classe
+
+Quattro volte al giorno `tools/update_vocab.py` legge il file pubblico `vocab-data.json` del Wortschatzkasten e aggiorna quello di qui:
+
+- una parola nuova o corretta dalla classe arriva anche qui;
+- una parola tolta dalla classe si toglie anche qui;
+- una parola corretta o aggiunta solo qui resta com'è, finché la classe non tocca la stessa parola.
+
+Se il file della classe è rotto, o se ne manca più del 10%, non cambia niente e la scheda *Actions* mostra un avviso. Il codice (`id`) di una parola non va cambiato: ci sono agganciati i progressi.
+
+Per staccarsi dalla classe basta togliere il passo «Leggi le parole della classe» da `.github/workflows/feeds.yml`.
+
 ## Podcast, episodi e articoli
 
-- **Automatismo:** `.github/workflows/feeds.yml` legge i feed quattro volte al giorno e salva titoli, anteprime e link. Dopo la pubblicazione controlla nella scheda *Actions* di GitHub che «Aggiorna podcast e articoli» sia attivo e avvialo una volta con *Run workflow*. Se il salvataggio viene rifiutato: *Settings → Actions → General → Workflow permissions → Read and write*.
+- **Automatismo:** `.github/workflows/feeds.yml` legge i feed quattro volte al giorno e salva titoli, anteprime e link. Dopo la pubblicazione controlla nella scheda *Actions* di GitHub che «Aggiorna podcast, articoli e parole» sia attivo e avvialo una volta con *Run workflow*. Se il salvataggio viene rifiutato: *Settings → Actions → General → Workflow permissions → Read and write*.
 - **Un podcast per tutti:** aggiungi un blocco in `podcasts` di `data/hoeren.json` con `id`, `title`, `url`, `feed`, `cover`, `cats`, `level` e le descrizioni `it` e `de`.
 - **Un podcast solo per sé:** Hören → «Podcast e feed» → «+ Podcast». Alcuni siti non permettono la lettura dal browser: in quel caso l'app lo dice e gli episodi si aggiungono a mano.
 - **Una fonte di articoli:** un blocco in `sources` di `data/lesen.json`. Con `"frame": true` l'articolo si apre dentro l'app: mettilo solo se il sito lo permette (se la pagina resta bianca, toglilo). Senza, l'app mostra una pagina di appoggio con il link e la stessa barra per raccogliere parole.

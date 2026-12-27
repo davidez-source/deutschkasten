@@ -16,7 +16,7 @@ function safe(f) { try { return f ? f() : null; } catch (e) { console.error(e); 
 
 function wordsCard() {
   var due = WK.dueItems().length, streak = store.stats.streak || 0, sm = WK.samCount ? WK.samCount() : 0;
-  var h = '<section class="wgcard"><div class="wgtop"><button class="wghead" data-act="go" data-v="lessico">' + icons.book + "<b>" + tr("home.wg") + "</b></button>" +
+  var h = '<section class="wgcard"><div class="wgtop"><button class="wghead" data-act="go" data-v="lessico">' + icons.woerter + "<b>" + tr("home.wg") + "</b></button>" +
     '<button class="wgstreak" data-act="streak" aria-label="' + tr("st.open") + '">' + (streak ? WK.flameHtml(streak) : '<span class="flame flame-idle" aria-hidden="true">' + icons.flame + "</span>") + "<b>" + streak + "</b></button></div>";
   h += due ? '<p class="wgdue"><b>' + due + "</b> " + tr("home.due", { n: due }) + "</p>" : '<p class="wgdue">' + tr("home.none") + "</p>";
   h += '<div class="wgbtns">' +
