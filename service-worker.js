@@ -1,9 +1,9 @@
 /* Deutschkasten — service worker: cache dell'app + notifiche */
 
-const CACHE_NAME = "deutschkasten-shell-v5";
+const CACHE_NAME = "deutschkasten-shell-v6";
 const SHELL_FILES = [
   "./index.html", "./modules.css", "./manifest.json", "./icon-192.png", "./icon-512.png", "./fonts/gloock-latin.woff2",
-  "./js/i18n.js", "./js/sync.js", "./js/filter.js", "./js/sammlung.js", "./js/home.js", "./js/grammatik.js", "./js/hoeren.js", "./js/lesen.js", "./js/pruefung.js",
+  "./js/i18n.js", "./js/sync.js", "./js/filter.js", "./js/doppelt.js", "./js/sammlung.js", "./js/home.js", "./js/grammatik.js", "./js/hoeren.js", "./js/lesen.js", "./js/pruefung.js",
   "./data/hoeren.json", "./data/hoeren-feed.json", "./data/lesen.json", "./data/lesen-feed.json",
   "./data/aufgaben.json", "./data/grammatik.json"
 ];

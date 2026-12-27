@@ -1021,6 +1021,7 @@ html[data-theme="crepuscolo"] {
 <script src="js/i18n.js"></script>
 <script src="js/sync.js"></script>
 <script src="js/filter.js"></script>
+<script src="js/doppelt.js"></script>
 <script src="js/sammlung.js"></script>
 <script src="js/home.js"></script>
 <script src="js/grammatik.js"></script>
@@ -1893,6 +1894,7 @@ function openSettings() {
   // --- lessico e dati ---
   b = '<div style="margin-top:10px">' + rowLink("checkupdate", tr("set.update"), state.loadStatus === "ok" ? tr("set.update.n", { n: db.official.length }) : tr("set.update.no"));
   b += rowLink("exportwords", tr("set.exportw"), store.custom.length ? tr("set.exportw.n", { n: store.custom.length }) : tr("set.exportw.no"));
+  if (WK.dupPairs) { var dn = WK.dupPairs().length; b += rowLink("dupopen", tr("dp.t"), dn || tr("dp.none.s")); }
   if (store.deleted.length) b += rowLink("restore", tr("set.restore"), store.deleted.length);
   b += '<div class="dangerzone">' + rowLink("wipe", tr("set.wipe"), tr("set.wipe.h"), "danger") + "</div></div>";
   h += setGroup("data", tr("set.data"), "", b);
@@ -2185,7 +2187,7 @@ if (darkQuery) {
 var TABS = ["start", "woerter", "lesen", "hoeren", "schreiben", "sprechen"];
 // "woerter" è il Wortschatzkasten: quattro pagine affiancate, più quelle che si aprono da lì
 var AREA = ["lessico", "ripasso", "uebungen", "progressi"];
-var AREA_IN = { quiz: "uebungen", grammatik: "uebungen", sammlung: "lessico" };
+var AREA_IN = { quiz: "uebungen", grammatik: "uebungen", sammlung: "lessico", doppioni: "lessico" };
 var lastArea = "lessico";              // la voce "Wörter" riapre l'ultima pagina usata
 function inArea(t) { return AREA.indexOf(t) !== -1 || !!AREA_IN[t]; }
 var STUDY_TABS = ["lessico", "uebungen", "ripasso", "quiz", "grammatik"];
@@ -2310,7 +2312,7 @@ function studySwitch(cur) {
 
 function viewLessico() {
   var total = allItems().length;
-  var h = topbar(tr("home.wg"), tr("lx.n", { n: total })) + studySwitch("lessico") + moveCard();
+  var h = topbar(tr("home.wg"), tr("lx.n", { n: total })) + studySwitch("lessico") + moveCard() + (WK.dupCard ? WK.dupCard() : "");
   h += '<div class="searchrow"><label class="search">' + icons.search +
     '<input id="searchInput" type="search" enterkeyhint="search" placeholder="' + tr("lx.search") + '" aria-label="' + tr("lx.search.a") + '" />' +
     '<button id="clearSearch" data-act="clearq" aria-label="' + tr("lx.clear") + '" style="visibility:' + (state.q ? "visible" : "hidden") + '">✕</button>' +
@@ -3043,20 +3045,23 @@ function lemma(s) {
   return String(s || "").toLowerCase().normalize("NFC").replace(/ß/g, "ss").replace(/^(der|die|das|sich)\s+/, "")
     .replace(/[^a-z0-9äöüàèéìòù\s]/g, " ").replace(/\s+/g, " ").trim();
 }
-function findDuplicate(d) {
-  var key = lemma(d.german);
-  if (!key) return null;
-  return allItems().filter(function (i) {
+// js/doppelt.js riconosce anche plurali, forme del verbo e parole simili; senza, vale il confronto semplice
+function twinOf(d) {
+  if (WK.twin) return WK.twin(d);
+  var key = lemma(d.german), it = key && allItems().filter(function (i) {
     return lemma(i.german) === key && (!d.type || i.type === d.type || i.type === "espressione" || d.type === "espressione");
-  })[0] || null;
+  })[0];
+  return it ? { it: it, kind: "same", why: "same" } : null;
 }
-var dup = null;   // { it: scheda esistente, data: quella nuova }
+function findDuplicate(d) { var t = twinOf(d); return t && t.kind === "same" ? t.it : null; }
+var dup = null;   // { it: scheda esistente, data: quella nuova, kind, why }
 function openDup() {
-  openSheet(sheetHead(tr("dup.t")) + '<p style="margin:0 0 10px;font-size:14px;color:var(--ink-2)">' + tr("dup.p") + "</p>" +
+  var near = dup.kind === "near";
+  openSheet(sheetHead(tr(near ? "dup.near" : "dup.t")) + '<p style="margin:0 0 10px;font-size:14px;color:var(--ink-2)">' + (near ? WK.dupWhy(dup) + ". " + tr("dup.near.p") : tr("dup.p")) + "</p>" +
     '<div class="entry" style="--g:' + genderVar(dup.it) + '"><div><b style="font-size:17px">' + esc(headword(dup.it)) + '</b><div class="gloss">' + esc(dup.it.italian) + "</div></div></div>" +
     '<p class="setnote">' + tr("dup.h") + "</p>" +
-    '<div class="sheet-actions" style="flex-wrap:wrap"><button class="btn block" style="flex:1 1 100%" data-act="dupmerge">' + tr("dup.merge") + "</button>" +
-    '<button class="btn ghost" data-act="closesheet">' + tr("ok.cancel") + '</button><button class="btn ghost" data-act="dupnew">' + tr("dup.new") + "</button></div>");
+    '<div class="sheet-actions" style="flex-wrap:wrap"><button class="btn block" style="flex:1 1 100%" data-act="' + (near ? "dupnew" : "dupmerge") + '">' + tr(near ? "dup.new" : "dup.merge") + "</button>" +
+    '<button class="btn ghost" data-act="closesheet">' + tr("ok.cancel") + '</button><button class="btn ghost" data-act="' + (near ? "dupmerge" : "dupnew") + '">' + tr(near ? "dup.merge" : "dup.new") + "</button></div>");
 }
 function mergeSrcs(a, b) {
   var out = (a || []).slice();
@@ -3078,6 +3083,14 @@ function mergeWord(it, d) {
   out.srcs = mergeSrcs(it.srcs, d.srcs);
   return out;
 }
+// aggiunge a una scheda ciò che le manca. Di una parola della classe salvo solo i campi cambiati:
+// gli altri continuano ad aggiornarsi con il lessico
+function completeWord(it, d) {
+  var m = mergeWord(it, d), ch = {};
+  if (String(it.id).indexOf("custom_") === 0) { store.custom = store.custom.map(function (i) { return i.id === it.id ? m : i; }); return; }
+  Object.keys(m).forEach(function (k) { if (JSON.stringify(m[k]) !== JSON.stringify(it[k]) && String(m[k]) !== String(it[k] || "")) ch[k] = m[k]; });
+  store.overrides[it.id] = Object.assign({}, store.overrides[it.id], ch);
+}
 function storeCard(data) {
   var own = String(data.id || "").indexOf("custom_") === 0;
   if (!data.id) {
@@ -3097,16 +3110,15 @@ function storeCard(data) {
   return own;
 }
 
-// più parole insieme (dalla raccolta): le nuove entrano nel lessico, quelle che ci sono già si completano
+// più parole insieme (dalla raccolta): { d: parola, into: id della scheda da completare, apart: nuova anche se ce n'è una simile }
 function addWords(list) {
   var r = { added: 0, merged: 0 };
-  list.forEach(function (d, n) {
-    var twin = findDuplicate(d);
-    if (!twin) { store.custom.push(Object.assign({ id: "custom_" + Date.now().toString(36) + n.toString(36) + Math.random().toString(36).slice(2, 6) }, d)); r.added++; return; }
-    var m = mergeWord(twin, d);
-    if (String(twin.id).indexOf("custom_") === 0) store.custom = store.custom.map(function (i) { return i.id === twin.id ? m : i; });
-    else store.overrides[twin.id] = m;
-    r.merged++;
+  list.forEach(function (x, n) {
+    var twin = x.into && allItems().filter(function (i) { return i.id === x.into; })[0];
+    if (twin) { completeWord(twin, x.d); r.merged++; return; }
+    var w = Object.assign({ id: "custom_" + Date.now().toString(36) + n.toString(36) + Math.random().toString(36).slice(2, 6) }, x.d);
+    store.custom.push(w); r.added++;
+    if (x.apart && WK.keepApart) WK.keepApart(w);
   });
   save("custom"); save("overrides");
   if (list.length) markStreakActivity();
@@ -3201,14 +3213,19 @@ var ACTIONS = {
       // "die Freude" scritto per intero nel campo tedesco: separo l'articolo
       var m = data.type === "sostantivo" && /^(der|die|das)\s+(.+)$/i.exec(data.german);
       if (m) { data.articolo = m[1].toLowerCase(); data.german = m[2]; }
-      var twin = findDuplicate(data);
-      if (twin) { dup = { it: twin, data: data }; openDup(); return; }
+      var twin = twinOf(data);
+      if (twin) { dup = { it: twin.it, data: data, kind: twin.kind, why: twin.why }; openDup(); return; }
       storeCard(data);
       toast(tr("fm.added"));
     } else toast(tr(storeCard(data) ? "fm.saved" : "fm.savedhere"));
   },
-  dupmerge: function () { if (dup) { storeCard(mergeWord(dup.it, dup.data)); dup = null; toast(tr("dup.done")); } },
-  dupnew: function () { if (dup) { storeCard(dup.data); dup = null; toast(tr("fm.added")); } },
+  dupmerge: function () {
+    if (!dup) return;
+    completeWord(dup.it, dup.data); dup = null;
+    save("custom"); save("overrides"); markStreakActivity(true);
+    closeSheet(); render(true); toast(tr("dup.done"));
+  },
+  dupnew: function () { if (dup) { var d = dup.data; dup = null; storeCard(d); if (WK.keepApart) WK.keepApart(d); toast(tr("fm.added")); } },
 
   go: function (v) { go(v); },
   moveask: function () { openMove(); },
@@ -3785,7 +3802,7 @@ var WK = window.WK = {
   today: today, addDays: addDays, fold: fold, shuffle: shuffle, sample: sample, fmtTime: fmtTime, fmtClock: fmtClock, fmtCompact: fmtCompact, speak: speak,
   mergeDayMax: mergeDayMax, clone: clone, need: need, insertAt: insertAt, loadData: loadData, data: dataFiles, copyText: copyText,
   allItems: allItems, allTopics: allTopics, srsOf: srsOf, isNew: isNew, dueItems: dueItems, headword: headword, genderVar: genderVar, entryHtml: entryHtml,
-  findDuplicate: findDuplicate, lemma: lemma, unseenFirst: unseenFirst, startSession: startSession, openForm: openForm, addWords: addWords, markStreakActivity: markStreakActivity,
+  findDuplicate: findDuplicate, lemma: lemma, unseenFirst: unseenFirst, startSession: startSession, openForm: openForm, addWords: addWords, completeWord: completeWord, markStreakActivity: markStreakActivity,
   render: render, softRender: softRender, paintChrome: paintChrome, go: go, back: goBack, topbar: topbar, renderTabs: renderTabs, toast: toast, swRow: swRow, pickBtn: pickBtn,
   openSheet: openSheet, closeSheet: closeSheet, sheetHead: sheetHead, sheet: function () { return sheetEl; }, openSettings: openSettings, flameHtml: flameHtml,
   ACTIONS: ACTIONS

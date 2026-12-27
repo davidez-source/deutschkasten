@@ -35,7 +35,7 @@ WK.normalize.pruefung = function () {
 WK.normalize.pruefung();
 WK.merge.pruefung = function (a, b) {
   var out = Object.assign({}, b, a);
-  function graded(r) { return r.parts.filter(function (p) { return p.ev; }).length; }
+  function graded(r) { return r.parts.reduce(function (n, p) { return n + (p.ev ? 2 : 0) + (p.fix ? 1 : 0); }, 0); }
   out.runs = (a.runs || []).slice();
   (b.runs || []).forEach(function (r) {
     var i = out.runs.map(function (x) { return x.id; }).indexOf(r.id);
@@ -164,7 +164,7 @@ function statsHtml(skill, full) {
   if (!list.length) return full ? "" : '<p class="setnote">' + tr("prof.none") + "</p>";
   list.forEach(function (r) { r.parts.forEach(function (p) { ((p.ev && p.ev.review) || []).forEach(function (x) { weak[x] = (weak[x] || 0) + 1; }); }); });
   var top = Object.keys(weak).sort(function (a, b) { return weak[b] - weak[a]; }).slice(0, 5);
-  var h = '<div class="statgrid">' + WK.statBox(list.length, tr("pf.x.runs")) + WK.statBox(gs.length ? fmtG(Math.round(gs.reduce(function (a, b) { return a + b; }, 0) / gs.length * 10) / 10) : "–", tr("pf.x.avg")) + WK.statBox(gs.length ? fmtG(Math.max.apply(null, gs)) : "–", tr("pf.x.best")) + "</div>";
+  var h = '<div class="statgrid">' + WK.statBox(list.length, tr("pf.x.runs"), skill + "/alle") + WK.statBox(gs.length ? fmtG(Math.round(gs.reduce(function (a, b) { return a + b; }, 0) / gs.length * 10) / 10) : "–", tr("pf.x.avg")) + WK.statBox(gs.length ? fmtG(Math.max.apply(null, gs)) : "–", tr("pf.x.best")) + "</div>";
   h += '<div style="--c:var(--c-' + skill + ')">' + chartHtml(list, skill + (full ? "p" : "")) + "</div>";
   if (top.length) h += '<div class="subh">' + tr("pf.x.weak") + "</div>" + reviewHtml(top);
   return h;
@@ -198,15 +198,47 @@ function homeView(skill) {
   var wait = WK.need("aufgaben");
   h += '<details class="setgroup" data-g="info' + k + '"' + (runsOf(skill).length ? "" : " open") + "><summary>" + tr("pf.info.s") + '</summary><div class="setgroup-body"><p class="setnote">' + tr("pf.info." + k + "1") + '</p><p class="setnote">' + tr("pf.info." + k + "2") + "</p></div></details>";
   h += statsHtml(skill, false);
+  var past = runsOf(skill).slice().sort(function (a, b) { return b.at - a.at; });
+  if (past.length) h += '<div class="runhead"><h2 class="section-h">' + tr("pf.past") + '</h2><button class="linkbtn" data-act="go" data-v="' + skill + '/alle">' + tr("pf.a.see", { n: past.length }) + '</button></div><div class="exlist">' + past.slice(0, 3).map(function (r) { return runRow(r, skill); }).join("") + "</div>";
   if (wait && !S().own.length) return h + wait;
   var dr = Object.keys(drafts(skill)).map(function (key) { return { u: unit(skill, key), d: drafts(skill)[key] }; }).filter(function (x) { return x.u; }).sort(function (a, b) { return b.d.at - a.d.at; })[0];
   if (dr) h += '<button class="moditem solo" style="--c:var(--c-' + skill + ')" data-act="go" data-v="' + skill + "/" + (skill === "schreiben" ? "room/" : "t/") + esc(dr.u.key) + '"><em>' + tr("home.resume") + "</em><span><b>" + esc(dr.u.title) + "</b><small>" + esc(groupName(dr.u.type, skill)) + " · " + tr("pf.draft") + (dr.d.sec ? " · " + tr("pf.min", { n: minutes(dr.d.sec) }) : "") + "</small></span></button>";
+  if (past.length) h += '<h2 class="section-h">' + tr("pf.a.go") + "</h2>";
   h += '<div class="grouplist" style="--c:var(--c-' + skill + ')">' + [1, 2, 3, "k"].map(function (g) {
     var n = units(skill, g).length;
     return '<button class="groupbox' + (g === "k" ? " full" : "") + '" data-act="go" data-v="' + skill + "/g/" + g + '"><span class="gnum">' + (g === "k" ? "1–3" : g) + "</span><span><b>" + groupName(g, skill) + "</b><small>" + (g === "k" ? (skill === "schreiben" ? tr("pf.gk.sp", { n: 60 }) : tr("pf.gk.pp")) : sub(g, skill)) + "</small></span><i>" + tr("pf.n", { n: n }) + "</i></button>";
   }).join("") + "</div>";
   return h + '<button class="btn ghost block" style="margin-top:14px" data-act="pown" data-v="' + skill + '" data-id="">' + tr("pf.own.add") + "</button>";
 }
+/* ---------------- tutte le prove svolte ---------------- */
+var allG = "";     // filtro: "" = tutte, "1" | "2" | "3" | "k"
+function runRow(r, skill) {
+  var g = grade(r), done = r.parts.filter(function (p) { return p.ev; }).length, n = r.parts.length, fix = r.parts.some(function (p) { return p.fix; });
+  return '<button class="exrow runrow" data-act="go" data-v="' + skill + "/run/" + r.id + '"><span class="extxt"><b>' + esc(r.title) + "</b><small>" + esc([groupName(r.type, skill), fmtDay(r.at), r.sec ? tr("pf.min", { n: minutes(r.sec) }) : ""].filter(Boolean).join(" · ")) + '</small><span class="epmeta">' +
+    (!done ? '<span class="pill part">' + tr("pf.a.wait") + "</span>" : done < n ? '<span class="pill part">' + tr("pf.a.some", { n: done, m: n }) + "</span>" : '<span class="pill ok">' + tr("pf.a.ok") + "</span>") + (fix ? '<span class="pill">' + tr("pf.a.fix") + "</span>" : "") +
+    '</span></span><span class="rungrade">' + (g == null ? "–" : fmtG(g) + "<small>/10</small>") + '</span><span class="exgo">' + icons.next + "</span></button>";
+}
+function allView(skill) {
+  var all = runsOf(skill).slice().sort(function (a, b) { return b.at - a.at; }), kinds = ["1", "2", "3", "k"].filter(function (k) { return all.some(function (r) { return String(r.type) === k; }); });
+  WK.need("aufgaben");
+  if (kinds.indexOf(allG) === -1) allG = "";
+  var list = all.filter(function (r) { return !allG || String(r.type) === allG; });
+  var h = WK.topbar(tr("pf.past"), all.length ? tr("pf.a.n", { n: all.length }) : "");
+  if (!all.length) return h + '<div class="empty"><strong>' + tr("pf.a.none") + "</strong><p>" + tr("pf.a.none.p") + '</p><button class="btn ghost" data-act="go" data-v="' + skill + '">' + tr("pf.a.go") + "</button></div>";
+  if (kinds.length > 1) h += '<div class="chiprow" role="group" aria-label="' + tr("pf.a.filter") + '">' + [""].concat(kinds).map(function (k) {
+    var n = all.filter(function (r) { return !k || String(r.type) === k; }).length;
+    return '<button class="chip ' + (allG === k ? "on" : "") + '" aria-pressed="' + (allG === k) + '" data-act="pallg" data-v="' + k + '">' + (k ? (k === "k" ? tr("pf.a.full") : "Aufgabe " + k) : tr("pf.a.all")) + ' <span class="n">' + n + "</span></button>";
+  }).join("") + "</div>";
+  // un titolo per ogni mese
+  var month = "";
+  h += '<div class="exlist">' + list.map(function (r) {
+    var m = new Date(r.at).toLocaleDateString(WK.i18n.lang === "de" ? "de-DE" : "it-IT", { month: "long", year: "numeric" }), t = m !== month ? '<h2 class="runmonth">' + m + "</h2>" : "";
+    month = m;
+    return t + runRow(r, skill);
+  }).join("") + "</div>";
+  return h;
+}
+A.pallg = function (k) { allG = k || ""; WK.render(true); };
 function groupView(skill, g) {
   var h = WK.topbar(groupName(g, skill), g === "k" ? (skill === "schreiben" ? tr("pf.gk.sp", { n: 60 }) : tr("pf.gk.pp")) : sub(g, skill)), wait = WK.need("aufgaben");
   var list = units(skill, g);
@@ -321,7 +353,7 @@ function leaveRoom(silent) {
   clearInterval(room.iv); clearTimeout(room.t); room = null;
 }
 WK.busy.push(function () { return !!room; });
-WK.busy.push(function () { return ["pfPaste", "pfCorr", "hJson", "mkQ"].some(function (id) { var i = el(id); return i && i.value.trim() && i.value !== i.defaultValue; }); });
+WK.busy.push(function () { return ["pfPaste", "pfCorr", "pfFix", "hJson", "mkQ"].some(function (id) { var i = el(id); return i && i.value.trim() && i.value !== i.defaultValue; }); });
 Object.assign(A, {
   puml: function (v) { var i = el("rText"); if (i) WK.insertAt(i, v); },
   ptab: function (i) { keepText(); room.d.cur = +i; save(); WK.render(true); el("rText").focus({ preventScroll: true }); },
@@ -346,9 +378,9 @@ function newId() { return Date.now().toString(36) + Math.random().toString(36).s
 function part(t, text) { var p = { task: t.id, type: t.type, title: t.title }; if (text != null) { p.text = text.trim(); p.words = words(text); p.min = t.words; } if (t.own) p.src = { text: t.text, kind: t.kind }; return p; }
 
 /* ---------------- la richiesta per l'IA ---------------- */
-function blockTemplate(r) {
+function blockTemplate(r, text) {
   return [OPEN, tr("ai.b.date") + ": " + new Date(r.at).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }), tr("ai.b.time") + ": " + (r.sec ? minutes(r.sec) + " min" : "–"), tr("ai.b.grade") + ": " + tr("ai.b.gx"),
-    tr("ai.b.review") + ":", tr("ai.b.item"), tr("ai.b.good") + ":", tr("ai.b.item"), tr("ai.b.tips") + ":", tr("ai.b.item"), CLOSE].join("\n");
+    tr("ai.b.review") + ":", tr("ai.b.item"), tr("ai.b.good") + ":", tr("ai.b.item"), tr("ai.b.tips") + ":", tr("ai.b.item")].concat(text ? [tr("ai.b.fix") + ":", tr("ai.b.fixx")] : [], CLOSE).join("\n");
 }
 function topicList() { return tr("ai.topics") + "\n" + WK.gramTopics().map(function (g) { return g.title; }).concat(WK.allTopics().map(tp)).join(" · "); }
 function head(k, body) { return "## " + tr("ai.h." + k) + "\n" + body; }
@@ -358,7 +390,7 @@ function writePrompt(r, i) {
   if (i === 0) out.push(tr("ai.s.intro") + (r.parts.length > 1 ? "\n" + tr("ai.s.full") : "")); else out.push(tr("ai.s.next", { n: p.type }));
   out.push(head("task", "Aufgabe " + p.type + (t.kind ? " · " + t.kind : "") + "\n" + textPlain(t)));
   out.push(head("data", tr("ai.data", { d: fmtDay(r.at), t: tr("pf.min", { n: minutes(r.sec) }), l: tr("pf.min", { n: r.lim }), w: p.words, m: p.min })));
-  out.push(head("text", p.text || "–"), head("todo", tr("ai.s.todo")), topicList(), blockTemplate(r));
+  out.push(head("text", p.text || "–"), head("todo", tr("ai.s.todo")), topicList(), blockTemplate(r, true));
   return out.join("\n\n");
 }
 function points(t) { return t.slides ? t.slides.map(function (s, i) { return { t: tr("pf.s.slide", { n: i + 1 }) + " · " + s[0] }; }) : [].concat.apply([], (t.text || []).filter(function (b) { return b.ul; }).map(function (b) { return b.ul.map(function (x) { return { t: x }; }); })); }
@@ -375,6 +407,9 @@ function speakPrompt(u) {
   out.push(head("todo", tr("ai.p.todo")), topicList(), blockTemplate({ at: Date.now(), sec: (S().talks[u.key] || {}).sec || 0 }), tr("ai.p.go"));
   return out.join("\n\n");
 }
+// solo il testo corretto: per le prove valutate prima che l'app lo chiedesse
+function fixPrompt(p) { return tr("ai.fix") + "\n\n" + head("text", p.text); }
+A.pfixcopy = function (i, id) { var r = run(id); if (r) WK.copyText(fixPrompt(r.parts[+i])); };
 A.pcopy = function (i, id) { var r = run(id); if (r) WK.copyText(writePrompt(r, +i)); };
 A.pscopy = function (key) { saveSpeak(); WK.copyText(speakPrompt(unit("sprechen", key))); };
 
@@ -383,11 +418,17 @@ var LAB = {
   date: /^(data( di esecuzione)?|datum)$/, time: /^(tempo( impiegato)?|benotigte zeit|zeit)$/, grade: /^(valutazione|voto|bewertung|note|punteggio)$/,
   review: /^(da rivedere|argomenti da rivedere|zu wiederholen|wiederholen)$/, good: /^(sapute bene|cose sapute bene|lo sai bene|das kann ich gut|das kannst du gut|gut gekonnt)$/, tips: /^(consigli( di miglioramento)?|come migliorare|tipps)$/
 };
+var FIXLAB = /^(testo corretto|il mio testo corretto|korrigierter text|mein korrigierter text)$/;
+// toglie i segni che l'IA aggiunge da sola: riquadri di codice, grassetti, parole cancellate, virgolette attorno a tutto
+function cleanFix(s) {
+  s = String(s || "").replace(/\r/g, "").split(CLOSE)[0].replace(/^\s*```.*$/gm, "").replace(/~~[^~\n]*~~ ?/g, "").replace(/\*\*|__|~~/g, "").replace(/^[ \t]*>[ \t]?/gm, "").replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
+  return /^\([^()]*\)$/.test(s) || /^[–…-]?$/.test(s) ? "" : s.slice(0, 12000);
+}
 function parseEval(raw) {
   raw = String(raw || "").replace(/\r/g, "");
   var a = raw.lastIndexOf(OPEN), body = raw, rest = "";
   if (a !== -1) { var z = raw.indexOf(CLOSE, a); body = raw.slice(a + OPEN.length, z === -1 ? undefined : z); rest = raw.slice(0, a).replace(/```\w*\s*$/, "").trim(); }
-  var ev = { grade: null, review: [], good: [], tips: [] }, cur = null;
+  var ev = { grade: null, review: [], good: [], tips: [] }, cur = null, fix = null;
   function put(k, v) {
     v = v.replace(/^[\s>*•–—-]+(?=\S)|^\d+[.)]\s+/g, "").replace(/[*`_]+/g, "").trim();
     if (!v || /^[(\[].*[)\]]$/.test(v) || /^(–|-|…)$/.test(v)) return;       // segnaposto non compilati
@@ -400,19 +441,101 @@ function parseEval(raw) {
     else if (ev[k].length < 15) ev[k].push(v.slice(0, 400));
   }
   body.split("\n").forEach(function (l) {
+    // il testo corretto è l'ultima voce: da qui in poi le righe restano come sono, anche se sembrano etichette
+    if (fix) { fix.push(l); return; }
     var clean = l.replace(/[*`#_>]+/g, "").trim(), c = clean.indexOf(":"), name = WK.fold(c === -1 ? clean : clean.slice(0, c)).replace(/^[-•\s]+/, "").replace(/\s*\(.*\)$/, "").trim(), k = null;
+    if (FIXLAB.test(name) && (c !== -1 || cur)) { fix = [c === -1 ? "" : l.slice(l.indexOf(":") + 1).replace(/^[*_\s]+/, "")]; return; }
     Object.keys(LAB).forEach(function (x) { if (LAB[x].test(name)) k = x; });
     if (k) {
       cur = k; var v = c === -1 ? "" : clean.slice(c + 1).trim();
       if (v && ["review", "good", "tips"].indexOf(k) !== -1 && k !== "tips") v.split(/\s*[;,]\s+/).forEach(function (x) { put(k, x); }); else if (v) put(k, v);
     } else if (cur && clean && ["review", "good", "tips"].indexOf(cur) !== -1) put(cur, clean);
   });
+  fix = fix ? cleanFix(fix.join("\n")) : "";
   if (ev.grade == null && !ev.review.length && !ev.good.length && !ev.tips.length) return null;
   if (a === -1 && ev.grade == null) return null;
   ev.at = Date.now();
-  return { ev: ev, rest: rest };
+  return { ev: ev, rest: rest, fix: fix };
 }
 WK._parseEval = parseEval;
+
+/* ---------------- testo corretto: differenze parola per parola ---------------- */
+// ogni pezzo ha lo spazio che lo precede: così il testo si ricompone identico
+function pieces(s) {
+  var out = [], re = /(\s*)([\p{L}\p{N}]+(?:['’.\-][\p{L}\p{N}]+)*|[^\s\p{L}\p{N}])/gu, m;
+  while ((m = re.exec(s))) out.push({ sp: m[1], t: m[2], k: m[2].replace(/[’‘`´]/g, "'").replace(/[„“”«»]/g, '"').replace(/[–—]/g, "-") });
+  return out;
+}
+// → { list: [{ eq: testo } | { old, now }], n: correzioni, far: testo riscritto }
+function diff(mine, fixed) {
+  var a = pieces(mine), b = pieces(fixed), n = a.length, m = b.length, w = m + 1, L = new Uint16Array((n + 1) * w), i, j;
+  for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) L[i * w + j] = a[i].k === b[j].k ? L[(i + 1) * w + j + 1] + 1 : Math.max(L[(i + 1) * w + j], L[i * w + j + 1]);
+  var list = [], old = [], now = [], words1 = a.filter(isWord).length, kept = 0, count = 0;
+  function isWord(p) { return /[\p{L}\p{N}]/u.test(p.t); }
+  function text(l) { return l.map(function (p, x) { return (x ? p.sp : "") + p.t; }).join(""); }
+  function flush() {
+    if (!old.length && !now.length) return;
+    // "Lust nächste" → "Lust, nächstes": la virgola è una correzione a parte
+    if (old.length && now.length > 1 && isWord(old[0]) && !isWord(now[0])) { var c = now.shift(); list.push({ sp: c.sp, old: "", now: c.t }); count++; }
+    list.push({ sp: now.length ? now[0].sp : old[0].sp.replace(/\n/g, " "), old: text(old), now: text(now) }); count++; old = []; now = [];
+  }
+  i = j = 0;
+  while (i < n || j < m) {
+    if (i < n && j < m && a[i].k === b[j].k) {
+      flush(); if (isWord(a[i])) kept++;
+      var s = b[j].sp + b[j].t, e = list[list.length - 1];
+      if (e && e.eq != null) e.eq += s; else list.push({ eq: s });
+      i++; j++;
+    } else if (j >= m || (i < n && L[(i + 1) * w + j] >= L[i * w + j + 1])) old.push(a[i++]);
+    else now.push(b[j++]);
+  }
+  flush();
+  // una parola tolta da una parte e rimessa dall'altra è uno spostamento: una correzione sola
+  list.forEach(function (x) {
+    if (x.eq != null || x.now) return;
+    var y = list.filter(function (z) { return z.eq == null && !z.old && !z.moved && z.now.toLowerCase() === x.old.toLowerCase(); })[0];
+    if (y) { y.moved = true; count--; }
+  });
+  return { list: list, n: count, far: words1 > 8 && kept / Math.max(words1, b.filter(isWord).length) < 0.4 };
+}
+function fixHtml(d) {
+  return d.list.map(function (x) {
+    if (x.eq != null) return esc(x.eq);
+    // parola di troppo: resta visibile, barrata; altrimenti in grassetto quella giusta, con la tua a richiesta
+    if (!x.now) return esc(x.sp) + '<s class="fxdel"><span class="sr">' + tr("pf.f.del") + ": </span>" + esc(x.old) + "</s>";
+    return esc(x.sp) + '<span role="button" tabindex="0" class="fx' + (showOld ? " on" : "") + '" aria-expanded="' + showOld + '"><s>' + (x.old ? '<span class="sr">' + tr("pf.f.was", { x: "" }) + "</span>" + esc(x.old) : '<i>' + tr(x.moved ? "pf.f.moved" : "pf.f.add") + "</i>") + "</s><b>" + esc(x.now) + "</b></span>";
+  }).join("");
+}
+// il minimo per rileggere una risposta dell'IA senza asterischi e cancelletti
+function mdHtml(s) {
+  return esc(s).replace(/^\s*```.*$/gm, "").replace(/^#{1,6}\s+(.+)$/gm, "<b>$1</b>").replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>").replace(/^(\s*)[*-]\s+/gm, "$1• ").replace(/^\s*(-{3,}|\*{3,})\s*$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
+}
+var side = "ok", showOld = false;    // ok = testo corretto, mine = il tuo
+function textPanel(p, t, id) {
+  var task = '<details class="inl"><summary>' + tr("pf.task") + "</summary>" + textHtml(t) + "</details>", mine = '<div class="mytext" lang="de">' + (p.text ? esc(p.text) : "–") + "</div>";
+  if (!p.fix) return '<section class="panel"><h3>' + tr("pf.d.text") + " · " + p.words + "/" + p.min + "</h3>" + mine + task + "</section>";
+  var d = diff(p.text || "", p.fix), ok = side === "ok";
+  var h = '<section class="panel"><div class="seg two" role="tablist">' + ["ok", "mine"].map(function (k) { return '<button role="tab" aria-selected="' + (side === k) + '" class="' + (side === k ? "on" : "") + '" data-act="pside" data-v="' + k + '">' + tr("pf.f." + k) + (k === "mine" ? " · " + p.words + "/" + p.min : "") + "</button>"; }).join("") + "</div>";
+  if (!ok) return h + mine + task + "</section>";
+  if (d.far) h += '<p class="fxhead">' + tr("pf.f.far") + '</p><div class="mytext" lang="de">' + esc(p.fix) + "</div>";
+  else h += '<p class="fxhead">' + (d.n ? "<b>" + tr("pf.f.n", { n: d.n }) + ".</b> " + tr("pf.f.h") : tr("pf.f.0")) + '</p><div class="mytext fxtext" lang="de">' + fixHtml(d) + "</div>";
+  return h + '<div class="fxfoot">' + (d.n && !d.far ? '<button class="linkbtn" data-act="pfxall">' + tr(showOld ? "pf.f.none" : "pf.f.all") + "</button>" : "") + '<button class="linkbtn" data-act="pfixdel" data-id="' + id + '">' + tr(ask === "fix" ? "pf.d.delq" : "pf.f.drop") + "</button></div>" + task + "</section>";
+}
+Object.assign(A, {
+  pside: function (k) { side = k; WK.render(true); },
+  pfxall: function () { showOld = !showOld; WK.render(true); },
+  pfixdel: function (v, id) { if (ask !== "fix") { ask = "fix"; WK.render(true); return; } ask = null; delete run(id).parts[partIx].fix; save(); WK.render(true); },
+  pfixsave: function (v, id) {
+    var raw = el("pfFix").value, p = run(id).parts[partIx], res = parseEval(raw), t = (res && res.fix) || cleanFix(raw);
+    if (!t) { el("pfFix").focus(); return; }
+    if (t === cleanFix(p.text) && !confirmSame) { confirmSame = true; WK.toast(tr("pf.f.same"), 6000); return; }
+    confirmSame = false; p.fix = t; side = "ok"; el("pfFix").value = ""; save(); WK.toast(tr("pf.f.saved")); WK.render(true);
+  }
+});
+var confirmSame = false;
+function openFx(e) { var b = e.target.closest && e.target.closest(".fx"); if (b) b.setAttribute("aria-expanded", b.classList.toggle("on")); return !!b; }
+document.addEventListener("click", openFx);
+document.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && openFx(e)) e.preventDefault(); });
 
 /* ---------------- risultati ---------------- */
 var partIx = 0, manual = false;
@@ -437,21 +560,25 @@ function runView(skill, id) {
   var h = WK.topbar(r.title, groupName(r.type, skill));
   h += '<section class="runhero" style="--c:var(--c-' + skill + ')"><div class="bigg">' + (g == null ? "–" : fmtG(g)) + "<small>/10</small></div><div><b>" + (g == null && !r.parts.some(function (x) { return x.ev; }) ? tr("pf.d.title") : full ? tr("pf.d.total") : tr("pf.d.eval")) + "</b>" + (full ? "<p>" + tr("pf.d.total.h") + "</p>" : "") + "<p>" + tr("pf.d.date") + ": " + fmtDay(r.at) + (r.sec ? "<br>" + tr("pf.d.time") + ": " + clock(r.sec) + (r.lim ? " / " + r.lim + ":00" : "") : "") + (over ? "<br>" + tr("pf.d.extra", { x: clock(over) }) : "") + "</p></div></section>";
   if (full) h += '<div class="seg three" role="tablist" style="margin-top:14px">' + r.parts.map(function (x, i) { return '<button role="tab" aria-selected="' + (i === partIx) + '" class="' + (i === partIx ? "on" : "") + '" data-act="ppart" data-v="' + i + '">Aufgabe ' + x.type + (x.ev && x.ev.grade != null ? " · " + fmtG(x.ev.grade) : "") + "</button>"; }).join("") + "</div>";
-  if (p.ev && !manual) h += '<section class="panel"><h3>' + tr("pf.d.eval") + (full && p.ev.grade != null ? " · " + fmtG(p.ev.grade) + "/10" : "") + "</h3>" + evalHtml(p) + '<button class="linkbtn" data-act="pmanual">' + tr("ok.edit") + "</button></section>";
   if (!sp) {
-    h += '<section class="panel"><h3>' + tr("pf.d.text") + " · " + p.words + "/" + p.min + '</h3><div class="mytext" lang="de">' + (p.text ? esc(p.text) : "–") + '</div><details class="inl"><summary>' + tr("pf.task") + "</summary>" + textHtml(t) + "</details></section>";
-    if (p.text) h += '<section class="panel accent" style="--c:var(--c-schreiben)"><p>' + tr("pf.d.copy.h") + (partIx ? " " + tr("pf.d.copy.next") : "") + '</p><button class="btn block" data-act="pcopy" data-v="' + partIx + '" data-id="' + id + '">' + icons.copy + " " + tr("pf.d.copy") + "</button></section>";
+    // prima il testo (quello corretto, se c'è), poi la valutazione
+    h += textPanel(p, t, id);
+    if (p.ev && !manual) h += '<section class="panel"><h3>' + tr("pf.d.eval") + (full && p.ev.grade != null ? " · " + fmtG(p.ev.grade) + "/10" : "") + "</h3>" + evalHtml(p) + '<button class="linkbtn" data-act="pmanual">' + tr("ok.edit") + "</button></section>";
+    if (p.text && !p.ev) h += '<section class="panel accent" style="--c:var(--c-schreiben)"><p>' + tr("pf.d.copy.h") + (partIx ? " " + tr("pf.d.copy.next") : "") + '</p><button class="btn block" data-act="pcopy" data-v="' + partIx + '" data-id="' + id + '">' + icons.copy + " " + tr("pf.d.copy") + "</button></section>";
+    if (p.text && p.ev && !p.fix && !manual) h += '<section class="panel accent" style="--c:var(--c-schreiben)"><h3>' + tr("pf.f.miss") + "</h3><p>" + tr("pf.f.miss.p") + '</p><button class="btn block" data-act="pfixcopy" data-v="' + partIx + '" data-id="' + id + '">' + icons.copy + " " + tr("pf.f.copy") + '</button><textarea class="bigpaste" id="pfFix" lang="de" placeholder="' + tr("pf.f.ph") + '" aria-label="' + tr("pf.f.ph") + '"></textarea><button class="btn ghost block" data-act="pfixsave" data-id="' + id + '">' + tr("pf.f.save") + "</button></section>";
   } else {
+    if (p.ev && !manual) h += '<section class="panel"><h3>' + tr("pf.d.eval") + (full && p.ev.grade != null ? " · " + fmtG(p.ev.grade) + "/10" : "") + "</h3>" + evalHtml(p) + '<button class="linkbtn" data-act="pmanual">' + tr("ok.edit") + "</button></section>";
     if (r.notes) h += '<section class="panel"><h3>' + tr("pf.d.notes") + '</h3><div class="mytext">' + esc(r.notes) + "</div></section>";
     if (r.trans) h += '<section class="panel"><div class="panelh"><h3>' + tr("pf.s.trans") + '</h3><button class="tinybtn" data-act="pcopytx" data-v="trans" data-id="' + id + '">' + icons.copy + " " + tr("ok.copy") + '</button></div><div class="mytext long">' + esc(r.trans) + "</div></section>";
     if (r.recap) h += '<section class="panel"><div class="panelh"><h3>' + tr("pf.s.recap") + '</h3><button class="tinybtn" data-act="pcopytx" data-v="recap" data-id="' + id + '">' + icons.copy + " " + tr("ok.copy") + '</button></div><div class="mytext long">' + esc(r.recap) + "</div></section>";
   }
   if (manual) h += '<section class="panel"><h3>' + tr("pf.d.manual") + "</h3>" + manualHtml(p, id) + "</section>";
   else if (!p.ev && (sp || p.text)) h += '<section class="panel"><h3>' + tr("pf.d.paste") + '</h3><textarea class="bigpaste" id="pfPaste" placeholder="' + OPEN + "&#10;…&#10;" + CLOSE + '" aria-label="' + tr("pf.d.paste") + '"></textarea><button class="btn block" data-act="peval" data-id="' + id + '">' + tr("pf.d.save") + '</button><button class="linkbtn" data-act="pmanual">' + tr("pf.d.manual") + "</button></section>";
-  if (!sp && p.text && (p.ev || p.corr)) h += '<section class="panel"><h3>' + tr("pf.d.corr") + "</h3>" + (p.corr ? '<div class="mytext long">' + esc(p.corr) + '</div><button class="linkbtn" data-act="pcorrdel" data-id="' + id + '">' + tr("ok.delete") + "</button>" : "<p>" + tr("pf.d.corr.h") + '</p><textarea class="bigpaste" id="pfCorr" aria-label="' + tr("pf.d.corr") + '"></textarea><button class="btn ghost block" data-act="pcorr" data-id="' + id + '">' + tr("ok.save") + "</button>") + "</section>";
+  if (!sp && p.text && p.corr) h += '<section class="panel"><details class="inl"><summary>' + tr("pf.f.why") + '</summary><div class="mytext">' + mdHtml(p.corr) + '</div><button class="linkbtn" data-act="pcorrdel" data-id="' + id + '">' + tr("ok.delete") + "</button></details></section>";
+  else if (!sp && p.text && p.ev) h += '<section class="panel"><details class="inl"><summary>' + tr("pf.f.why.add") + "</summary><p class=\"setnote\">" + tr("pf.d.corr.h") + '</p><textarea class="bigpaste" id="pfCorr" aria-label="' + tr("pf.f.why") + '"></textarea><button class="btn ghost block" data-act="pcorr" data-id="' + id + '">' + tr("ok.save") + "</button></details></section>";
   var others = runsOf(skill, r.key).filter(function (x) { return x.id !== id; });
   h += '<section class="panel"><h3>' + tr("pf.c.title") + "</h3>" + (others.length ? others.slice().reverse().map(function (x) { var pair = x.at < r.at ? [x.id, id] : [id, x.id]; return '<button class="rowlink" data-act="go" data-v="' + skill + "/cmp/" + pair.join("/") + '"><span>' + tr("pf.c.with") + " " + fmtDay(x.at) + "</span><small>" + fmtG(grade(x)) + "/10 ›</small></button>"; }).join("") : "<p>" + tr("pf.c.need") + "</p>") + "</section>";
-  h += '<div class="detail-actions">' + (unit(skill, r.key) ? '<button class="tinybtn" data-act="go" data-v="' + skill + "/t/" + esc(r.key) + '">' + tr("pf.d.redo") + "</button>" : "") + '<button class="tinybtn danger" data-act="prundel" data-id="' + id + '">' + icons.trash + " " + tr(ask === "run" ? "pf.d.delq" : "pf.d.del") + "</button></div>";
+  h += '<div class="detail-actions">' + (unit(skill, r.key) ? '<button class="tinybtn" data-act="go" data-v="' + skill + "/t/" + esc(r.key) + '">' + tr("pf.d.redo") + "</button>" : "") + (!sp && p.text && p.ev ? '<button class="tinybtn" data-act="pcopy" data-v="' + partIx + '" data-id="' + id + '">' + icons.copy + " " + tr("pf.f.again") + "</button>" : "") + '<button class="tinybtn danger" data-act="prundel" data-id="' + id + '">' + icons.trash + " " + tr(ask === "run" ? "pf.d.delq" : "pf.d.del") + "</button></div>";
   return h;
 }
 function cmpView(skill, a, b) {
@@ -477,12 +604,13 @@ function cmpView(skill, a, b) {
 function setEval(r, i, ev) { r.parts[i].ev = ev; save(); manual = false; WK.toast(tr("pf.d.saved")); WK.render(true); }
 function lines(id) { return el(id).value.split("\n").map(function (s) { return s.replace(/^[-•*\s]+/, "").trim(); }).filter(Boolean); }
 Object.assign(A, {
-  ppart: function (i) { partIx = +i; manual = false; WK.render(true); },
+  ppart: function (i) { partIx = +i; manual = false; side = "ok"; showOld = false; ask = null; WK.render(true); },
   peval: function (v, id) {
     var raw = el("pfPaste").value, res = parseEval(raw), r = run(id), p = r.parts[partIx];
     if (!res) { WK.toast(tr("pf.d.bad"), 6000); return; }
     // se hai incollato tutta la risposta, tengo anche la correzione completa
     if (res.rest.length > 200) { if (r.skill === "schreiben" && !p.corr) p.corr = res.rest.slice(0, 30000); else if (r.skill === "sprechen" && !r.recap) r.recap = res.rest.slice(0, 30000); }
+    if (res.fix && r.skill === "schreiben") { p.fix = res.fix; side = "ok"; }
     el("pfPaste").value = "";
     setEval(r, partIx, res.ev);
   },
@@ -621,6 +749,7 @@ Object.assign(A, {
     if (p[0] === "g") return groupView(skill, p[1] === "k" ? "k" : +p[1] || 1);
     if (p[0] === "t") return introView(skill, id);
     if (p[0] === "room" && skill === "schreiben") return roomView(id);
+    if (p[0] === "alle") return allView(skill);
     if (p[0] === "run") return runView(skill, p[1]);
     if (p[0] === "cmp") return cmpView(skill, p[1], p[2]);
     return homeView(skill);
@@ -629,8 +758,8 @@ Object.assign(A, {
   WK.after[skill] = function (r) { if (prev) prev(r); if (room && el("room")) enterRoom(); };
   WK.leave[skill] = function (to) {
     leaveRoom(); saveSpeak(); swStop(); clearTimeout(spT);
-    ask = null; manual = false; partIx = 0;
-    if (String(to).split("/")[0] !== skill) { tasks(skill).forEach(function (t) { S().seen[t.id] = 1; }); save(); }
+    ask = null; manual = false; partIx = 0; side = "ok"; showOld = false; confirmSame = false;
+    if (String(to).split("/")[0] !== skill) { allG = ""; tasks(skill).forEach(function (t) { S().seen[t.id] = 1; }); save(); }
   };
   function fresh() { return tasks(skill).filter(function (t) { return !t.own && !S().seen[t.id]; }); }
   function open() { return Object.keys(drafts(skill)).map(function (k) { return { u: unit(skill, k), d: drafts(skill)[k] }; }).filter(function (x) { return x.u; }).sort(function (a, b) { return b.d.at - a.d.at; })[0]; }
@@ -649,6 +778,6 @@ Object.assign(A, {
   };
 });
 WK.onWipe.push(function () { leaveRoom(true); });
-WK._pf = { words: words, match: match, writePrompt: writePrompt, speakPrompt: speakPrompt, unit: unit, grade: grade, fromText: fromText, runsOf: runsOf };
+WK._pf = { words: words, match: match, writePrompt: writePrompt, speakPrompt: speakPrompt, unit: unit, grade: grade, fromText: fromText, diff: diff, cleanFix: cleanFix, runsOf: runsOf };
 Promise.all([WK.loadData("aufgaben"), WK.loadData("grammatik")]).then(function () { WK.softRender(); });
 });

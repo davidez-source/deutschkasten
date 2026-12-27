@@ -24,6 +24,7 @@ Lancialo dalla cartella del progetto, aspetta la scritta «Serving HTTP» (può 
 | `js/home.js` | schermata Start: la frase, i sei verbi e che cosa propone ognuno |
 | `js/lesen.js`, `js/hoeren.js` | Lesen (con il lettore) e Hören |
 | `js/filter.js` | filtri di Lesen e Hören: livello e chip |
+| `js/doppelt.js` | parole doppie: le riconosce quando raccogli o importi, e le unisce nel Lessico |
 | `js/sammlung.js` | raccolta di parole e frasi, richiesta per l'IA, importazione |
 | `js/pruefung.js` | Schreiben e Sprechen |
 | `js/grammatik.js` | corso di grammatica: lezioni, prove di unità, ripasso misto |
@@ -92,6 +93,16 @@ I quiz si basano su una trascrizione, mai sul titolo. Nella pagina di un episodi
 ## La raccolta
 
 Mentre legge o ascolta, chi usa l'app mette da parte parole e frasi grezze. «Copia tutto per l'IA» copia l'elenco insieme alla richiesta, con i campi da compilare e un file d'esempio. Il file che l'IA restituisce si importa dalla stessa pagina o da ⋯ → Backup, con anteprima. Il testo della richiesta è in `js/i18n.js`, alle righe `sm.ai`.
+
+## Parole doppie
+
+Una parola che c'è già viene fermata tre volte: quando la si raccoglie, nella richiesta per l'IA (che riceve l'elenco delle parole presenti) e nell'anteprima dell'importazione. `js/doppelt.js` riconosce anche plurali, forme femminili, tempi del verbo, «sich», «etwas» e la preposizione. Le parole solo simili (altro articolo, altra categoria, altra traduzione) restano fuori finché chi usa l'app non decide.
+
+I doppioni già presenti, compresi quelli che nascono quando la classe aggiunge una parola inserita prima a mano, si uniscono da Lessico o da ⋯ → Lessico e dati → «Controllo doppioni». Resta la scheda della classe, con note, esempi e ripassi di tutte e due.
+
+## Correzioni di Schreiben
+
+Il riquadro che l'IA restituisce contiene anche il testo corretto, sempre come ultima voce. Le parti in grassetto le calcola l'app confrontandolo con il testo di partenza: all'IA si chiede di non segnare nulla. Per le prove valutate prima c'è una richiesta breve nella pagina della prova. Tutte le prove svolte sono in Schreiben (o Sprechen) → «Le tue prove».
 
 ## Corso di grammatica
 

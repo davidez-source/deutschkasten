@@ -2,12 +2,15 @@
    Raccolta — parole e frasi grezze, copiate leggendo o ascoltando.
    Restano qui in attesa: "Copia per l'IA" prepara la richiesta completa,
    l'IA restituisce un file con tutte le specifiche e l'app lo importa.
-   Dati: dk_raccolta = { n, list: [{ id, t, at, src: { k, url, title, pod, ep, t } }] }
+   Le parole che ci sono già (js/doppelt.js) vengono fermate tre volte: quando
+   le raccogli, nella richiesta per l'IA e nell'anteprima dell'importazione.
+   Dati: dk_raccolta = { n, list: [{ id, t, at, keep, src: { k, url, title, pod, ep, t } }] }
+         keep = c'era già, ma la vuoi lo stesso
    ================================================================= */
 (window.WK_MODULES = window.WK_MODULES || []).push(function (WK) {
 "use strict";
 var tr = WK.tr, esc = WK.esc, icons = WK.icons, store = WK.store, el = WK.el, A = WK.ACTIONS;
-var MAXLEN = 1500, delAsk = null, pv = null;   // pv: { list: [{ d, twin, on }], drop }
+var MAXLEN = 1500, delAsk = null, held = null, pv = null;   // held: parola fermata perché c'è già; pv: { list: [{ d, twin, act }], drop }, act = add | skip | merge
 
 WK.normalize.raccolta = function () {
   var s = store.raccolta = store.raccolta && typeof store.raccolta === "object" ? store.raccolta : {};
@@ -28,11 +31,16 @@ function R() { return store.raccolta; }
 function save() { WK.save("raccolta"); }
 WK.samCount = function () { return R().list.length; };
 
-function add(text, src) {
-  var t = String(text || "").replace(/\s+/g, " ").trim().slice(0, MAXLEN);
+function here() { return WK.state.tab + "/" + (WK.state.r || ""); }
+function known(t) { return WK.known ? WK.known(t) : WK.findDuplicate({ german: t }); }
+function add(text, src, keep) {
+  var t = String(text || "").replace(/\s+/g, " ").trim().slice(0, MAXLEN), it;
+  held = null;
   if (!t) return false;
   if (R().list.some(function (x) { return WK.fold(x.t) === WK.fold(t); })) { WK.toast(tr("sm.dup")); return true; }
-  R().list.push({ id: ++R().n, t: t, at: Date.now(), src: src || null });
+  it = keep ? null : known(t);
+  if (it) { held = { t: t, src: src || null, it: it, at: here() }; return false; }
+  R().list.push(Object.assign({ id: ++R().n, t: t, at: Date.now(), src: src || null }, keep ? { keep: true } : {}));
   save();
   WK.toast(tr("sm.added", { x: t.length > 40 ? t.slice(0, 40) + "…" : t }));
   return true;
@@ -42,12 +50,16 @@ function add(text, src) {
 var cur = null;    // fonte della pagina aperta
 WK.capBar = function (src, own) {
   cur = src || null;
+  if (held && held.at !== here()) held = null;
   var n = R().list.length;
   return '<section class="capbar"><div class="caprow"><textarea id="capText" rows="1" lang="de" placeholder="' + tr("sm.ph") + '" aria-label="' + tr("sm.ph") + '"></textarea><button class="btn" data-act="smadd">' + tr("sm.add") + "</button></div>" +
     '<div class="capfoot"><button class="tinybtn" data-act="smpaste">' + icons.copy + " " + tr("sm.paste") + '</button><button class="tinybtn" data-act="smcard">' + tr("sm.card") + "</button>" +
-    (own ? "" : '<button class="tinybtn capgo" data-act="go" data-v="sammlung">' + tr("sm.t") + ' <b id="capN">' + n + "</b></button>") + "</div></section>";
+    (own ? "" : '<button class="tinybtn capgo" data-act="go" data-v="sammlung">' + tr("sm.t") + ' <b id="capN">' + n + "</b></button>") + '</div><div class="capnote" id="capNote" role="status">' + heldHtml() + "</div></section>";
 };
-function refresh() { var n = el("capN"); if (n) n.textContent = R().list.length; if (WK.state.tab === "sammlung") WK.render(true); }
+function heldHtml() {
+  return held ? '<p>' + tr("sm.known", { x: "<b lang=\"de\">" + esc(WK.headword(held.it)) + "</b>" }) + " <span>" + esc(held.it.italian) + '</span></p><div><button class="tinybtn" data-act="smkeep">' + tr("sm.known.add") + '</button><button class="tinybtn" data-act="smdrop">' + tr("sm.known.ok") + "</button></div>" : "";
+}
+function refresh() { var n = el("capN"), k = el("capNote"); if (k) k.innerHTML = heldHtml(); if (n) n.textContent = R().list.length; if (WK.state.tab === "sammlung") WK.render(true); }
 function srcNow() { return cur ? Object.assign({}, typeof cur === "function" ? cur() : cur) : null; }
 function clip() {
   try { return navigator.clipboard.readText().then(function (t) { return t; }, function () { return null; }); }
@@ -61,6 +73,8 @@ Object.assign(A, {
     if (i.value.trim()) { add(i.value, srcNow()); i.value = ""; refresh(); return; }
     clip().then(function (t) { if (t && t.trim()) { add(t, srcNow()); refresh(); } else needText(); });
   },
+  smkeep: function () { if (held) { add(held.t, held.src, true); refresh(); } },
+  smdrop: function () { held = null; refresh(); },
   smpaste: function () { clip().then(function (t) { var i = el("capText"); if (t && t.trim() && i) { i.value = t.trim().slice(0, MAXLEN); i.focus(); } else needText(); }); },
   smcard: function () {
     var i = el("capText"), t = i ? i.value.replace(/\s+/g, " ").trim() : "", src = srcNow(), m = /^(der|die|das)\s+(.+)$/i.exec(t), f = { srcs: src ? [src] : [] };
@@ -84,8 +98,9 @@ var EXAMPLE = { app: "deutschkasten", type: "raccolta", version: 1, items: [
 function prompt() {
   var topics = WK.allTopics(), ex = WK.clone(EXAMPLE);
   ex.items.forEach(function (x, i) { x.topics = topics[i] ? [topics[i]] : []; });
-  return tr("sm.ai") + "\n\n" + tr("sm.ai.fields") + "\n\n" + tr("sm.ai.topics") + "\n" + topics.join(" | ") + "\n\n" + tr("sm.ai.ex") + "\n" + JSON.stringify(ex, null, 1) + "\n\n" + tr("sm.ai.list", { n: R().list.length }) + "\n" +
-    R().list.map(function (x) { return x.id + ". " + x.t + (x.src && x.src.title ? "\n   [" + tr("sm.ai.from") + ": " + x.src.title + "]" : ""); }).join("\n");
+  var have = WK.knownList ? tr("sm.ai.have") + "\n" + WK.knownList().join(", ") + "\n\n" : "";
+  return tr("sm.ai") + "\n\n" + tr("sm.ai.fields") + "\n\n" + tr("sm.ai.topics") + "\n" + topics.join(" | ") + "\n\n" + have.trim() + "\n\n" + tr("sm.ai.ex") + "\n" + JSON.stringify(ex, null, 1) + "\n\n" + tr("sm.ai.list", { n: R().list.length }) + "\n" +
+    R().list.map(function (x) { return x.id + ". " + x.t + (x.src && x.src.title ? "\n   [" + tr("sm.ai.from") + ": " + x.src.title + "]" : "") + (x.keep ? "\n   [" + tr("sm.ai.keep") + "]" : ""); }).join("\n");
 }
 
 /* ---------------- lettura della risposta ---------------- */
@@ -126,33 +141,53 @@ function read(d) {
     if (!w) { out.drop++; return; }
     if (seen[k]) return;
     seen[k] = 1;
-    out.list.push({ d: w, twin: !!WK.findDuplicate(w), on: true });
+    // una parola che c'è già o che somiglia a un'altra resta fuori finché non decidi tu
+    var t = WK.twin ? WK.twin(w) : null, same = t ? null : WK.findDuplicate(w);
+    if (same) t = { it: same, kind: "same", why: "same" };
+    out.list.push({ d: w, twin: t, act: t ? "skip" : "add" });
   });
   return out;
 }
 // d: contenuto del file o testo incollato
 WK.samImport = function (d) {
   var r = read(typeof d === "string" ? parse(d) : d);
-  if (!r || (!r.list.length && !r.drop)) { WK.toast(tr("sm.bad")); return false; }
+  if (r && !r.list.length && !r.drop) { WK.toast(tr("sm.nonew"), 6000); return true; }
+  if (!r) { WK.toast(tr("sm.bad")); return false; }
   if (!r.list.length) { WK.toast(tr("sm.alldrop", { n: r.drop })); return false; }
   pv = r; preview(false);
   return true;
 };
 WK.isSam = function (d) { return !!d && typeof d === "object" && (Array.isArray(d) || d.type === "raccolta" || (Array.isArray(d.items) && !d.srs && !d.modules)); };
 function preview(keep) {
-  var on = pv.list.filter(function (x) { return x.on; }), twins = on.filter(function (x) { return x.twin; }).length;
-  WK.openSheet(WK.sheetHead(tr("sm.pv")) + '<p class="setnote" style="margin:0 0 6px">' + tr("sm.pv.p") + (pv.drop ? " " + tr("sm.pv.drop", { n: pv.drop }) : "") + "</p>" + '<div class="pvlist">' + pv.list.map(function (x, i) {
-    var w = x.d;
-    return '<button class="pvrow' + (x.on ? " on" : "") + '" aria-pressed="' + x.on + '" data-act="smpick" data-v="' + i + '" style="--g:' + WK.genderVar(w) + '"><i>' + (x.on ? "✓" : "") + "</i><span><b>" + esc(WK.headword(w)) + "</b><small>" + esc(w.italian) + "</small></span>" + (x.twin ? '<span class="pill">' + tr("sm.pv.twin") + "</span>" : "") + "</button>";
-  }).join("") + "</div>" + (twins ? '<p class="setnote">' + tr("sm.pv.twins") + "</p>" : "") +
-    '<div class="sheet-actions"><button class="btn ghost" data-act="closesheet">' + tr("ok.cancel") + '</button><button class="btn" data-act="smimport"' + (on.length ? "" : " disabled") + ">" + tr("sm.pv.go", { n: on.length }) + "</button></div>", keep);
+  function of(k) { return pv.list.map(function (x, i) { return { x: x, i: i }; }).filter(function (r) { return (r.x.twin ? r.x.twin.kind : "new") === k; }); }
+  function n(act) { return pv.list.filter(function (x) { return x.act === act; }).length; }
+  // parola simile o già presente: le due schede a confronto e tre scelte
+  function choice(r) {
+    var x = r.x;
+    return '<div class="pvtwin"><p>' + WK.dupWhy(x.twin) + "</p>" + WK.dupCards([{ it: x.d, tag: tr("sm.pv.tnew") }, { it: x.twin.it, tag: tr("sm.pv.thave") }]) +
+      '<div class="seg three" role="group">' + ["skip", "merge", "add"].map(function (a) { return '<button class="' + (x.act === a ? "on" : "") + '" aria-pressed="' + (x.act === a) + '" data-act="smact" data-v="' + a + '" data-id="' + r.i + '">' + tr("sm.c." + a) + "</button>"; }).join("") + "</div></div>";
+  }
+  var fresh = of("new"), near = of("near"), same = of("same"), a = n("add"), m = n("merge"), open = WK.$(".pvsame"), wide = open ? open.open : !fresh.length && !near.length;
+  var h = WK.sheetHead(tr("sm.pv")) + '<p class="setnote" style="margin:0 0 6px">' + (fresh.length ? tr("sm.pv.p") : tr("sm.pv.none")) + (pv.drop ? " " + tr("sm.pv.drop", { n: pv.drop }) : "") + "</p>";
+  if (fresh.length) h += '<div class="subh">' + tr("sm.pv.new", { n: fresh.length }) + '</div><div class="pvlist">' + fresh.map(function (r) {
+    var w = r.x.d, on = r.x.act === "add";
+    return '<button class="pvrow' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-act="smpick" data-v="' + r.i + '" style="--g:' + WK.genderVar(w) + '"><i>' + (on ? "✓" : "") + "</i><span><b>" + esc(WK.headword(w)) + "</b><small>" + esc(w.italian) + "</small></span></button>";
+  }).join("") + "</div>";
+  if (near.length) h += '<div class="subh">' + tr("sm.pv.near", { n: near.length }) + '</div><p class="setnote" style="margin:0 4px 4px">' + tr("sm.pv.near.p") + "</p>" + near.map(choice).join("");
+  if (same.length) h += '<details class="pvsame"' + (wide ? " open" : "") + "><summary>" + tr("sm.pv.same", { n: same.length }) + "</summary>" + same.map(choice).join("") + "</details>";
+  if (near.length || same.length) h += '<p class="setnote">' + tr("sm.pv.how") + "</p>";
+  h += '<div class="sheet-actions"><button class="btn ghost" data-act="closesheet">' + tr("ok.cancel") + '</button><button class="btn" data-act="smimport">' + (a && m ? tr("sm.pv.both", { a: a, m: m }) : a ? tr("sm.pv.go", { n: a }) : m ? tr("sm.pv.merge", { n: m }) : tr("sm.pv.skip")) + "</button></div>";
+  WK.openSheet(h, keep);
 }
 Object.assign(A, {
-  smpick: function (v) { pv.list[+v].on = !pv.list[+v].on; preview(true); },
+  smpick: function (v) { var x = pv.list[+v]; x.act = x.act === "add" ? "skip" : "add"; preview(true); },
+  smact: function (v, i) { pv.list[+i].act = v; preview(true); },
   smimport: function () {
-    var r = WK.addWords(pv.list.filter(function (x) { return x.on; }).map(function (x) { return x.d; }));
+    if (!pv) return;
+    var had = pv.list.filter(function (x) { return x.twin && x.act === "skip"; }).length;
+    var r = WK.addWords(pv.list.filter(function (x) { return x.act !== "skip"; }).map(function (x) { return { d: x.d, into: x.act === "merge" ? x.twin.it.id : null, apart: !!x.twin }; }));
     pv = null; WK.closeSheet(); WK.render(true);
-    var msg = [r.added ? tr("sm.done.add", { n: r.added }) : "", r.merged ? tr("sm.done.merge", { n: r.merged }) : ""].filter(Boolean).join(" ");
+    var msg = [r.added ? tr("sm.done.add", { n: r.added }) : "", r.merged ? tr("sm.done.merge", { n: r.merged }) : "", !r.added && !r.merged ? tr("sm.done.none") : "", had ? tr("sm.done.had", { n: had }) : ""].filter(Boolean).join(" ");
     if (!R().list.length) { WK.toast(msg); return; }
     WK.openSheet(WK.sheetHead(tr("sm.done")) + '<p style="margin:0;color:var(--ink-2);line-height:1.5">' + msg + " " + tr("sm.done.p", { n: R().list.length }) + '</p><div class="sheet-actions"><button class="btn" data-act="closesheet">' + tr("sm.keep") + '</button><button class="btn ghost" data-act="smclear">' + tr("sm.clear") + "</button></div>");
   },
@@ -177,15 +212,15 @@ WK.views.sammlung = function () {
   if (!n) h += '<div class="empty"><strong>' + tr("sm.none") + "</strong><p>" + tr("sm.none.p") + "</p></div>";
   else {
     h += '<div class="resultline"><span>' + tr("sm.n", { n: n }) + '</span><button class="linkbtn" data-act="smclear">' + tr("sm.clear") + '</button></div><div class="samlist">' + list.map(function (x) {
-      var ask = delAsk === String(x.id), s = x.src;
-      return '<div class="samrow"><span><b lang="de">' + esc(x.t) + "</b><small>" + esc([s && s.title, WK.fmtDate(new Date(x.at).toISOString())].filter(Boolean).join(" · ")) + '</small></span><button class="tinybtn danger" data-act="smdel" data-id="' + x.id + '" aria-label="' + tr("ok.delete") + '">' + icons.trash + (ask ? " " + tr("pf.d.delq") : "") + "</button></div>";
+      var ask = delAsk === String(x.id), s = x.src, it = known(x.t);
+      return '<div class="samrow"><span><b lang="de">' + esc(x.t) + "</b><small>" + esc([s && s.title, WK.fmtDate(new Date(x.at).toISOString())].filter(Boolean).join(" · ")) + "</small>" + (it ? '<small class="samhave">' + tr("sm.known", { x: esc(WK.headword(it)) }) + "</small>" : "") + '</span><button class="tinybtn danger" data-act="smdel" data-id="' + x.id + '" aria-label="' + tr("ok.delete") + '">' + icons.trash + (ask ? " " + tr("pf.d.delq") : "") + "</button></div>";
     }).join("") + "</div>";
   }
   h += '<section class="panel"><h3>' + tr("sm.s1") + "</h3><p>" + tr("sm.s1.p") + '</p><button class="btn block" data-act="smcopy"' + (n ? "" : " disabled") + ">" + icons.copy + " " + tr("sm.copy") + "</button></section>";
   h += '<section class="panel"><h3>' + tr("sm.s2") + "</h3><p>" + tr("sm.s2.p") + '</p><button class="btn ghost block" data-act="smfile">' + tr("sm.file") + '</button><textarea class="bigpaste" id="smPaste" placeholder="' + tr("sm.pasteph") + '" aria-label="' + tr("sm.pasteph") + '"></textarea><button class="btn ghost block" data-act="smread">' + tr("sm.check") + "</button></section>";
   return h + '<p class="setnote">' + tr("sm.backup") + "</p>";
 };
-WK.leave.sammlung = function () { delAsk = null; };
+WK.leave.sammlung = function () { delAsk = null; held = null; };
 // un testo lungo appena incollato non va perso per un aggiornamento di fondo
 WK.busy.push(function () { var i = el("smPaste") || el("capText"); return !!(i && i.value.trim()); });
 WK._sam = { read: read, parse: parse, prompt: prompt, add: add };
