@@ -79,7 +79,6 @@ var D = {
 
   /* ---- area personale ---- */
   "prof.title": ["La tua area", "Dein Bereich"],
-  "prof.edit": ["Cambia nome", "Name ändern"],
   "prof.noname": ["Aggiungi il tuo nome", "Namen hinzufügen"],
   "prof.words": ["Parole", "Wörter"],
   "prof.all": ["Tutte le sezioni", "Alle Bereiche"],
@@ -155,6 +154,7 @@ var D = {
 
   /* ---- impostazioni ---- */
   "set.title": ["Impostazioni", "Einstellungen"],
+  "set.sub": ["L’app come la vuoi tu", "Die App, wie du sie magst"],
   "set.you": ["Profilo e lingua", "Profil und Sprache"],
   "set.nick": ["Nome o nickname", "Name oder Spitzname"],
   "set.nick.h": ["Compare nel saluto della schermata iniziale.", "Erscheint in der Begrüßung auf der Startseite."],
@@ -571,7 +571,7 @@ var D = {
   "mv.q": ["Usavi il Wortschatzkasten?", "Hast du den Wortschatzkasten benutzt?"],
   "mv.p": ["Porta qui progressi, parole tue e streak: d’ora in poi basta quest’app.", "Nimm Fortschritt, eigene Wörter und Serie mit: Ab jetzt reicht diese App."],
   "mv.skip": ["Nascondi", "Ausblenden"],
-  "mv.later": ["Nascosto. Trovi «Importa un backup» in ⋯ → Backup.", "Ausgeblendet. Du findest „Backup importieren“ unter ⋯ → Backup."],
+  "mv.later": ["Nascosto. Trovi «Importa un backup» nella tua area (l’icona in alto a sinistra) → Impostazioni → Backup.", "Ausgeblendet. Du findest „Backup importieren“ in deinem Bereich (Symbol oben links) → Einstellungen → Backup."],
   "mv.t": ["Porta qui i tuoi progressi", "Fortschritt übernehmen"],
   "mv.1": ["Apri il Wortschatzkasten dove lo usi di solito: la sua icona, o lo stesso browser.", "Öffne den Wortschatzkasten dort, wo du ihn sonst benutzt: über sein Symbol oder im selben Browser."],
   "mv.2": ["Vai in <b>Progressi → Impostazioni e dati</b> e tocca <b>Esporta un backup completo</b>. Salva il file sul telefono.", "Geh auf <b>Progressi → Impostazioni e dati</b> und tippe auf <b>Esporta un backup completo</b>. Speichere die Datei auf dem Gerät."],

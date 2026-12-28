@@ -15,7 +15,7 @@ html:is([data-theme="dark"], [data-theme="notte"], [data-theme="oceano"], [data-
   --wash: 9%;
   --c-woerter: #6BD8A9; --c-lesen: #82B2FF; --c-hoeren: #C6A4FF; --c-sprechen: #F3CC55; --c-schreiben: #FF9187;
 }
-body:is([data-page^="lessico"], [data-page^="ripasso"], [data-page^="uebungen"], [data-page^="progressi"], [data-page^="quiz"], [data-page^="grammatik"], [data-page^="sammlung"]) { --c: var(--c-woerter); --t: var(--t-woerter); --bg: color-mix(in srgb, var(--t) var(--wash), var(--bg0)); }
+body:is([data-page^="lessico"], [data-page^="ripasso"], [data-page^="uebungen"], [data-page^="quiz"], [data-page^="grammatik"], [data-page^="doppioni"]) { --c: var(--c-woerter); --t: var(--t-woerter); --bg: color-mix(in srgb, var(--t) var(--wash), var(--bg0)); }
 body[data-page^="lesen"] { --c: var(--c-lesen); --t: var(--t-lesen); }
 body[data-page^="hoeren"] { --c: var(--c-hoeren); --t: var(--t-hoeren); }
 body[data-page^="sprechen"] { --c: var(--c-sprechen); --t: var(--t-sprechen); }
@@ -23,6 +23,8 @@ body[data-page^="schreiben"] { --c: var(--c-schreiben); --t: var(--t-schreiben);
 /* la pagina prende un velo del colore della sezione */
 body:is([data-page^="lesen"], [data-page^="hoeren"], [data-page^="sprechen"], [data-page^="schreiben"]) { --bg: color-mix(in srgb, var(--t) var(--wash), var(--bg0)); }
 body:is([data-page^="lesen"], [data-page^="hoeren"], [data-page^="sprechen"], [data-page^="schreiben"]) .brand h1::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 7px; border-radius: 50%; background: var(--t); vertical-align: 2px; }
+/* l'area personale non è una sezione: resta neutra */
+body:is([data-page^="progressi"], [data-page^="sammlung"], [data-page^="einstellungen"]) { --c: var(--ink); --t: var(--ink-3); }
 body[data-page^="hoeren"] .playbtn { background: var(--c); }
 button, a { -webkit-tap-highlight-color: transparent; }
 a.btn { text-decoration: none; align-items: center; justify-content: center; gap: 8px; }
@@ -76,7 +78,10 @@ body[data-page="start"] .brand p { color: inherit; font-size: 13.5px; }
 body[data-page="start"] .topbar-actions { align-items: center; gap: 4px; }
 body[data-page="start"] .topbar .iconbtn, .avatar { border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent); background: none; color: inherit; }
 body[data-page="start"] .topbar .iconbtn { height: 42px; min-width: 42px; padding: 0; font-size: 17px; }
-.avatar { width: 42px; height: 42px; padding: 0; flex: none; border-radius: 50%; font: inherit; font-size: 18px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.avatar { width: 42px; height: 42px; padding: 0; flex: none; border-radius: 50%; font: inherit; font-size: 18px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; position: relative; }
+.topbar > .avatar { color: var(--ink); } body[data-page="start"] .topbar > .avatar { color: inherit; }
+.avdot { position: absolute; top: -2px; right: -2px; width: 11px; height: 11px; border-radius: 50%; background: var(--c); border: 2px solid var(--bg); }
+body[data-page="start"] .avdot { background: var(--sz-key); border-color: var(--sz-bg); }
 .avatar svg { width: 23px; height: 23px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; }
 .wgstreak { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 16px; font-variant-numeric: tabular-nums; min-height: var(--tap); min-width: 50px; }
 .wgstreak .flame, .wgstreak .flame.flame-idle { color: inherit; filter: none; opacity: 1; } .wgstreak .flame.flame-idle { opacity: .6; }
@@ -144,8 +149,8 @@ body[data-page="start"] .tab .badge { background: var(--sz-key); color: var(--sz
 .moditem small { display: block; font-size: 12.5px; color: var(--ink-2); margin-top: 1px; }
 
 /* --- elenchi di righe (esercizi, schede, podcast, tracce) --- */
-.seg.area { margin: 4px 0 12px; } .seg.area button { min-height: 40px; }
-@media (max-width: 359px) { .seg.area { gap: 2px; } .seg.area button { font-size: 11.5px; padding: 8px 0; } }
+.seg.area { margin: 4px 0 12px; } .seg.area button { min-height: 40px; } .seg.area b { font-variant-numeric: tabular-nums; opacity: .7; margin-left: 2px; }
+@media (max-width: 359px) { .seg.area { gap: 2px; } .seg.area.three button { font-size: 12px; padding: 8px 0; } }
 .movecard { display: flex; align-items: stretch; margin: 0 0 12px; border: 1px solid color-mix(in srgb, var(--t) 42%, var(--line)); border-radius: 12px; background: color-mix(in srgb, var(--t) 11%, var(--surface)); }
 .movecard button { border: 0; background: none; color: inherit; font: inherit; text-align: left; min-height: var(--tap); padding: 10px 0 11px 13px; flex: 1; min-width: 0; }
 .movecard b { display: block; font-size: 14.5px; line-height: 1.3; } .movecard small { display: block; font-size: 12.5px; line-height: 1.35; color: var(--ink-2); margin-top: 2px; }

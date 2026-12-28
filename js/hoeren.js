@@ -994,7 +994,7 @@ WK.leave.hoeren = function (to) {
   if (el("hTx")) saveTx(WK.state.r.slice(5));
   if (String(to).split("/")[0] !== "hoeren") { H().seen = WK.today(); save(); }
 };
-["start", "lessico", "uebungen", "ripasso", "quiz", "grammatik", "progressi", "lesen", "schreiben", "sprechen"].forEach(function (tab) {
+["start", "lessico", "uebungen", "ripasso", "quiz", "grammatik", "progressi", "sammlung", "einstellungen", "lesen", "schreiben", "sprechen"].forEach(function (tab) {
   var prev = WK.after[tab];
   WK.after[tab] = function (r) { if (prev) prev(r); ui(); };
 });

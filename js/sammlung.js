@@ -208,7 +208,7 @@ Object.assign(A, {
 /* ---------------- pagina ---------------- */
 WK.views.sammlung = function () {
   var list = R().list.slice().reverse(), n = list.length;
-  var h = WK.topbar(tr("sm.t"), tr("sm.sub")) + WK.capBar(null, true);
+  var h = WK.profHead("sammlung", tr("sm.sub")) + WK.capBar(null, true);
   if (!n) h += '<div class="empty"><strong>' + tr("sm.none") + "</strong><p>" + tr("sm.none.p") + "</p></div>";
   else {
     h += '<div class="resultline"><span>' + tr("sm.n", { n: n }) + '</span><button class="linkbtn" data-act="smclear">' + tr("sm.clear") + '</button></div><div class="samlist">' + list.map(function (x) {

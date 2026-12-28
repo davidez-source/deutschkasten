@@ -719,6 +719,7 @@ html[data-theme="crepuscolo"] {
   content: ""; width: 8px; height: 8px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3);
   transform: rotate(45deg) translate(-2px,-2px); transition: transform .2s; flex: none;
 }
+.setgroup > summary:not(:has(small))::after { margin-left: auto; }
 .setgroup[open] > summary::after { transform: rotate(225deg) translate(-2px,-1px); }
 .setgroup-body { padding: 2px 13px 12px; border-top: 1px solid var(--line); }
 .setrow { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
@@ -1566,8 +1567,7 @@ function backupCheck(force) {
       if (savedToFolder) bkMeta.fileAt = bkMeta.lastAt;
       saveBkMeta();
       bkRunning = false;
-      if (sheetEl && sheetEl.querySelector("#setMark")) openSettings();
-      if (!rv && !sheetEl && !streakOpen) softRender();
+      if ((!rv || state.tab === "einstellungen") && !sheetEl && !streakOpen) softRender();
       return true;
     }, function () { bkRunning = false; return false; });
 }
@@ -1594,7 +1594,6 @@ function saveBackupFile() {
       if (!ok) downloadJson(payload, BK_FILE);
       bkMeta.filePending = false; bkMeta.fileAt = Date.now(); saveBkMeta();
       toast(ok ? tr("bk.savedfolder") : tr("bk.downloaded"));
-      if (sheetEl && sheetEl.querySelector("#setMark")) openSettings();
       softRender();
     });
   });
@@ -1604,7 +1603,7 @@ function pickBackupFolder() {
   window.showDirectoryPicker({ mode: "readwrite" }).then(function (h) {
     bkMeta.dirName = h.name || tr("bk.folder"); saveBkMeta();
     return idbPut("bkdir", h);
-  }).then(function () { toast(tr("bk.folderset")); openSettings(); }).catch(function () {});
+  }).then(function () { toast(tr("bk.folderset")); refreshSettings(); }).catch(function () {});
 }
 function fmtStamp(ms) {
   var d = new Date(ms), p = function (n) { return String(n).padStart(2, "0"); };
@@ -1756,7 +1755,7 @@ function undoImport() {
     if (bkMeta.preSync && WK.sync) WK.sync.leave();
     applyBackup(d, "replace", all);
     bkMeta.preImportAt = 0; bkMeta.preSync = false; saveBkMeta(); idbPut("preimport", null).catch(function () {});
-    applyTheme(); openSettings(); render();
+    applyTheme(); render(true);
     toast(tr("bk.undone"));
   }).catch(function () { toast(tr("bk.unread")); });
 }
@@ -1822,10 +1821,8 @@ function rowLink(act, title, small, cls) {
 function pickBtn(act, v, label, on) {
   return '<button class="pick ' + (on ? "on" : "") + '" aria-pressed="' + !!on + '" data-act="' + act + '" data-v="' + v + '">' + label + "</button>";
 }
-function openSettings() {
-  var p = store.prefs, b;
-  var keep = !!(sheetEl && sheetEl.querySelector("#setMark"));
-  var h = '<span id="setMark" class="sr"></span>' + sheetHead(tr("set.title"));
+function viewEinstellungen() {
+  var p = store.prefs, b, h = profHead("einstellungen", tr("set.sub"));
 
   // --- profilo e lingua ---
   h += '<div class="field"><label for="setNick">' + tr("set.nick") + '</label><input id="setNick" maxlength="24" autocomplete="nickname" value="' + esc(p.nick) + '" placeholder="' + tr("home.nick.ph") + '" />' +
@@ -1901,9 +1898,15 @@ function openSettings() {
 
   h += '<div class="field" style="margin-top:14px"><label>' + tr("set.keys") + "</label>" +
     '<p style="font-size:13px;color:var(--ink-2);margin:0">' + tr("set.keys.p") + "</p></div>";
-  h += '<div class="sheet-actions"><button class="btn block" data-act="closesheet">' + tr("ok.done") + "</button></div>";
-  openSheet(h, keep);
-  initWheels(sheetEl);
+  return h;
+}
+// una scelta appena fatta si vede subito: la pagina si ridisegna dov'è e il fuoco resta sul comando toccato
+function refreshSettings() {
+  if (state.tab !== "einstellungen") return;
+  var a = document.activeElement, inside = a && el("app").contains(a), q = !inside ? "" : a.id ? "#" + a.id : a.dataset.act ? '[data-act="' + a.dataset.act + '"]' + (a.dataset.v ? '[data-v="' + a.dataset.v + '"]' : "") : "";
+  render(true);
+  var b = q && $(q);
+  if (b) b.focus({ preventScroll: true });
 }
 function sheetHead(title, act) {
   return '<div class="sheet-h"><h2>' + title + '</h2><button class="iconbtn" data-act="' + (act || "closesheet") + '" aria-label="' + tr("ok.close") + '">✕</button></div>';
@@ -2185,9 +2188,11 @@ if (darkQuery) {
    ================================================================= */
 
 var TABS = ["start", "woerter", "lesen", "hoeren", "schreiben", "sprechen"];
-// "woerter" è il Wortschatzkasten: quattro pagine affiancate, più quelle che si aprono da lì
-var AREA = ["lessico", "ripasso", "uebungen", "progressi"];
-var AREA_IN = { quiz: "uebungen", grammatik: "uebungen", sammlung: "lessico", doppioni: "lessico" };
+// "woerter" è il Wortschatzkasten: tre pagine affiancate, più quelle che si aprono da lì
+var AREA = ["lessico", "ripasso", "uebungen"];
+var AREA_IN = { quiz: "uebungen", grammatik: "uebungen", doppioni: "lessico" };
+// l'area personale si apre dall'iniziale in alto a sinistra: progressi, raccolta delle parole grezze, impostazioni
+var PROF = [["progressi", "ar.prog"], ["sammlung", "sm.t"], ["einstellungen", "set.title"]];
 var lastArea = "lessico";              // la voce "Wörter" riapre l'ultima pagina usata
 function inArea(t) { return AREA.indexOf(t) !== -1 || !!AREA_IN[t]; }
 var STUDY_TABS = ["lessico", "uebungen", "ripasso", "quiz", "grammatik"];
@@ -2205,16 +2210,26 @@ function renderTabs() {
 }
 function safeCall(f, a) { if (!f) return null; try { return f(a); } catch (e) { console.error(e); return null; } }
 
-// opts: back (freccia indietro, già attiva fuori dalle pagine principali) · left (html al posto della freccia) · actions (html prima di ⋯)
+// l'iniziale sta nello stesso punto in ogni pagina principale; il puntino dice che nella raccolta c'è qualcosa in attesa
+function avatarHtml() {
+  var nick = store.prefs.nick, n = WK.samCount ? WK.samCount() : 0;
+  return '<button class="avatar" data-act="go" data-v="progressi" aria-label="' + tr("home.profile") + (n ? ". " + tr("sm.t") + ": " + tr("sm.n", { n: n }) : "") + '">' + (nick ? esc(Array.from(nick)[0].toUpperCase()) : icons.user) + (n ? '<i class="avdot"></i>' : "") + "</button>";
+}
+function profHead(cur, sub) {
+  var n = WK.samCount ? WK.samCount() : 0;
+  return topbar(store.prefs.nick || tr("prof.title"), sub) + '<div class="seg area three" role="tablist" aria-label="' + tr("prof.title") + '">' + PROF.map(function (x) {
+    return '<button role="tab" class="' + (cur === x[0] ? "on" : "") + '" aria-selected="' + (cur === x[0]) + '" data-act="study" data-v="' + x[0] + '">' + tr(x[1]) + (x[0] === "sammlung" && n ? " <b>" + n + "</b>" : "") + "</button>";
+  }).join("") + "</div>";
+}
+
+// opts: back (freccia indietro, già attiva fuori dalle pagine principali; dove manca c'è l'iniziale) · actions (html a destra)
 function topbar(title, sub, opts) {
   opts = opts || {};
   var back = opts.back === undefined ? !!state.r || TABS.concat(AREA).indexOf(state.tab) === -1 : opts.back;
   return '<header class="topbar" id="topbar">' +
-    (opts.left || (back ? '<button class="iconbtn round" data-act="back" aria-label="' + tr("ok.back") + '">' + icons.back + "</button>" : "")) +
+    (back ? '<button class="iconbtn round" data-act="back" aria-label="' + tr("ok.back") + '">' + icons.back + "</button>" : avatarHtml()) +
     '<div class="brand"><h1>' + esc(title) + "</h1>" + (sub ? "<p>" + esc(sub) + "</p>" : "") + "</div>" +
-    '<div class="topbar-actions">' + (opts.actions || "") +
-      '<button class="iconbtn" data-act="settings" aria-label="' + tr("set.title") + '">⋯</button>' +
-    "</div></header>" + bkBannerHtml() + retBannerHtml();
+    (opts.actions ? '<div class="topbar-actions">' + opts.actions + "</div>" : "") + "</header>" + bkBannerHtml() + retBannerHtml();
 }
 function retBannerHtml() {
   if (!state.ret || STUDY_TABS.indexOf(state.tab) === -1) return "";
@@ -2259,7 +2274,7 @@ function goBack() {
   else go(state.r ? state.tab : AREA_IN[state.tab] || "start", { replace: true });
 }
 
-var VIEWS = { lessico: viewLessico, uebungen: viewUebungen, ripasso: viewRipasso, quiz: viewQuiz, progressi: viewProgressi };
+var VIEWS = { lessico: viewLessico, uebungen: viewUebungen, ripasso: viewRipasso, quiz: viewQuiz, progressi: viewProgressi, einstellungen: viewEinstellungen };
 function render(keep) {
   // una pagina con un sito aperto dentro non si ridisegna finché resta aperta
   if (keep === true && WK.still.some(function (f) { return safeCall(f); })) return;
@@ -2305,7 +2320,7 @@ function afterRender() {
 /* ---------------- 1. Lessico ---------------- */
 
 function studySwitch(cur) {
-  return '<div class="seg area" role="tablist" aria-label="' + tr("tab.woerter") + '">' + [["lessico", "lx.title"], ["ripasso", "ar.cards"], ["uebungen", "ex.title"], ["progressi", "ar.prog"]].map(function (x) {
+  return '<div class="seg area three" role="tablist" aria-label="' + tr("tab.woerter") + '">' + [["lessico", "lx.title"], ["ripasso", "ar.cards"], ["uebungen", "ex.title"]].map(function (x) {
     return '<button role="tab" class="' + (cur === x[0] ? "on" : "") + '" aria-selected="' + (cur === x[0]) + '" data-act="study" data-v="' + x[0] + '">' + tr(x[1]) + "</button>";
   }).join("") + "</div>";
 }
@@ -2885,8 +2900,8 @@ function viewProgressi() {
   var learning = items.filter(function (i) { var b = srsOf(i.id).box; return b > 0 && b < KNOWN_BOX; }).length;
   var fresh = items.length - known - learning;
 
-  var h = topbar(store.prefs.nick || tr("prof.title"), tr("pr.sub")) + studySwitch("progressi");
-  h += '<div class="proftools">' + '<button class="tinybtn" data-act="settings">' + icons.user + " " + tr(store.prefs.nick ? "prof.edit" : "prof.noname") + "</button></div>";
+  var h = profHead("progressi", tr("pr.sub"));
+  if (!store.prefs.nick) h += '<div class="proftools"><button class="tinybtn" data-act="nickask">' + icons.user + " " + tr("prof.noname") + "</button></div>";
   h += '<div class="section-h">' + tr("prof.words") + "</div>";
   h += '<div class="statgrid" style="margin-top:0">' +
     '<div class="statbox"><b>' + known + "</b><span>" + tr("pr.known") + "</span></div>" +
@@ -2944,7 +2959,10 @@ function openSheet(html, keepOpen) {
   document.body.style.overflow = "hidden";
 }
 function closeSheet() {
-  if (sheetEl) { sheetEl.remove(); sheetEl = null; document.body.style.overflow = ""; }
+  if (!sheetEl) return;
+  sheetEl.remove(); sheetEl = null; document.body.style.overflow = "";
+  // le righe delle impostazioni riassumono ciò che si è appena cambiato nella finestra
+  if (state.tab === "einstellungen") setTimeout(function () { if (!sheetEl) refreshSettings(); }, 0);
 }
 
 // sheet con tutti gli argomenti/categorie in un'unica vista, per selezionarne
@@ -3130,7 +3148,7 @@ function addWords(list) {
    ================================================================= */
 
 var ACTIONS = {
-  settings: function () { openSettings(); },
+  settings: function () { go("einstellungen"); },
   closesheet: function () { closeSheet(); },
   clearq: function () { state.q = ""; render(); },
   resetfilters: function () { state.q = ""; state.topics = []; state.types = []; state.onlyFlag = false; render(); },
@@ -3235,15 +3253,15 @@ var ACTIONS = {
   study: function (v) { if (state.tab !== v) go(v, { replace: true }); },
   exmore: function () { exOpen = !exOpen; render(true); var b = document.querySelector(".morebtn"); if (b) b.focus({ preventScroll: true }); },
   startquiz: function (v) { qz = newQuiz(v, qz); newQuestion(); go("quiz"); },
-  setlang: function (v) { store.prefs.lang = v === "de" ? "de" : "it"; save("prefs"); applyLang(); openSettings(); if (!WK.busy.some(function (f) { return safeCall(f); })) render(true); },
+  setlang: function (v) { store.prefs.lang = v === "de" ? "de" : "it"; save("prefs"); applyLang(); refreshSettings(); },
 
   setdir: function (v) { store.prefs.dir = v; save("prefs"); render(true); var b = document.querySelector('[data-act="setdir"][data-v="' + v + '"]'); if (b) b.focus({ preventScroll: true }); },
   flipdir: function () {
     store.prefs.dir = { "de-it": "it-de", "it-de": "mix" }[store.prefs.dir] || "de-it";
     save("prefs"); rv.flipped = false; rv.side = null; render();
   },
-  settheme: function (v) { store.prefs.theme = v; save("prefs"); applyTheme(); openSettings(); },
-  setaudio: function (v) { store.prefs.audio = v === "1"; save("prefs"); openSettings(); },
+  settheme: function (v) { store.prefs.theme = v; save("prefs"); applyTheme(); refreshSettings(); },
+  setaudio: function (v) { store.prefs.audio = v === "1"; save("prefs"); refreshSettings(); },
 
   startdue: function () { startSession(dueItems(), tr("rv.l.today")); },
   startfree: function () {
@@ -3340,7 +3358,6 @@ var ACTIONS = {
   import: function () { var f = el("importFile"); if (f) f.click(); },
   restore: function () {
     store.deleted = []; save("deleted");
-    if (sheetEl && sheetEl.querySelector("#setMark")) openSettings();
     render(true);
     toast(tr("ac.restored"));
   },
@@ -3376,7 +3393,7 @@ Object.assign(ACTIONS, {
       if (!bkMeta.lastAt) backupCheck(true);          // primo backup subito, poi uno a settimana
     }
     if (path === "autoNew.on" && !cur) { store.prefs.autoNew.lastDay = null; save("prefs"); autoAddNewWords(); }
-    openSettings();
+    refreshSettings();
   },
   bknow: function () { backupCheck(true).then(function () { saveBackupFile(); }); },
   bksavefile: function () { saveBackupFile(); },
@@ -3398,9 +3415,9 @@ Object.assign(ACTIONS, {
 });
 document.addEventListener("change", function (e) {
   var t = e.target;
-  if (t.id === "setNick") { store.prefs.nick = t.value.trim(); store.prefs.nickAsked = true; save("prefs"); softRender(); }
-  else if (t.id === "bkDow") { store.prefs.autoBackup.dow = +t.value; save("prefs"); openSettings(); }
-  else if (t.id === "bkTime" && /^\d\d:\d\d$/.test(t.value)) { store.prefs.autoBackup.time = t.value; save("prefs"); openSettings(); }
+  if (t.id === "setNick") { store.prefs.nick = t.value.trim(); store.prefs.nickAsked = true; save("prefs"); $(".brand h1").textContent = store.prefs.nick || tr("prof.title"); }
+  else if (t.id === "bkDow") { store.prefs.autoBackup.dow = +t.value; save("prefs"); refreshSettings(); }
+  else if (t.id === "bkTime" && /^\d\d:\d\d$/.test(t.value)) { store.prefs.autoBackup.time = t.value; save("prefs"); refreshSettings(); }
 });
 
 
@@ -3725,7 +3742,7 @@ function loadVocab(manual) {
       if (manual) {
         var diff = db.official.length - before;
         toast(diff > 0 ? tr("ac.vocab", { n: diff }) : tr("ac.uptodate"));
-        if (sheetEl && sheetEl.querySelector("#setMark")) openSettings();
+        refreshSettings();
       }
     })
     .catch(function () {
@@ -3796,7 +3813,7 @@ document.addEventListener("pointerdown", function (e) { if (e.target.closest && 
 
 var WK = window.WK = {
   // i moduli riempiono questi elenchi
-  views: {}, after: {}, leave: {}, badge: {}, home: {}, pick: {}, merge: {}, normalize: {}, busy: [], still: [], stats: [], onWipe: [],
+  views: {}, after: { einstellungen: function () { initWheels(el("app")); } }, leave: {}, badge: {}, home: {}, pick: {}, merge: {}, normalize: {}, busy: [], still: [], stats: [], onWipe: [],
   // strumenti condivisi
   $: $, el: el, esc: esc, tr: tr, tp: tp, i18n: I18N, icons: icons, svg: SVG, db: db, store: store, state: state, save: save, lsGet: lsGet, lsSet: lsSet,
   today: today, addDays: addDays, fold: fold, shuffle: shuffle, sample: sample, fmtTime: fmtTime, fmtClock: fmtClock, fmtCompact: fmtCompact, speak: speak,
@@ -3804,7 +3821,7 @@ var WK = window.WK = {
   allItems: allItems, allTopics: allTopics, srsOf: srsOf, isNew: isNew, dueItems: dueItems, headword: headword, genderVar: genderVar, entryHtml: entryHtml,
   findDuplicate: findDuplicate, lemma: lemma, unseenFirst: unseenFirst, startSession: startSession, openForm: openForm, addWords: addWords, completeWord: completeWord, markStreakActivity: markStreakActivity,
   render: render, softRender: softRender, paintChrome: paintChrome, go: go, back: goBack, topbar: topbar, renderTabs: renderTabs, toast: toast, swRow: swRow, pickBtn: pickBtn,
-  openSheet: openSheet, closeSheet: closeSheet, sheetHead: sheetHead, sheet: function () { return sheetEl; }, openSettings: openSettings, flameHtml: flameHtml,
+  openSheet: openSheet, closeSheet: closeSheet, sheetHead: sheetHead, sheet: function () { return sheetEl; }, profHead: profHead, flameHtml: flameHtml,
   ACTIONS: ACTIONS
 };
 (window.WK_MODULES || []).forEach(function (m) {

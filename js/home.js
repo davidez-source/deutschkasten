@@ -21,10 +21,6 @@ function greeting() {
   var h = new Date().getHours(), nick = store.prefs.nick;
   return tr(h >= 5 && h < 11 ? "home.morning" : h >= 11 && h < 18 ? "home.day" : "home.evening") + (nick ? ", " + nick : "") + "!";
 }
-function avatar() {
-  var nick = store.prefs.nick;
-  return '<button class="avatar" data-act="go" data-v="progressi" aria-label="' + tr("home.profile") + '">' + (nick ? esc(Array.from(nick)[0].toUpperCase()) : icons.user) + "</button>";
-}
 function streak() {
   var n = store.stats.streak || 0;
   return '<button class="wgstreak" data-act="streak" aria-label="' + tr("st.open") + ": " + n + '">' + (n ? WK.flameHtml(n) : '<span class="flame flame-idle" aria-hidden="true">' + icons.flame + "</span>") + "<b>" + n + "</b></button>";
@@ -95,7 +91,7 @@ function resumeHtml(id) {
 
 WK.views.start = function () {
   var date = new Date().toLocaleDateString(WK.i18n.locale(), { weekday: "long", day: "numeric", month: "long" });
-  var id = current(), d = day(id), list = words(id, d), h = WK.topbar(greeting(), date, { left: avatar(), back: false, actions: streak() });
+  var id = current(), d = day(id), list = words(id, d), h = WK.topbar(greeting(), date, { actions: streak() });
   document.body.setAttribute("data-satz", id);
   if (!store.prefs.nick && !store.prefs.nickAsked) h += '<div class="sznick"><button data-act="nickask">' + tr("home.nick.q") + '</button><button data-act="nickskip" aria-label="' + tr("home.nick.skip") + '">✕</button></div>';
   return h + '<div class="satzhome" id="satzhome"><p class="sr" id="szfull" lang="de" aria-live="polite">' + esc(plain(list)) + '</p><p class="sr" id="szsay" aria-live="polite"></p>' +

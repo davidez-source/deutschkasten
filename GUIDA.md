@@ -1,10 +1,10 @@
 # Deutschkasten – guida per chi lo gestisce
 
-Un'app sola per il lessico e per il B1. La voce «Wörter» della barra in basso contiene tutto il Wortschatzkasten (Lessico, Ripasso, Esercizi, Progressi) più la grammatica; le altre voci preparano all'esame. Parole e progressi sono gli stessi in tutta l'app.
+Un'app sola per il lessico e per il B1. La voce «Wörter» della barra in basso contiene tutto il Wortschatzkasten (Lessico, Ripasso, Esercizi) più la grammatica; le altre voci preparano all'esame. L'iniziale del nome, in alto a sinistra in ogni pagina principale, apre l'area personale: Progressi, Raccolta e Impostazioni. Parole e progressi sono gli stessi in tutta l'app.
 
 Il Wortschatzkasten della classe resta un'app a parte, con il suo indirizzo e la sua icona. Da lì arrivano soltanto le parole (vedi «Le parole della classe»): quest'app non scrive mai niente sul suo sito.
 
-Per portare qui i propri progressi, una volta sola: Wörter → «Usavi il Wortschatzkasten?» spiega i passaggi. Lo stesso si fa da ⋯ → Backup → «Importa un backup». È una copia, non un collegamento: per usare ancora tutte e due le app c'è la sincronizzazione, spiegata in `sync/GUIDA-SYNC.md`. Il contrario non è possibile: il Wortschatzkasten rifiuta i backup di quest'app.
+Per portare qui i propri progressi, una volta sola: Wörter → «Usavi il Wortschatzkasten?» spiega i passaggi. Lo stesso si fa dall’area personale → Impostazioni → Backup → «Importa un backup». È una copia, non un collegamento: per usare ancora tutte e due le app c'è la sincronizzazione, spiegata in `sync/GUIDA-SYNC.md`. Il contrario non è possibile: il Wortschatzkasten rifiuta i backup di quest'app.
 
 ## Provarlo sul computer
 
@@ -92,13 +92,13 @@ I quiz si basano su una trascrizione, mai sul titolo. Nella pagina di un episodi
 
 ## La raccolta
 
-Mentre legge o ascolta, chi usa l'app mette da parte parole e frasi grezze. «Copia tutto per l'IA» copia l'elenco insieme alla richiesta, con i campi da compilare e un file d'esempio. Il file che l'IA restituisce si importa dalla stessa pagina o da ⋯ → Backup, con anteprima. Il testo della richiesta è in `js/i18n.js`, alle righe `sm.ai`.
+Mentre legge o ascolta, chi usa l'app mette da parte parole e frasi grezze. «Copia tutto per l'IA» copia l'elenco insieme alla richiesta, con i campi da compilare e un file d'esempio. Il file che l'IA restituisce si importa dalla stessa pagina o da Impostazioni → Backup, con anteprima. Il testo della richiesta è in `js/i18n.js`, alle righe `sm.ai`.
 
 ## Parole doppie
 
 Una parola che c'è già viene fermata tre volte: quando la si raccoglie, nella richiesta per l'IA (che riceve l'elenco delle parole presenti) e nell'anteprima dell'importazione. `js/doppelt.js` riconosce anche plurali, forme femminili, tempi del verbo, «sich», «etwas» e la preposizione. Le parole solo simili (altro articolo, altra categoria, altra traduzione) restano fuori finché chi usa l'app non decide.
 
-I doppioni già presenti, compresi quelli che nascono quando la classe aggiunge una parola inserita prima a mano, si uniscono da Lessico o da ⋯ → Lessico e dati → «Controllo doppioni». Resta la scheda della classe, con note, esempi e ripassi di tutte e due.
+I doppioni già presenti, compresi quelli che nascono quando la classe aggiunge una parola inserita prima a mano, si uniscono da Lessico o da Impostazioni → Lessico e dati → «Controllo doppioni». Resta la scheda della classe, con note, esempi e ripassi di tutte e due.
 
 ## Correzioni di Schreiben
 
